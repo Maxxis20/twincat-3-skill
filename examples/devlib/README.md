@@ -10,6 +10,11 @@ script in both styles (`results-page.txt`). Every result names the runtime, the 
 modules, no real plant.
 **Not a safety function**: `SafIlk` inputs are the image of a safety system that must exist elsewhere.
 
+**Known fault in this version**, in the controller. After a change from Manual to Auto with a large error, one bad sample of the measurement can pull the integral in: the output is then wrong, by up to the full range,
+and comes back only with `Ti`. Example with `Kp` 2, `Ti` 120 s, `Manual` 40 %, error 45 %: the integral is rightly at -50 there, one sample 60 % too low lifts it to 0, and the output stands at 98 % instead of 52 %. At rest nothing happens.
+Found in a model of the block, not yet shown on the PLC. The cause is one line in `lib/50_pid.st`: `rI := LIMIT(rOutLo - MAX(rPD, 0.0), rI, rOutHi - MIN(rPD, 0.0));`. Until the repair is here: delete that line and build the library again.
+What that gives up: a client that writes a number far out into `rI` then holds the output at a limit until Manual and back (test P9 fails); the anti-windup does not need the line.
+
 Prompt to reproduce: [PROMPT.md](PROMPT.md). Pins as built, with defaults: [PINS.md](PINS.md).
 
 | 1 High performance | 2 Traditional |
