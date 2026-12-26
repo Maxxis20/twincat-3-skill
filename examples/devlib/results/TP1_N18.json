@@ -1,0 +1,165 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "OpSp that is no number on a ramp: the operator's target stays, by set value and in Cas; a bias without I part (Ti 0) stays when the output is at its limit",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "on the ramp",
+   "ok": true,
+   "seen": {
+    "Sp": 50.900001525878906
+   }
+  },
+  {
+   "check": "OpSp nan: the target stays",
+   "ok": true,
+   "seen": {
+    "OpSp": 70.0
+   }
+  },
+  {
+   "check": "still on the ramp",
+   "ok": true,
+   "seen": {
+    "Sp": 51.400001525878906
+   }
+  },
+  {
+   "check": "OpSp nan in Cas: the operator's own stays",
+   "ok": true,
+   "seen": {
+    "OpSp": 70.0
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "on the ramp",
+   "ok": true,
+   "seen": {
+    "Sp": 51.0
+   }
+  },
+  {
+   "check": "OpSp inf: the target stays",
+   "ok": true,
+   "seen": {
+    "OpSp": 70.0
+   }
+  },
+  {
+   "check": "still on the ramp",
+   "ok": true,
+   "seen": {
+    "Sp": 51.5
+   }
+  },
+  {
+   "check": "OpSp inf in Cas: the operator's own stays",
+   "ok": true,
+   "seen": {
+    "OpSp": 70.0
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "on the ramp",
+   "ok": true,
+   "seen": {
+    "Sp": 51.0
+   }
+  },
+  {
+   "check": "OpSp 3e+38: the target stays",
+   "ok": true,
+   "seen": {
+    "OpSp": 70.0
+   }
+  },
+  {
+   "check": "still on the ramp",
+   "ok": true,
+   "seen": {
+    "Sp": 51.5
+   }
+  },
+  {
+   "check": "OpSp 3e+38 in Cas: the operator's own stays",
+   "ok": true,
+   "seen": {
+    "OpSp": 70.0
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "a bias of 40 %",
+   "ok": true,
+   "seen": {
+    "rI": 40.0
+   }
+  },
+  {
+   "check": "at a limit",
+   "ok": true,
+   "seen": {
+    "AtLim": true,
+    "Out": 100.0
+   }
+  },
+  {
+   "check": "rI nan at the limit, Ti 0: the bias stays",
+   "ok": true,
+   "seen": {
+    "rI": 40.0
+   }
+  },
+  {
+   "check": "rI inf at the limit, Ti 0: the bias stays",
+   "ok": true,
+   "seen": {
+    "rI": 40.0
+   }
+  },
+  {
+   "check": "rI 3e+38 at the limit, Ti 0: the bias stays",
+   "ok": true,
+   "seen": {
+    "rI": 40.0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

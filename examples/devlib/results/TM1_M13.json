@@ -1,0 +1,37 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "a negative number in a delay and in the start history: no supervision that never comes, no motor blocked for years",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "no feedback: fault, at most one delay later",
+   "ok": true,
+   "after_s": 6.0,
+   "allowed_s": [
+    4.5,
+    7.0
+   ]
+  },
+  {
+   "check": "the start limit ends after its window",
+   "ok": true,
+   "after_s": 10.1,
+   "allowed_s": [
+    9.0,
+    10.6
+   ]
+  }
+ ],
+ "verdict": "pass"
+}

@@ -1,0 +1,51 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "Raw 4 / 12 / 20 mA; step 4 -> 20 mA with FiltT 2 s",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test",
+   "ok": true,
+   "seen": {
+    "Bad": false,
+    "H": false,
+    "HH": false,
+    "L": false,
+    "LL": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "4.0 mA = 0",
+   "ok": true,
+   "seen": {
+    "Pv": 0.0
+   }
+  },
+  {
+   "check": "12.0 mA = 50",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0
+   }
+  },
+  {
+   "check": "20.0 mA = 100",
+   "ok": true,
+   "seen": {
+    "Pv": 100.0
+   }
+  },
+  {
+   "check": "63.2 % after 2 s",
+   "ok": true,
+   "after_s": 2.0,
+   "allowed_s": [
+    1.8,
+    2.3
+   ]
+  }
+ ],
+ "verdict": "pass"
+}

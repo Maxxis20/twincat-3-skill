@@ -1,0 +1,44 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "Auto open, ZSO stuck at 0",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and closed",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "FirstOut": 0,
+    "Closed": true,
+    "Out": false
+   }
+  },
+  {
+   "check": "travelling: bit 8",
+   "ok": true,
+   "seen": {
+    "Status": 256,
+    "Out": true
+   }
+  },
+  {
+   "check": "fault at 15 s",
+   "ok": true,
+   "after_s": 14.9,
+   "allowed_s": [
+    13.7,
+    15.9
+   ]
+  },
+  {
+   "check": "code 1, fail position",
+   "ok": true,
+   "seen": {
+    "FaultCode": 1,
+    "Out": false
+   }
+  }
+ ],
+ "verdict": "pass"
+}

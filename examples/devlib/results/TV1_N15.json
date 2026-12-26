@@ -1,0 +1,33 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "a travel time of years, and a travel that lasts that long",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and closed",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "FirstOut": 0,
+    "Closed": true,
+    "Out": false
+   }
+  },
+  {
+   "check": "fbTrav.ET = 5e+08 stays",
+   "ok": true,
+   "seen": {
+    "fbTrav.ET": 500000001.00000024
+   }
+  },
+  {
+   "check": "no fault",
+   "ok": true,
+   "seen": {
+    "Fault": false
+   }
+  }
+ ],
+ "verdict": "pass"
+}

@@ -1,0 +1,70 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "Sim: the loop settles on its own; reverse; derivative; ParLim",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "the simulated loop reaches 60",
+   "ok": true,
+   "after_s": 0.0,
+   "allowed_s": [
+    0.0,
+    40
+   ]
+  },
+  {
+   "check": "reverse: e = Sp - Pv",
+   "ok": true,
+   "seen": {
+    "Err": -5.0
+   }
+  },
+  {
+   "check": "the derivative acts against a rising PV",
+   "ok": true,
+   "seen": {
+    "Out": 24.11111068725586,
+    "rD": -13.88888888888889
+   }
+  },
+  {
+   "check": "Ti below one cycle: ParLim",
+   "ok": true,
+   "seen": {
+    "ParLim": true
+   }
+  },
+  {
+   "check": "0 = no I is allowed",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "output limits upside down: ParLim",
+   "ok": true,
+   "seen": {
+    "ParLim": true
+   }
+  },
+  {
+   "check": "set value limits upside down",
+   "ok": true,
+   "seen": {
+    "ParLim": true
+   }
+  }
+ ],
+ "verdict": "pass"
+}

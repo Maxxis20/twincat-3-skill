@@ -1,0 +1,84 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "Sim on and off, also while running; status bits",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "simulated feedback after 1 s",
+   "ok": true,
+   "after_s": 1.2,
+   "allowed_s": [
+    0.9,
+    1.4
+   ]
+  },
+  {
+   "check": "contactor held off, no fault, counters frozen",
+   "ok": true,
+   "seen": {
+    "Out": false,
+    "RunCmd": true,
+    "Fault": false,
+    "Starts": 10
+   }
+  },
+  {
+   "check": "status: on, Man, Sim",
+   "ok": true,
+   "seen": {
+    "Status": 41
+   }
+  },
+  {
+   "check": "Sim off while running: no fault",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Out": true
+   }
+  },
+  {
+   "check": "Sim on while running: no fault",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "RunCmd": true
+   }
+  },
+  {
+   "check": "MaxStarts above the history: ParLim and bit 10",
+   "ok": true,
+   "seen": {
+    "ParLim": true,
+    "Status": 1065
+   }
+  },
+  {
+   "check": "below 0",
+   "ok": true,
+   "seen": {
+    "ParLim": true,
+    "StartInh": false
+   }
+  },
+  {
+   "check": "FbTime below one cycle",
+   "ok": true,
+   "seen": {
+    "ParLim": true
+   }
+  }
+ ],
+ "verdict": "pass"
+}

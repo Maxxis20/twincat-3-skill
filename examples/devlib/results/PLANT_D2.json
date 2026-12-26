@@ -1,0 +1,68 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "LIC01 in Man at 0 %, then Auto",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: no trip, no fault, no start limit",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "H",
+   "ok": true,
+   "after_s": 57.0,
+   "allowed_s": [
+    0,
+    200
+   ]
+  },
+  {
+   "check": "H before HH",
+   "ok": true,
+   "seen": {
+    "T01.LvlPct": 83.05125427246094
+   }
+  },
+  {
+   "check": "HH stops P01",
+   "ok": true,
+   "after_s": 24.0,
+   "allowed_s": [
+    0,
+    100
+   ]
+  },
+  {
+   "check": "first-out 5, no trip",
+   "ok": true,
+   "seen": {
+    "P01.FirstOut": 5,
+    "T01.LvlPct": 91.97125244140625
+   }
+  },
+  {
+   "check": "first alarm line ('LT01', 'High-high')",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "P01 runs again",
+   "ok": true,
+   "after_s": 39.0,
+   "allowed_s": [
+    0,
+    200
+   ]
+  },
+  {
+   "check": "below 89 %",
+   "ok": true,
+   "seen": {
+    "T01.LvlPct": 88.72044372558594
+   }
+  }
+ ],
+ "verdict": "pass"
+}

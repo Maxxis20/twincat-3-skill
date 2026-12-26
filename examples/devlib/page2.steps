@@ -1,0 +1,35 @@
+# style 2 and the other two faceplates: tc.sh hmi-shot end2.png 1600x900 page2.steps, right after page.steps
+click ToStyle2
+until 20 !!TcHmi.Controls.get('ToStyle1') && !!TcHmi.Controls.get('StP01') && TcHmi.Controls.get('StP01').getText()=='Running'
+click GoP01
+wait 2
+shot style2-running.png
+click HkLshh
+until 5 TcHmi.Controls.get('StP01').getText()=='Tripped'
+click FpP01.Tab2
+wait 1
+shot style2-trip-interlocks.png
+click HkLshh
+wait 1
+click FpP01.bReset
+until 5 TcHmi.Controls.get('StP01').getText()=='Running'
+click GoLT01
+click FpLT01.Tab3
+wait 1
+shot analog-limits.png
+click HkWire
+until 5 parseFloat(TcHmi.Controls.get('LiOut').getText())==0 && TcHmi.Controls.get('AlText1').getText()=='Bad signal'
+click FpLT01.Tab1
+wait 1
+shot style2-wire-break.png
+click HkWire
+until 5 TcHmi.Controls.get('StP01').getText()=='Running'
+click GoLIC01
+click FpLIC01.Tab4
+wait 15
+shot pid-trend.png
+click FpLIC01.Tab1
+wait 1
+shot pid.png
+click AckAll
+until 3 !TcHmi.Controls.get('Count').getText().match(/, [1-9]/)

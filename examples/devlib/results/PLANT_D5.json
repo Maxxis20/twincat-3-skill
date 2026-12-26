@@ -1,0 +1,14 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "a client writes the TS pin of the plant's blocks: the call gives TS in every cycle, so the time neither stands still nor runs away",
+ "samples": [],
+ "checks": [
+  {
+   "check": "240 writes: the time of a call stays between 0.100 and 0.100 s",
+   "ok": true,
+   "seen": {}
+  }
+ ],
+ "verdict": "pass"
+}

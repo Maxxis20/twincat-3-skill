@@ -1,0 +1,565 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "NaN and infinities at every parameter of the controller, in Auto and with a bad PV",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "NaN at Kp",
+   "ok": true,
+   "seen": {
+    "Kp": 2.5,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at Ti",
+   "ok": true,
+   "seen": {
+    "Ti": 90.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at Td",
+   "ok": true,
+   "seen": {
+    "Td": 5.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at PvLo",
+   "ok": true,
+   "seen": {
+    "PvLo": 1.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at PvHi",
+   "ok": true,
+   "seen": {
+    "PvHi": 99.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at SpLo",
+   "ok": true,
+   "seen": {
+    "SpLo": 11.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at SpHi",
+   "ok": true,
+   "seen": {
+    "SpHi": 89.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at SpRate",
+   "ok": true,
+   "seen": {
+    "SpRate": 12.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at OutLo",
+   "ok": true,
+   "seen": {
+    "OutLo": 2.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at OutHi",
+   "ok": true,
+   "seen": {
+    "OutHi": 98.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at SafeOut",
+   "ok": true,
+   "seen": {
+    "SafeOut": 7.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at DevLim",
+   "ok": true,
+   "seen": {
+    "DevLim": 9.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at DevDly",
+   "ok": true,
+   "seen": {
+    "DevDly": 55.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at TS",
+   "ok": true,
+   "seen": {
+    "TS": "nan",
+    "cycles": 3,
+    "calls with ParLim": 3
+   }
+  },
+  {
+   "check": "infinity at Kp",
+   "ok": true,
+   "seen": {
+    "Kp": 2.5,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at Ti",
+   "ok": true,
+   "seen": {
+    "Ti": 90.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at Td",
+   "ok": true,
+   "seen": {
+    "Td": 5.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at PvLo",
+   "ok": true,
+   "seen": {
+    "PvLo": 1.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at PvHi",
+   "ok": true,
+   "seen": {
+    "PvHi": 99.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at SpLo",
+   "ok": true,
+   "seen": {
+    "SpLo": 11.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at SpHi",
+   "ok": true,
+   "seen": {
+    "SpHi": 89.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at SpRate",
+   "ok": true,
+   "seen": {
+    "SpRate": 12.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at OutLo",
+   "ok": true,
+   "seen": {
+    "OutLo": 2.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at OutHi",
+   "ok": true,
+   "seen": {
+    "OutHi": 98.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at SafeOut",
+   "ok": true,
+   "seen": {
+    "SafeOut": 7.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at DevLim",
+   "ok": true,
+   "seen": {
+    "DevLim": 9.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at DevDly",
+   "ok": true,
+   "seen": {
+    "DevDly": 55.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at TS",
+   "ok": true,
+   "seen": {
+    "TS": "inf",
+    "cycles": 3,
+    "calls with ParLim": 3
+   }
+  },
+  {
+   "check": "minus infinity at Kp",
+   "ok": true,
+   "seen": {
+    "Kp": 2.5,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at Ti",
+   "ok": true,
+   "seen": {
+    "Ti": 90.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at Td",
+   "ok": true,
+   "seen": {
+    "Td": 5.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at PvLo",
+   "ok": true,
+   "seen": {
+    "PvLo": 1.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at PvHi",
+   "ok": true,
+   "seen": {
+    "PvHi": 99.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at SpLo",
+   "ok": true,
+   "seen": {
+    "SpLo": 11.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at SpHi",
+   "ok": true,
+   "seen": {
+    "SpHi": 89.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at SpRate",
+   "ok": true,
+   "seen": {
+    "SpRate": 12.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at OutLo",
+   "ok": true,
+   "seen": {
+    "OutLo": 2.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at OutHi",
+   "ok": true,
+   "seen": {
+    "OutHi": 98.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at SafeOut",
+   "ok": true,
+   "seen": {
+    "SafeOut": 7.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at DevLim",
+   "ok": true,
+   "seen": {
+    "DevLim": 9.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at DevDly",
+   "ok": true,
+   "seen": {
+    "DevDly": 55.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at TS",
+   "ok": true,
+   "seen": {
+    "TS": "-inf",
+    "cycles": 2,
+    "calls with ParLim": 2
+   }
+  },
+  {
+   "check": "3E38 at Kp",
+   "ok": true,
+   "seen": {
+    "Kp": 2.5,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at Ti",
+   "ok": true,
+   "seen": {
+    "Ti": 90.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at Td",
+   "ok": true,
+   "seen": {
+    "Td": 5.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at PvLo",
+   "ok": true,
+   "seen": {
+    "PvLo": 1.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at PvHi",
+   "ok": true,
+   "seen": {
+    "PvHi": 99.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at SpLo",
+   "ok": true,
+   "seen": {
+    "SpLo": 11.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at SpHi",
+   "ok": true,
+   "seen": {
+    "SpHi": 89.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at SpRate",
+   "ok": true,
+   "seen": {
+    "SpRate": 12.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at OutLo",
+   "ok": true,
+   "seen": {
+    "OutLo": 2.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at OutHi",
+   "ok": true,
+   "seen": {
+    "OutHi": 98.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at SafeOut",
+   "ok": true,
+   "seen": {
+    "SafeOut": 7.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at DevLim",
+   "ok": true,
+   "seen": {
+    "DevLim": 9.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at DevDly",
+   "ok": true,
+   "seen": {
+    "DevDly": 55.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at TS",
+   "ok": true,
+   "seen": {
+    "TS": 3.0000000054977558e+38,
+    "cycles": 3,
+    "calls with ParLim": 3
+   }
+  },
+  {
+   "check": "bad PV: SafeOut",
+   "ok": true,
+   "seen": {
+    "Out": 7.0
+   }
+  },
+  {
+   "check": "NaN at SafeOut",
+   "ok": true,
+   "seen": {
+    "SafeOut": 7.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at SafeOut",
+   "ok": true,
+   "seen": {
+    "SafeOut": 7.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at SafeOut",
+   "ok": true,
+   "seen": {
+    "SafeOut": 7.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at SafeOut",
+   "ok": true,
+   "seen": {
+    "SafeOut": 7.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  }
+ ],
+ "verdict": "pass"
+}

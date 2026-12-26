@@ -1,0 +1,286 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "every parameter of the measurement that cannot work is shown; a negative hysteresis acts as 0",
+ "samples": [
+  {
+   "t": 0.01,
+   "Pv": 80.99999237060547,
+   "H": true
+  },
+  {
+   "t": 0.06,
+   "Pv": 80.99999237060547,
+   "H": true
+  },
+  {
+   "t": 0.17,
+   "Pv": 80.99999237060547,
+   "H": true
+  },
+  {
+   "t": 0.27,
+   "Pv": 80.99999237060547,
+   "H": true
+  },
+  {
+   "t": 0.37,
+   "Pv": 80.99999237060547,
+   "H": true
+  },
+  {
+   "t": 0.49,
+   "Pv": 80.99999237060547,
+   "H": true
+  },
+  {
+   "t": 0.6,
+   "Pv": 80.99999237060547,
+   "H": true
+  },
+  {
+   "t": 0.71,
+   "Pv": 80.99999237060547,
+   "H": true
+  },
+  {
+   "t": 0.81,
+   "Pv": 80.99999237060547,
+   "H": true
+  },
+  {
+   "t": 0.92,
+   "Pv": 80.99999237060547,
+   "H": true
+  }
+ ],
+ "checks": [
+  {
+   "check": "start of the test",
+   "ok": true,
+   "seen": {
+    "Bad": false,
+    "H": false,
+    "HH": false,
+    "L": false,
+    "LL": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "nothing to show",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "RawHi = 4.0: shown",
+   "ok": true,
+   "seen": {
+    "RawHi": 4.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "EuHi = 0.0: shown",
+   "ok": true,
+   "seen": {
+    "EuHi": 0.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "BadLo = 22.0: shown",
+   "ok": true,
+   "seen": {
+    "BadLo": 22.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "BadDly = -1.0: shown",
+   "ok": true,
+   "seen": {
+    "BadDly": -1.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "FiltT = -1.0: shown",
+   "ok": true,
+   "seen": {
+    "FiltT": -1.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "LimHH = 70.0: shown",
+   "ok": true,
+   "seen": {
+    "LimHH": 70.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "LimH = 10.0: shown",
+   "ok": true,
+   "seen": {
+    "LimH": 10.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "LimLL = 30.0: shown",
+   "ok": true,
+   "seen": {
+    "LimLL": 30.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "Hyst = -1.0: shown",
+   "ok": true,
+   "seen": {
+    "Hyst": -1.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "DlyHL = -1.0: shown",
+   "ok": true,
+   "seen": {
+    "DlyHL": -1.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "DlyHHLL = -1.0: shown",
+   "ok": true,
+   "seen": {
+    "DlyHHLL": -1.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "SubstMode = 2: shown",
+   "ok": true,
+   "seen": {
+    "SubstMode": 2,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "SubstMode = -1: shown",
+   "ok": true,
+   "seen": {
+    "SubstMode": -1,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "H at 81 with hysteresis -5",
+   "ok": true,
+   "seen": {
+    "H": true
+   }
+  },
+  {
+   "check": "it does not chatter",
+   "ok": true,
+   "seen": {}
+  }
+ ],
+ "verdict": "pass"
+}

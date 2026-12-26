@@ -1,0 +1,135 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "wire break 3.0 mA; substitute; low side; Sim; limits out of order",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test",
+   "ok": true,
+   "seen": {
+    "Bad": false,
+    "H": false,
+    "HH": false,
+    "L": false,
+    "LL": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "bad after 0.5 s",
+   "ok": true,
+   "after_s": 0.6,
+   "allowed_s": [
+    0.3,
+    0.8
+   ]
+  },
+  {
+   "check": "value held, no limit alarm",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0,
+    "AlmBad": true,
+    "AlmLL": false,
+    "LL": false
+   }
+  },
+  {
+   "check": "substitute",
+   "ok": true,
+   "seen": {
+    "Pv": 33.0
+   }
+  },
+  {
+   "check": "good again after 0.5 s",
+   "ok": true,
+   "after_s": 0.6,
+   "allowed_s": [
+    0.3,
+    0.8
+   ]
+  },
+  {
+   "check": "LL after 2 s",
+   "ok": true,
+   "after_s": 2.0,
+   "allowed_s": [
+    1.6,
+    2.4
+   ]
+  },
+  {
+   "check": "L not yet",
+   "ok": true,
+   "seen": {
+    "L": false
+   }
+  },
+  {
+   "check": "Sim before bad",
+   "ok": true,
+   "seen": {
+    "Pv": 60.0,
+    "Bad": false,
+    "LL": false
+   }
+  },
+  {
+   "check": "a NaN is a bad signal",
+   "ok": true,
+   "after_s": 0.5,
+   "allowed_s": [
+    0.3,
+    0.8
+   ]
+  },
+  {
+   "check": "and the value stays a number",
+   "ok": true,
+   "seen": {
+    "Pv": 33.0
+   }
+  },
+  {
+   "check": "LimH above LimHH: H acts at LimHH",
+   "ok": true,
+   "after_s": 0.6,
+   "allowed_s": [
+    0.3,
+    0.9
+   ]
+  },
+  {
+   "check": "ParLim",
+   "ok": true,
+   "seen": {
+    "ParLim": true,
+    "HH": false
+   }
+  },
+  {
+   "check": "in order again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "negative delay: ParLim",
+   "ok": true,
+   "seen": {
+    "ParLim": true
+   }
+  },
+  {
+   "check": "0 = no delay is allowed",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  }
+ ],
+ "verdict": "pass"
+}

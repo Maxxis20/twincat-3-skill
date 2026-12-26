@@ -1,0 +1,85 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "Auto, Man stop, Local start, PrcIlk1 0, SafIlk1 0",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "Auto runs",
+   "ok": true,
+   "seen": {
+    "Out": true,
+    "Mode": 2
+   }
+  },
+  {
+   "check": "to Man: still runs",
+   "ok": true,
+   "seen": {
+    "Out": true,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "Man stop",
+   "ok": true,
+   "seen": {
+    "Out": false
+   }
+  },
+  {
+   "check": "a button held on entering Local does not start",
+   "ok": true,
+   "seen": {
+    "Mode": 3,
+    "Out": false
+   }
+  },
+  {
+   "check": "local stop",
+   "ok": true,
+   "seen": {
+    "Out": false
+   }
+  },
+  {
+   "check": "local start",
+   "ok": true,
+   "seen": {
+    "Out": true
+   }
+  },
+  {
+   "check": "Local runs on PrcIlk1 0",
+   "ok": true,
+   "seen": {
+    "Out": true,
+    "Tripped": false
+   }
+  },
+  {
+   "check": "SafIlk1 stops in one cycle",
+   "ok": true,
+   "cycles": 1
+  },
+  {
+   "check": "tripped, first-out 1",
+   "ok": true,
+   "seen": {
+    "Tripped": true,
+    "FirstOut": 1
+   }
+  }
+ ],
+ "verdict": "pass"
+}

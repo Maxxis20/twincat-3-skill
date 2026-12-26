@@ -1,0 +1,40 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "a short wire break that heals: the alarms stay in the list until they are acknowledged; whatever flashes on the page has its line",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: no trip, no fault, no start limit",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "list empty",
+   "ok": true,
+   "seen": {
+    "fbAlarms.nCount": 0
+   }
+  },
+  {
+   "check": "healed, not acknowledged: [('LT01', 'Bad signal', False, True)]",
+   "ok": true,
+   "seen": {
+    "fbAlarms.nCount": 1,
+    "fbAlarms.nAct": 0,
+    "fbAlarms.nUnack": 1
+   }
+  },
+  {
+   "check": "each device with a frame has a line",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "acknowledged: gone from the list []",
+   "ok": true,
+   "seen": {}
+  }
+ ],
+ "verdict": "pass"
+}

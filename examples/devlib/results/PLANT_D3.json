@@ -1,0 +1,56 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "LSHH01 trips and heals, then reset",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: no trip, no fault, no start limit",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "P01 runs",
+   "ok": true,
+   "seen": {
+    "P01.Status": 1
+   }
+  },
+  {
+   "check": "tripped, first-out 1",
+   "ok": true,
+   "seen": {
+    "P01.FirstOut": 1
+   }
+  },
+  {
+   "check": "healed: still tripped",
+   "ok": true,
+   "seen": {
+    "P01.Status": 70
+   }
+  },
+  {
+   "check": "reset: no trip",
+   "ok": true,
+   "seen": {
+    "P01.Status": 1
+   }
+  },
+  {
+   "check": "no start limit",
+   "ok": true,
+   "seen": {
+    "P01.StartWait": 0.0
+   }
+  },
+  {
+   "check": "runs again",
+   "ok": true,
+   "seen": {
+    "P01.Status": 1
+   }
+  }
+ ],
+ "verdict": "pass"
+}

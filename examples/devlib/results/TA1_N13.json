@@ -1,0 +1,113 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "SimVal and SubstVal that are no number: shown; the substitute that was good last is used",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test",
+   "ok": true,
+   "seen": {
+    "Bad": false,
+    "H": false,
+    "HH": false,
+    "L": false,
+    "LL": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "simulated",
+   "ok": true,
+   "seen": {
+    "Pv": 44.0,
+    "ParLim": false
+   }
+  },
+  {
+   "check": "SimVal nan",
+   "ok": true,
+   "seen": {
+    "Pv": 44.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "SimVal inf",
+   "ok": true,
+   "seen": {
+    "Pv": 44.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "SimVal 3e+38",
+   "ok": true,
+   "seen": {
+    "Pv": 44.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "SubstVal nan: shown",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "then a wire break: the good substitute",
+   "ok": true,
+   "seen": {
+    "Bad": true,
+    "Pv": 33.0
+   }
+  },
+  {
+   "check": "SubstVal inf: shown",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "then a wire break: the good substitute",
+   "ok": true,
+   "seen": {
+    "Bad": true,
+    "Pv": 33.0
+   }
+  },
+  {
+   "check": "SubstVal 3e+38: shown",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "then a wire break: the good substitute",
+   "ok": true,
+   "seen": {
+    "Bad": true,
+    "Pv": 33.0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

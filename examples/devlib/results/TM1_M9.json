@@ -1,0 +1,130 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "a parked StartWin: from 1E9 s on there is no start limit, and that shows; just below it counts; a negative one counts as 3600 s",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "StartWin 1e+11: shown",
+   "ok": true,
+   "seen": {
+    "ParLim": true,
+    "StartInh": false
+   }
+  },
+  {
+   "check": "four starts, limit 2: all accepted",
+   "ok": true,
+   "seen": {
+    "RunCmd": true,
+    "StartInh": false
+   }
+  },
+  {
+   "check": "StartWin 1e+09: shown",
+   "ok": true,
+   "seen": {
+    "ParLim": true,
+    "StartInh": false
+   }
+  },
+  {
+   "check": "four starts, limit 2: all accepted",
+   "ok": true,
+   "seen": {
+    "RunCmd": true,
+    "StartInh": false
+   }
+  },
+  {
+   "check": "StartWin 9.9e+08, no start yet: no limit",
+   "ok": true,
+   "seen": {
+    "StartInh": false,
+    "ParLim": false
+   }
+  },
+  {
+   "check": "second start",
+   "ok": true,
+   "seen": {
+    "RunCmd": true,
+    "StartInh": true
+   }
+  },
+  {
+   "check": "third start refused",
+   "ok": true,
+   "seen": {
+    "RunCmd": false,
+    "StartInh": true
+   }
+  },
+  {
+   "check": "StartWin 0, no start yet: no limit",
+   "ok": true,
+   "seen": {
+    "StartInh": false,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "second start",
+   "ok": true,
+   "seen": {
+    "RunCmd": true,
+    "StartInh": true
+   }
+  },
+  {
+   "check": "third start refused",
+   "ok": true,
+   "seen": {
+    "RunCmd": false,
+    "StartInh": true
+   }
+  },
+  {
+   "check": "StartWin -1, no start yet: no limit",
+   "ok": true,
+   "seen": {
+    "StartInh": false,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "second start",
+   "ok": true,
+   "seen": {
+    "RunCmd": true,
+    "StartInh": true
+   }
+  },
+  {
+   "check": "third start refused",
+   "ok": true,
+   "seen": {
+    "RunCmd": false,
+    "StartInh": true
+   }
+  },
+  {
+   "check": "the window of a negative one is 3600 s",
+   "ok": true,
+   "seen": {
+    "StartWait": 3598.699951171875
+   }
+  }
+ ],
+ "verdict": "pass"
+}

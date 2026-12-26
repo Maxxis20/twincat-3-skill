@@ -1,0 +1,56 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "the travel time of the valve: negative is shown",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and closed",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "FirstOut": 0,
+    "Closed": true,
+    "Out": false
+   }
+  },
+  {
+   "check": "nothing to show",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "TravTime = -1.0: shown",
+   "ok": true,
+   "seen": {
+    "TravTime": -1.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "TravTime = 0.0: shown",
+   "ok": true,
+   "seen": {
+    "TravTime": 0.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  }
+ ],
+ "verdict": "pass"
+}

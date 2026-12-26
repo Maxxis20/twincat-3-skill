@@ -1,0 +1,23 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "the spare P02, added by one entry of devices.json, in Sim",
+ "samples": [],
+ "checks": [
+  {
+   "check": "runs simulated",
+   "ok": true,
+   "seen": {
+    "P02.Status": 41
+   }
+  },
+  {
+   "check": "stops",
+   "ok": true,
+   "seen": {
+    "P02.Status": 40
+   }
+  }
+ ],
+ "verdict": "pass"
+}

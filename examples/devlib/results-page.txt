@@ -1,0 +1,64 @@
+# TwinCAT System 3.1.4026, 2026-12-26 19:40 (page.steps)
+# DevLib 1.0, sources sha256 53c8b11e6321
+clicked AckAll
+clicked Run
+ok after 0,0 s: TcHmi.Controls.get('StP01').getText()=='Running' && TcHmi.Controls.get('StXV01').getText()=='Open' && parseFloat(TcHmi.Controls.get('Fcv').getText())>40
+clicked GoP01
+shot style1-running.png
+clicked HkLshh
+ok after 0,2 s: TcHmi.Controls.get('StP01').getText()=='Tripped' && TcHmi.Controls.get('AlTag1').getText()=='P01'
+clicked FpP01.Tab2
+shot style1-trip-interlocks.png
+clicked HkLshh
+ok after 0,0 s: TcHmi.Controls.get('StP01').getText()=='Tripped'
+clicked FpP01.bReset
+ok after 1,4 s: TcHmi.Controls.get('StP01').getText()=='Running'
+clicked FpP01.Tab4
+shot motor-maintenance.png
+clicked FpP01.Tab1
+clicked FpP01.BtOpMode1
+ok after 0,3 s: TcHmi.Controls.get('FpP01.vMode').getText()=='Manual' && TcHmi.Controls.get('StP01').getText()=='Running'
+clicked FpP01.BtOpStop
+ok after 1,1 s: TcHmi.Controls.get('StP01').getText()=='Stopped'
+clicked FpP01.BtOpStart
+ok after 1,1 s: TcHmi.Controls.get('StP01').getText()=='Running'
+clicked FpP01.BtOpMode2
+clicked GoXV01
+shot valve.png
+clicked GoP02
+clicked FpP02.BtOpMode1
+clicked FpP02.BtOpStart
+ok after 1,6 s: TcHmi.Controls.get('StP02').getText()=='Running'
+shot spare-p02.png
+clicked FpP02.BtOpMode0
+ok after 1,1 s: TcHmi.Controls.get('StP02').getText()=='Stopped'
+PAGE OK
+# TwinCAT System 3.1.4026, 2026-12-26 19:49 (page2.steps)
+clicked ToStyle2
+ok after 0,8 s: !!TcHmi.Controls.get('ToStyle1') && !!TcHmi.Controls.get('StP01') && TcHmi.Controls.get('StP01').getText()=='Running'
+clicked GoP01
+shot style2-running.png
+clicked HkLshh
+ok after 0,2 s: TcHmi.Controls.get('StP01').getText()=='Tripped'
+clicked FpP01.Tab2
+shot style2-trip-interlocks.png
+clicked HkLshh
+clicked FpP01.bReset
+ok after 1,3 s: TcHmi.Controls.get('StP01').getText()=='Running'
+clicked GoLT01
+clicked FpLT01.Tab3
+shot analog-limits.png
+clicked HkWire
+ok after 0,8 s: parseFloat(TcHmi.Controls.get('LiOut').getText())==0 && TcHmi.Controls.get('AlText1').getText()=='Bad signal'
+clicked FpLT01.Tab1
+shot style2-wire-break.png
+clicked HkWire
+ok after 1,8 s: TcHmi.Controls.get('StP01').getText()=='Running'
+clicked GoLIC01
+clicked FpLIC01.Tab4
+shot pid-trend.png
+clicked FpLIC01.Tab1
+shot pid.png
+clicked AckAll
+ok after 0,2 s: !TcHmi.Controls.get('Count').getText().match(/, [1-9]/)
+PAGE OK

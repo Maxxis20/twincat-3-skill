@@ -1,0 +1,40 @@
+# style 1 with the mouse: tc.sh hmi-shot end1.png 1600x900 page.steps ; before it: tc.sh ads <id> write MAIN.T01.Lvl=1.0 MAIN.SPEED=10
+click AckAll
+click Run
+until 15 TcHmi.Controls.get('StP01').getText()=='Running' && TcHmi.Controls.get('StXV01').getText()=='Open' && parseFloat(TcHmi.Controls.get('Fcv').getText())>40
+click GoP01
+wait 1
+shot style1-running.png
+click HkLshh
+until 5 TcHmi.Controls.get('StP01').getText()=='Tripped' && TcHmi.Controls.get('AlTag1').getText()=='P01'
+click FpP01.Tab2
+wait 1
+shot style1-trip-interlocks.png
+click HkLshh
+wait 1
+until 1 TcHmi.Controls.get('StP01').getText()=='Tripped'
+click FpP01.bReset
+until 5 TcHmi.Controls.get('StP01').getText()=='Running'
+click FpP01.Tab4
+wait 1
+shot motor-maintenance.png
+click FpP01.Tab1
+click FpP01.BtOpMode1
+until 3 TcHmi.Controls.get('FpP01.vMode').getText()=='Manual' && TcHmi.Controls.get('StP01').getText()=='Running'
+click FpP01.BtOpStop
+until 5 TcHmi.Controls.get('StP01').getText()=='Stopped'
+click FpP01.BtOpStart
+until 5 TcHmi.Controls.get('StP01').getText()=='Running'
+click FpP01.BtOpMode2
+click GoXV01
+wait 1
+shot valve.png
+click GoP02
+wait 1
+click FpP02.BtOpMode1
+click FpP02.BtOpStart
+until 5 TcHmi.Controls.get('StP02').getText()=='Running'
+wait 1
+shot spare-p02.png
+click FpP02.BtOpMode0
+until 5 TcHmi.Controls.get('StP02').getText()=='Stopped'

@@ -1,0 +1,163 @@
+# devlib: a device library with faceplates (motor, valve, measurement, controller)
+
+`DevLib` 1.0 is a compiled TwinCAT library with four function blocks: `LibMotor`, `LibValve`, `LibAnalog`, `LibPid`. A demo plant uses them:
+a tank with a feed pump, an outlet valve, a level measurement and a level controller. The operator page has one faceplate per type, shared
+by all devices of that type, and two styles.
+
+**Proven** on build 4026.29, on the user-mode runtime with a simulated plant: 65 of 65 tests (`results.txt`, `results/`), 6 of 6 with a cycle
+filled with 10 000 calls of each block (`results-long.txt`), a TwinCAT restart (`results-restart.txt`), and the page operated with the mouse by
+script in both styles (`results-page.txt`). Every result names the runtime, the date and the library with a checksum of its sources. No I/O
+modules, no real plant.
+**Not a safety function**: `SafIlk` inputs are the image of a safety system that must exist elsewhere.
+
+Prompt to reproduce: [PROMPT.md](PROMPT.md). Pins as built, with defaults: [PINS.md](PINS.md).
+
+| 1 High performance | 2 Traditional |
+|---|---|
+| ![running](img/style1-running.png) | ![running](img/style2-running.png) |
+| ![trip](img/style1-trip-interlocks.png) | ![trip](img/style2-trip-interlocks.png) |
+
+![trend of the level controller](img/pid-trend.png)
+
+## Files
+
+| File | What |
+|---|---|
+| `lib/*.st` | the library: helpers and the four types |
+| `devices.json` | the devices: tag, type, wiring, parameters, texts of the interlocks |
+| `gen.py` | writes `demo/20_main.st` (instances, wiring, alarm list) and `PINS.md` |
+| `demo/10_plant.st` | the simulated tank with switches for faults, the alarm list |
+| `devlib_tests.py`, `results.py` | the tests, about four minutes; one result file for each test, `results/<lane>_<test>.json` |
+| `demo/30_long.st`, `long_tests.py` | the blocks in a cycle full of calls: writes inside a block, slow times; six tests, about five minutes. Only text as result |
+| `restart_1.py`, `restart_2.py` | before and after a restart of TwinCAT, on the same project `devdemo` |
+| `page.py`, `page.steps`, `page2.steps` | the page in two styles, and its tests by mouse |
+
+## Build and test
+
+```bash
+T=../../scripts/tc.sh        # the skill's scripts
+$T start && $T new devlib && $T sources lib && $T lib-save DevLib 1.0 Examples
+python3 gen.py
+$T new devdemo && $T lib-use DevLib 1.0 Examples && $T cycle 100 && $T sources demo && $T build && $T load <AMS NetId>
+$T test <AMS NetId> devlib_tests.py > out.txt; python3 results.py out.txt > results.txt
+$T test <AMS NetId> long_tests.py > results-long.txt      # not at the same time as devlib_tests.py
+$T test <AMS NetId> restart_1.py    # then restart TwinCAT, then restart_2.py
+$T hmi page.py <AMS NetId>
+$T ads <AMS NetId> write MAIN.T01.Lvl=1.0 MAIN.SPEED=10
+$T hmi-shot img/end1.png 1600x900 page.steps && $T hmi-shot img/end2.png 1600x900 page2.steps
+```
+
+## How the blocks decide
+
+- **Motor**, first match wins: safety interlock, trip or fault: off; Local; Manual; Auto; Off. A safety interlock latches and needs a reset. A
+  process interlock does not: Auto starts again, Manual waits for the operator. A permissive only blocks a start. The start limit never stops a
+  running motor. Starts in `Sim` are not counted; leaving `Sim` with the command on closes the contactor and is a start, counted and refused like any other: by the start limit (M10), a missing permissive or an interlock (M12). Faults: 1 no feedback after a start, 2 feedback after a stop, 3 feedback lost, 4 overload.
+- **Valve**: interlock or fault: fail position; then Manual, Auto. Faults: 1 not opened, 2 not closed, 3 both limits, 4 left its end position.
+- **Measurement**: simulated, else bad (last good value or a substitute), else measured. While bad the limits hold.
+- **Controller**: tracking, forced by a bad PV, Manual, Cascade, Auto. All transfers without a jump. The integral stands still while the output is at a limit and the I part pushes on, also with a negative `Kp` (P6).
+  From an output outside `OutLo` to `OutHi` it starts at the limit and leaves it at once when the error asks for it (P8).
+- **After a restart**: latches, counters, start history, operator values and parameters are back; no motor or valve in Manual starts itself.
+  The controller goes on from the output before the restart: `OpOut` follows the output and is kept (measured: 37 % before, 37 % after). TwinCAT writes the kept values when it shuts down; after a
+  loss of power without that they are older. In the demo FCV01 still closes, because the loop tracks 0 % until the outlet valve is open again.
+- **A parameter that cannot work** sets `ParLim` and bit 10 of `Status`: a negative time, or one between 0 and a cycle (0 means no delay, no filter, no I or no D); limits out of order (`LimHH` and `LimLL` then stay as set, and H and L
+  move to them); a span of 0 or upside down; `BadLo` above `BadHi`; a negative `Hyst` (0 counts), `SpRate` (no ramp), `DevLim`, `MaintHrs`, `MaintStarts` (not watched, as with 0, which is allowed); a `Kp` of 0 (the output stands still) or below (turn `Dir` instead); output limits or `SafeOut` outside 0 to 100;
+  `SubstMode` or `BadAct` other than 0 and 1; `MaxStarts` outside 0 to 32; a `StartWin` of 0 or below (3600 s counts; to switch the start limit off write `MaxStarts` 0), below a cycle, or parked (tests M11, V4, A5, P7).
+- **A NaN** as `Raw` is a bad signal and as `Pv` of the controller a bad PV. It is recognised by its bits: a mere comparison with it stops the
+  PLC ("FPU invalid operation", seen on the runtime). Infinity and everything from 2^40 (1.1E12) on count as no number too: 3E38 overflows in the controller and stops the PLC (test N5). `SpExt`, `TrkVal`, `OpSp`, `OpOut` and `SimVal` keep the value in force instead, and `ParLim` with bit 10 shows it for as long as the pin is no number (tests N12, N13): a master or a tracked value that has died is seen, it does not only freeze. A NaN or an infinity
+  written to any parameter of the four types, `SubstVal` too, is put back to the last good number in the same call, with `ParLim` for that call; as `TS` it counts as 0, with `ParLim` for as long as it is there (tests N1 to N4).
+  Without this check one NaN in a persistent parameter stops the PLC again in the first cycle after every restart.
+- **A NaN in the memory of a block** (integral, filter, timers, start history, running hours), written by an ADS client past every pin, is thrown away in the same call. What starts again from where is in the
+  table below (tests N6 to N11, each with NaN, infinity and 3E38).
+
+- **A client can write in the middle of a cycle**, between two lines of a block, into outputs as well as inputs. So each input pin is read once in a call, what was read is checked, and only that copy is used; each output is
+  worked out in a variable that no client reaches (`VAR_TEMP` has no ADS symbol) and written last. The outputs that hold a state (latches, limit states, counters) are read once at the head of the next call: what a client writes there counts, see the table. Tests: 7480 NaN writes into all REAL pins, inputs and outputs, in the middle of the calls: the PLC runs (N21);
+  in 3.51 million calls none moved the output or the measurement (N23). `Sim` switched in the middle of a call never closes the contactor without a counted start (N26). An operator value is written back only while the pin still holds
+  what the block took; what is left of that race are the few instructions between this check and the write. N25 sends mode and output in one request while Auto writes the same pin: none lost, but the race is so rare that the test is a hint, not a proof.
+  What stays open is a write into the memory **inside** a block; the table below lists the worst that each can do. Let clients write set values and buttons only. What **your** program takes from an output pin, a client can have
+  written there: check it before you compare or calculate (`F_IsNum` in the demo).
+- **Slow times** hold at a cycle of 1 ms: a filter of 300 s, `Ti` 3600 s and a delay of 2400 s are right to the last digit shown (N22). All such memories are LREAL.
+
+**What a client can still do**, worst case for each value that it can write
+
+| Value | Worst case |
+|---|---|
+| any REAL or LREAL inside a block, the checked copies `fbK<pin>.Old` too: no number, written between its check at the head of the call and its use | the PLC stops. Tests N6 to N9 write each one, but between two calls |
+| `Fault`, `Tripped` written FALSE | the latch is gone without a reset; if its cause is gone too, a motor in Auto starts |
+| `HH`, `H`, `L`, `LL` | inside the hysteresis the limit state is lost, or stays set, until the value leaves the band: also for the interlock that hangs on it |
+| `Unack`, `FirstOut`, `FaultCode` | acknowledged by nobody; a wrong first cause; with a wrong code 2 a reset is refused while the feedback is there |
+| `OpenCmd` of the valve | for one call the other way, and the travel supervision starts again |
+| `Out` of any block, also written after the call | wrong until the next call: up to one cycle at the contactor. The controller does not read it back (P11) |
+| `Sp` of the controller | in Cascade with no number at `SpExt`, and on leaving Cascade: it becomes the set value, inside `SpLo` to `SpHi` |
+| `xCmd` with `xOn`, in a mode that wants the motor on | a start past the start limit and the permissives, and not in the history. Interlocks and faults still stop it |
+| `aAge` | written old: starts beyond the limit; written 0: no start for one window; negative counts as 0 (M13) |
+| timers (`ET`) | that alarm or fault comes at once, or one delay later; written again and again: never |
+| `fbTs.xInit`, `fbTs.tOld`, where the block measures its time | written again and again: all time of the block stands still (no supervision, no integral, no ramp, no filter), or runs up to 1 s in every call |
+| integral `rI` | the output jumps, inside `OutLo` to `OutHi`. With an I part it leaves the limit as soon as the error asks for it (P9) and comes back with `Ti`; with `Ti` 0 it stays until Manual and back |
+| D part | the output jumps, inside `OutLo` to `OutHi`, and comes back with `Td` / 10: from 1E11 the output is at a limit for about 3 times `Td` |
+| `xPidOld` | written FALSE again and again: the controller stands still |
+| `rOutOld`, the held output | with a bad PV and `BadAct` 0, or tracking with no number at `TrkVal`: the output goes to the value written, 0 to 100, and stays there until the PV is good or tracking ends |
+| set value ramp `rSp` | the set value jumps, inside `SpLo` to `SpHi`, and comes back on the ramp (P10) |
+| filter of the measurement | the value jumps, to any number below 2^40, and comes back with `FiltT`: from 1E11 that takes 30 times `FiltT`. A false limit alarm, or a true one hidden for that long |
+| `xInit`, `nModeOld`, the memory of edges | as if the block were started again, a button pressed, or a press missed |
+| running hours, start counters | wrong for good |
+| parameters, modes, `Sim`, and interlock inputs that nothing is wired to | they are pins: the block takes them |
+
+The checks of the parameters (`fbK<pin>`) have a pin `X` by reference. Its symbol gives the value of the parameter itself, not an address (read on the runtime); so a write there is a write into the parameter.
+
+**What a thrown-away number costs**
+
+| Memory | Starts again from | Cost |
+|---|---|---|
+| held output of the controller | `OpOut`, which follows it | none: a valve held at 60 % stays there (N10) |
+| integral | its copy; both spoiled: the last output | none; no jump |
+| set value of the operator | its copy | none: on a ramp the target stays, not the point reached (N18) |
+| set value ramp | the last set value | no jump |
+| D part | 0, the integral takes over what it gave | no jump, the D action of that moment |
+| filter of the measurement | the last value | no jump |
+| any delay | 0 | that alarm or fault comes up to one delay later |
+| age of a start | the next newer start; the newest counts as now | fewer starts for a while, never one more than allowed (N11) |
+| running hours | the hours on the page | less than 0.02 h |
+
+The limit is 2^40. The largest numbers that may rightly be there stay: 30 years of running, a travel time of years, an energy counter of 1E11, an integral of 1E6 (N14 to N17).
+
+`ParLim` and bit 10 stand for the call in which a parameter was replaced. A page that polls can miss that: hold it for a minute in your program if the operator must see it.
+Memory that was thrown away gives no sign.
+
+**To park a limit, write 1E11, not 1E30.** For the start limit of the motor write `MaxStarts` 0. A `StartWin` of 1E9 s (31 years) or more counts as parked too: no start limit, and `ParLim` shows it (M9). From 2^40 on a value is no number for this library: the last good one stays in force, or the default of the pin if there was none, and
+its alarm is active again (N19, N20). Look at this when you bring in a project whose limits are parked at a huge number.
+
+## Add a device
+
+One entry in `devices.json`, then `gen.py`, `sources`, `build`, `load`: instance, wiring and alarms are there. `P02` was added this way. The
+page takes the faceplate and its texts from the same file; the symbol on the overview is one line in `page.py`.
+
+## Use the library in another project
+
+- `tc.sh lib-use DevLib 1.0 Examples`; on another machine install the library there first (`sources lib`, `lib-save`).
+- Declare the instance and call it in every cycle: `P01(RunFb := ..., OvlOk := ..., AutoCmd := ...);`. Nothing has to be declared as
+  persistent by the caller. `OvlOk` has no healthy default: not wired gives fault 4.
+- `TS` = 0: the block measures its cycle. A value above 0 is the time since the last call in seconds, at most 1. A wrong one is wrong on both sides: too large, and faults
+  and alarms come early and the controller runs too fast; too small, and all supervision is slow (0.001 in a task of 100 ms makes 50 s of a delay of 0.5 s). A client can write the pin too: give `TS` in the call
+  (`TS := 0.0`, or your cycle time), then what it wrote is gone before the block reads it (D5). The test devices `TM1` to `TP2` of the demo are called without it, because the tests write it: do not copy that.
+- **Leave `LONG_TEST` out** (`demo/30_long.st` and its call in `MAIN`): it belongs to the tests, and its `xRun` makes every cycle long.
+- `FB_ALARMS` keeps an alarm while it is active or not acknowledged, so everything that flashes on the page has its line; one that has gone says so (D6). The blocks acknowledge by device: a new alarm of a device shows its other
+  lines as not acknowledged again. Each alarm has a fixed number, at most 64; no index is in reach of a client (N24).
+- Operator pins (`OpStart`, `OpReset` ...) are inputs that the block sets back. Write them from the page, do not wire them.
+- Extra outputs beyond the common contract: `RunCmd`, `StartWait`, `IlkAct`, `Unack`, `OpenCmd`, `Travel`, `PvMeas`, `Err`, `Trk`, `PvUsed`,
+  `AlmDev`.
+
+## Not built
+
+- The alarms are an own list in the PLC (`FB_ALARMS`), not TwinCAT's event logger, which was not tried.
+- A motor with speed control, a valve with position feedback, a totaliser.
+
+## Time in the tests
+
+- The long tests get their time from the test (`TS`) or run the plant faster (`SPEED`), and count PLC cycles: the clock of a user-mode runtime
+  is some percent slower than the wall clock.
+
+## Not tested
+
+Real hardware; real power loss (only a restart of TwinCAT); the start window, service interval and other long times at their real length;
+writing numbers in the input boxes of the page by script; the faceplate buttons for service, suppression and simulation; more than one page
+open at a time; users and logins.

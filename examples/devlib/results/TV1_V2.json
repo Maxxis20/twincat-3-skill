@@ -1,0 +1,56 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "Man open, Ilk2 0, then 1",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and closed",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "FirstOut": 0,
+    "Closed": true,
+    "Out": false
+   }
+  },
+  {
+   "check": "open",
+   "ok": true,
+   "seen": {
+    "Out": true,
+    "Opened": true
+   }
+  },
+  {
+   "check": "fail position in one cycle",
+   "ok": true,
+   "cycles": 1
+  },
+  {
+   "check": "first-out 2, no fault",
+   "ok": true,
+   "seen": {
+    "FirstOut": 2,
+    "Fault": false,
+    "IlkAct": true
+   }
+  },
+  {
+   "check": "healed: stays",
+   "ok": true,
+   "seen": {
+    "Out": false
+   }
+  },
+  {
+   "check": "opens on the operator",
+   "ok": true,
+   "seen": {
+    "Out": true,
+    "FirstOut": 0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

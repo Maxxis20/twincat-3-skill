@@ -1,0 +1,25 @@
+{
+ "library": "DevLib",
+ "version": "1.0",
+ "company": "Examples",
+ "title": "Tank T01 - device library demo",
+ "cycle_ms": 100,
+ "_bind": "A binding is an ST expression over device pins (TAG.Pin), the plant model (T01.Pin) and MAIN's variables RUN and SupplyOk. An input without a binding is free: a page or a test writes MAIN.<TAG>.<Pin>.",
+ "plant": {"tag": "T01", "type": "FB_TANK", "desc": "Tank 0.5 m2, 2.0 m (plant model)", "bind": {"PumpQ": "P01.Out", "XvQ": "XV01.Out", "FcvCmd": "LIC01.Out", "Supply": "SupplyOk"}, "par": {}},
+ "devices": [
+  {"tag": "LT01", "type": "LibAnalog", "desc": "Tank T01 level", "unit": "%", "bind": {"Raw": "T01.LtMa"}, "par": {"EuLo": 0.0, "EuHi": 100.0, "LimHH": 90.0, "LimH": 80.0, "LimL": 20.0, "LimLL": 10.0, "Hyst": 1.0, "FiltT": 2.0}, "ilk_text": {}},
+  {"tag": "XV01", "type": "LibValve", "desc": "Tank outlet valve, fail closed", "bind": {"AutoCmd": "RUN", "ZSO": "T01.Zso", "ZSC": "T01.Zsc", "Ilk1": "not LT01.LL"}, "par": {"FailPos": false, "TravTime": 15.0, "OpMode": 2}, "ilk_text": {"Ilk1": "Level LT01 not low-low (pump seal)"}},
+  {"tag": "P01", "type": "LibMotor", "desc": "Feed pump", "bind": {"AutoCmd": "RUN", "RunFb": "T01.RunFb", "OvlOk": "T01.OvlOk", "SafIlk1": "T01.LshhOk", "PrcIlk1": "not LT01.HH", "PrcIlk2": "not LT01.Bad", "Perm1": "SupplyOk"}, "par": {"OpMode": 2, "MaxStarts": 20}, "ilk_text": {"SafIlk1": "LSHH01 level high-high (95 %)", "PrcIlk1": "Level LT01 not high-high (90 %)", "PrcIlk2": "Level LT01 signal good", "Perm1": "Feed supply available (SupplyOk)"}},
+  {"tag": "P02", "type": "LibMotor", "desc": "Spare feed pump (simulated, Off)", "bind": {}, "par": {"OpMode": 0, "Sim": true}, "ilk_text": {}},
+  {"tag": "LIC01", "type": "LibPid", "desc": "Tank T01 level control on FCV01", "unit": "%", "bind": {"Pv": "LT01.Pv", "PvBad": "LT01.Bad", "TrkOn": "not XV01.Opened", "TrkVal": "0.0"}, "par": {"Dir": true, "OpSp": 50.0, "OpMode": 2, "Kp": 2.0, "Ti": 120.0, "SafeOut": 0.0}, "ilk_text": {}},
+  {"tag": "TM1", "type": "LibMotor", "desc": "Test motor (inputs free for the tests)", "test": true, "bind": {}, "par": {"OpMode": 0, "OvlOk": true}, "ilk_text": {"SafIlk1": "Test safety interlock 1", "PrcIlk1": "Test process interlock 1", "PrcIlk2": "Test process interlock 2", "Perm1": "Test permissive 1"}},
+  {"tag": "TM2", "type": "LibMotor", "desc": "Test motor for the start limit", "test": true, "bind": {}, "par": {"OpMode": 0, "OvlOk": true}, "ilk_text": {}},
+  {"tag": "TM3", "type": "LibMotor", "desc": "Test motor for the counters", "test": true, "bind": {}, "par": {"OpMode": 0, "OvlOk": true}, "ilk_text": {}},
+  {"tag": "TV1", "type": "LibValve", "desc": "Test valve (inputs free for the tests)", "test": true, "bind": {}, "par": {"OpMode": 2, "ZSC": true}, "ilk_text": {"Ilk1": "Test interlock 1", "Ilk2": "Test interlock 2"}},
+  {"tag": "TA1", "type": "LibAnalog", "desc": "Test measurement (inputs free for the tests)", "unit": "%", "test": true, "bind": {}, "par": {"Raw": 12.0}, "ilk_text": {}},
+  {"tag": "TA2", "type": "LibAnalog", "desc": "Test measurement with a wire break from the first call", "test": true, "bind": {}, "par": {"Raw": 0.0}, "ilk_text": {}},
+  {"tag": "TM4", "type": "LibMotor", "desc": "Test motor in Auto behind TA2", "test": true, "bind": {"AutoCmd": "TRUE", "RunFb": "TM4.Out", "OvlOk": "TRUE", "PrcIlk1": "not TA2.Bad"}, "par": {"OpMode": 2, "MaxStarts": 0}, "ilk_text": {"PrcIlk1": "TA2 signal good"}},
+  {"tag": "TP1", "type": "LibPid", "desc": "Test controller (inputs free for the tests)", "unit": "%", "test": true, "bind": {}, "par": {"OpMode": 1, "OpSp": 50.0, "Pv": 50.0}, "ilk_text": {}},
+  {"tag": "TP2", "type": "LibPid", "desc": "Test controller for the long tests", "unit": "%", "test": true, "bind": {}, "par": {"OpMode": 1, "OpSp": 50.0, "Pv": 50.0}, "ilk_text": {}}
+ ]
+}

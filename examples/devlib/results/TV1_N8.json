@@ -1,0 +1,414 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "A4d: NaN, infinity, 3E38 written into the timers of the valve",
+ "samples": [],
+ "checks": [
+  {
+   "check": "NaN in fbTs.OVR",
+   "ok": true,
+   "seen": {
+    "fbTs.OVR": 0.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbTs.TS",
+   "ok": true,
+   "seen": {
+    "fbTs.TS": 0.1,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbSim.DLY",
+   "ok": true,
+   "seen": {
+    "fbSim.DLY": 5.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbSim.TS",
+   "ok": true,
+   "seen": {
+    "fbSim.TS": 0.1,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbSim.ET",
+   "ok": true,
+   "seen": {
+    "fbSim.ET": 0.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbTrav.DLY",
+   "ok": true,
+   "seen": {
+    "fbTrav.DLY": 15.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbTrav.TS",
+   "ok": true,
+   "seen": {
+    "fbTrav.TS": 0.1,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbTrav.ET",
+   "ok": true,
+   "seen": {
+    "fbTrav.ET": 0.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbLeft.DLY",
+   "ok": true,
+   "seen": {
+    "fbLeft.DLY": 2.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbLeft.TS",
+   "ok": true,
+   "seen": {
+    "fbLeft.TS": 0.1,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbLeft.ET",
+   "ok": true,
+   "seen": {
+    "fbLeft.ET": 0.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbBoth.DLY",
+   "ok": true,
+   "seen": {
+    "fbBoth.DLY": 1.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbBoth.TS",
+   "ok": true,
+   "seen": {
+    "fbBoth.TS": 0.1,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbBoth.ET",
+   "ok": true,
+   "seen": {
+    "fbBoth.ET": 0.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbKTravTime.Old",
+   "ok": true,
+   "seen": {
+    "fbKTravTime.Old": 15.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbTs.OVR",
+   "ok": true,
+   "seen": {
+    "fbTs.OVR": 0.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbTs.TS",
+   "ok": true,
+   "seen": {
+    "fbTs.TS": 0.1,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbSim.DLY",
+   "ok": true,
+   "seen": {
+    "fbSim.DLY": 5.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbSim.TS",
+   "ok": true,
+   "seen": {
+    "fbSim.TS": 0.1,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbSim.ET",
+   "ok": true,
+   "seen": {
+    "fbSim.ET": 0.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbTrav.DLY",
+   "ok": true,
+   "seen": {
+    "fbTrav.DLY": 15.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbTrav.TS",
+   "ok": true,
+   "seen": {
+    "fbTrav.TS": 0.1,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbTrav.ET",
+   "ok": true,
+   "seen": {
+    "fbTrav.ET": 0.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbLeft.DLY",
+   "ok": true,
+   "seen": {
+    "fbLeft.DLY": 2.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbLeft.TS",
+   "ok": true,
+   "seen": {
+    "fbLeft.TS": 0.1,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbLeft.ET",
+   "ok": true,
+   "seen": {
+    "fbLeft.ET": 0.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbBoth.DLY",
+   "ok": true,
+   "seen": {
+    "fbBoth.DLY": 1.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbBoth.TS",
+   "ok": true,
+   "seen": {
+    "fbBoth.TS": 0.1,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbBoth.ET",
+   "ok": true,
+   "seen": {
+    "fbBoth.ET": 0.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbKTravTime.Old",
+   "ok": true,
+   "seen": {
+    "fbKTravTime.Old": 15.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbTs.OVR",
+   "ok": true,
+   "seen": {
+    "fbTs.OVR": 0.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbTs.TS",
+   "ok": true,
+   "seen": {
+    "fbTs.TS": 0.1,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbSim.DLY",
+   "ok": true,
+   "seen": {
+    "fbSim.DLY": 5.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbSim.TS",
+   "ok": true,
+   "seen": {
+    "fbSim.TS": 0.1,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbSim.ET",
+   "ok": true,
+   "seen": {
+    "fbSim.ET": 0.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbTrav.DLY",
+   "ok": true,
+   "seen": {
+    "fbTrav.DLY": 15.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbTrav.TS",
+   "ok": true,
+   "seen": {
+    "fbTrav.TS": 0.1,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbTrav.ET",
+   "ok": true,
+   "seen": {
+    "fbTrav.ET": 0.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbLeft.DLY",
+   "ok": true,
+   "seen": {
+    "fbLeft.DLY": 2.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbLeft.TS",
+   "ok": true,
+   "seen": {
+    "fbLeft.TS": 0.1,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbLeft.ET",
+   "ok": true,
+   "seen": {
+    "fbLeft.ET": 0.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbBoth.DLY",
+   "ok": true,
+   "seen": {
+    "fbBoth.DLY": 1.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbBoth.TS",
+   "ok": true,
+   "seen": {
+    "fbBoth.TS": 0.1,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbBoth.ET",
+   "ok": true,
+   "seen": {
+    "fbBoth.ET": 0.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbKTravTime.Old",
+   "ok": true,
+   "seen": {
+    "fbKTravTime.Old": 15.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  }
+ ],
+ "verdict": "pass"
+}

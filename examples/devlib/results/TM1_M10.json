@@ -1,0 +1,75 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "starts in Sim are not in the start history; leaving Sim with the command on closes the contactor and is a start",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "three starts in Sim",
+   "ok": true,
+   "seen": {
+    "RunCmd": true,
+    "StartInh": false,
+    "Out": false
+   }
+  },
+  {
+   "check": "history empty",
+   "ok": true,
+   "seen": {
+    "aAge[1]": 1000000000.0
+   }
+  },
+  {
+   "check": "Sim off while running: the contactor closes",
+   "ok": true,
+   "seen": {
+    "RunCmd": true,
+    "Out": true
+   }
+  },
+  {
+   "check": "that is a start",
+   "ok": true,
+   "seen": {
+    "aAge[1]": 0.1
+   }
+  },
+  {
+   "check": "second real start: limit",
+   "ok": true,
+   "seen": {
+    "RunCmd": true,
+    "StartInh": true
+   }
+  },
+  {
+   "check": "Sim on while running",
+   "ok": true,
+   "seen": {
+    "RunCmd": true,
+    "Out": false
+   }
+  },
+  {
+   "check": "Sim off again would be the third start: refused, off",
+   "ok": true,
+   "seen": {
+    "RunCmd": false,
+    "Out": false,
+    "Fault": false
+   }
+  }
+ ],
+ "verdict": "pass"
+}

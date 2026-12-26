@@ -1,0 +1,1074 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "A4d: NaN, infinity, 3E38 written into the filter and the timers of the measurement",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test",
+   "ok": true,
+   "seen": {
+    "Bad": false,
+    "H": false,
+    "HH": false,
+    "L": false,
+    "LL": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "NaN in Pv",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in PvMeas",
+   "ok": true,
+   "seen": {
+    "PvMeas": 50.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbTs.OVR",
+   "ok": true,
+   "seen": {
+    "fbTs.OVR": 0.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbTs.TS",
+   "ok": true,
+   "seen": {
+    "fbTs.TS": 0.1,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbBad.DLY",
+   "ok": true,
+   "seen": {
+    "fbBad.DLY": 0.5,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbBad.TS",
+   "ok": true,
+   "seen": {
+    "fbBad.TS": 0.1,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbBad.ET",
+   "ok": true,
+   "seen": {
+    "fbBad.ET": 0.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbGood.DLY",
+   "ok": true,
+   "seen": {
+    "fbGood.DLY": 0.5,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbGood.TS",
+   "ok": true,
+   "seen": {
+    "fbGood.TS": 0.1,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbGood.ET",
+   "ok": true,
+   "seen": {
+    "fbGood.ET": 0.2,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbHH.DLY",
+   "ok": true,
+   "seen": {
+    "fbHH.DLY": 2.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbHH.TS",
+   "ok": true,
+   "seen": {
+    "fbHH.TS": 0.1,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbHH.ET",
+   "ok": true,
+   "seen": {
+    "fbHH.ET": 0.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbH.DLY",
+   "ok": true,
+   "seen": {
+    "fbH.DLY": 5.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbH.TS",
+   "ok": true,
+   "seen": {
+    "fbH.TS": 0.1,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbH.ET",
+   "ok": true,
+   "seen": {
+    "fbH.ET": 0.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbL.DLY",
+   "ok": true,
+   "seen": {
+    "fbL.DLY": 5.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbL.TS",
+   "ok": true,
+   "seen": {
+    "fbL.TS": 0.1,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbL.ET",
+   "ok": true,
+   "seen": {
+    "fbL.ET": 0.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbLL.DLY",
+   "ok": true,
+   "seen": {
+    "fbLL.DLY": 2.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbLL.TS",
+   "ok": true,
+   "seen": {
+    "fbLL.TS": 0.1,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbLL.ET",
+   "ok": true,
+   "seen": {
+    "fbLL.ET": 0.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in rF",
+   "ok": true,
+   "seen": {
+    "rF": 50.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbKRawLo.Old",
+   "ok": true,
+   "seen": {
+    "fbKRawLo.Old": 4.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbKRawHi.Old",
+   "ok": true,
+   "seen": {
+    "fbKRawHi.Old": 20.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbKEuLo.Old",
+   "ok": true,
+   "seen": {
+    "fbKEuLo.Old": 0.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbKEuHi.Old",
+   "ok": true,
+   "seen": {
+    "fbKEuHi.Old": 100.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbKBadLo.Old",
+   "ok": true,
+   "seen": {
+    "fbKBadLo.Old": 3.5999999046325684,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbKBadHi.Old",
+   "ok": true,
+   "seen": {
+    "fbKBadHi.Old": 21.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbKBadDly.Old",
+   "ok": true,
+   "seen": {
+    "fbKBadDly.Old": 0.5,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbKFiltT.Old",
+   "ok": true,
+   "seen": {
+    "fbKFiltT.Old": 0.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbKLimHH.Old",
+   "ok": true,
+   "seen": {
+    "fbKLimHH.Old": 90.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbKLimH.Old",
+   "ok": true,
+   "seen": {
+    "fbKLimH.Old": 80.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbKLimL.Old",
+   "ok": true,
+   "seen": {
+    "fbKLimL.Old": 20.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbKLimLL.Old",
+   "ok": true,
+   "seen": {
+    "fbKLimLL.Old": 10.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbKHyst.Old",
+   "ok": true,
+   "seen": {
+    "fbKHyst.Old": 1.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbKDlyHL.Old",
+   "ok": true,
+   "seen": {
+    "fbKDlyHL.Old": 5.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbKDlyHHLL.Old",
+   "ok": true,
+   "seen": {
+    "fbKDlyHHLL.Old": 2.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "NaN in fbKSubstVal.Old",
+   "ok": true,
+   "seen": {
+    "fbKSubstVal.Old": 0.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in Pv",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in PvMeas",
+   "ok": true,
+   "seen": {
+    "PvMeas": 50.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbTs.OVR",
+   "ok": true,
+   "seen": {
+    "fbTs.OVR": 0.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbTs.TS",
+   "ok": true,
+   "seen": {
+    "fbTs.TS": 0.1,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbBad.DLY",
+   "ok": true,
+   "seen": {
+    "fbBad.DLY": 0.5,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbBad.TS",
+   "ok": true,
+   "seen": {
+    "fbBad.TS": 0.1,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbBad.ET",
+   "ok": true,
+   "seen": {
+    "fbBad.ET": 0.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbGood.DLY",
+   "ok": true,
+   "seen": {
+    "fbGood.DLY": 0.5,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbGood.TS",
+   "ok": true,
+   "seen": {
+    "fbGood.TS": 0.1,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbGood.ET",
+   "ok": true,
+   "seen": {
+    "fbGood.ET": 0.2,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbHH.DLY",
+   "ok": true,
+   "seen": {
+    "fbHH.DLY": 2.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbHH.TS",
+   "ok": true,
+   "seen": {
+    "fbHH.TS": 0.1,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbHH.ET",
+   "ok": true,
+   "seen": {
+    "fbHH.ET": 0.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbH.DLY",
+   "ok": true,
+   "seen": {
+    "fbH.DLY": 5.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbH.TS",
+   "ok": true,
+   "seen": {
+    "fbH.TS": 0.1,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbH.ET",
+   "ok": true,
+   "seen": {
+    "fbH.ET": 0.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbL.DLY",
+   "ok": true,
+   "seen": {
+    "fbL.DLY": 5.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbL.TS",
+   "ok": true,
+   "seen": {
+    "fbL.TS": 0.1,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbL.ET",
+   "ok": true,
+   "seen": {
+    "fbL.ET": 0.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbLL.DLY",
+   "ok": true,
+   "seen": {
+    "fbLL.DLY": 2.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbLL.TS",
+   "ok": true,
+   "seen": {
+    "fbLL.TS": 0.1,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbLL.ET",
+   "ok": true,
+   "seen": {
+    "fbLL.ET": 0.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in rF",
+   "ok": true,
+   "seen": {
+    "rF": 50.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbKRawLo.Old",
+   "ok": true,
+   "seen": {
+    "fbKRawLo.Old": 4.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbKRawHi.Old",
+   "ok": true,
+   "seen": {
+    "fbKRawHi.Old": 20.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbKEuLo.Old",
+   "ok": true,
+   "seen": {
+    "fbKEuLo.Old": 0.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbKEuHi.Old",
+   "ok": true,
+   "seen": {
+    "fbKEuHi.Old": 100.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbKBadLo.Old",
+   "ok": true,
+   "seen": {
+    "fbKBadLo.Old": 3.5999999046325684,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbKBadHi.Old",
+   "ok": true,
+   "seen": {
+    "fbKBadHi.Old": 21.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbKBadDly.Old",
+   "ok": true,
+   "seen": {
+    "fbKBadDly.Old": 0.5,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbKFiltT.Old",
+   "ok": true,
+   "seen": {
+    "fbKFiltT.Old": 0.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbKLimHH.Old",
+   "ok": true,
+   "seen": {
+    "fbKLimHH.Old": 90.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbKLimH.Old",
+   "ok": true,
+   "seen": {
+    "fbKLimH.Old": 80.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbKLimL.Old",
+   "ok": true,
+   "seen": {
+    "fbKLimL.Old": 20.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbKLimLL.Old",
+   "ok": true,
+   "seen": {
+    "fbKLimLL.Old": 10.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbKHyst.Old",
+   "ok": true,
+   "seen": {
+    "fbKHyst.Old": 1.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbKDlyHL.Old",
+   "ok": true,
+   "seen": {
+    "fbKDlyHL.Old": 5.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbKDlyHHLL.Old",
+   "ok": true,
+   "seen": {
+    "fbKDlyHHLL.Old": 2.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "infinity in fbKSubstVal.Old",
+   "ok": true,
+   "seen": {
+    "fbKSubstVal.Old": 0.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in Pv",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in PvMeas",
+   "ok": true,
+   "seen": {
+    "PvMeas": 50.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbTs.OVR",
+   "ok": true,
+   "seen": {
+    "fbTs.OVR": 0.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbTs.TS",
+   "ok": true,
+   "seen": {
+    "fbTs.TS": 0.1,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbBad.DLY",
+   "ok": true,
+   "seen": {
+    "fbBad.DLY": 0.5,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbBad.TS",
+   "ok": true,
+   "seen": {
+    "fbBad.TS": 0.1,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbBad.ET",
+   "ok": true,
+   "seen": {
+    "fbBad.ET": 0.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbGood.DLY",
+   "ok": true,
+   "seen": {
+    "fbGood.DLY": 0.5,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbGood.TS",
+   "ok": true,
+   "seen": {
+    "fbGood.TS": 0.1,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbGood.ET",
+   "ok": true,
+   "seen": {
+    "fbGood.ET": 0.2,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbHH.DLY",
+   "ok": true,
+   "seen": {
+    "fbHH.DLY": 2.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbHH.TS",
+   "ok": true,
+   "seen": {
+    "fbHH.TS": 0.1,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbHH.ET",
+   "ok": true,
+   "seen": {
+    "fbHH.ET": 0.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbH.DLY",
+   "ok": true,
+   "seen": {
+    "fbH.DLY": 5.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbH.TS",
+   "ok": true,
+   "seen": {
+    "fbH.TS": 0.1,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbH.ET",
+   "ok": true,
+   "seen": {
+    "fbH.ET": 0.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbL.DLY",
+   "ok": true,
+   "seen": {
+    "fbL.DLY": 5.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbL.TS",
+   "ok": true,
+   "seen": {
+    "fbL.TS": 0.1,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbL.ET",
+   "ok": true,
+   "seen": {
+    "fbL.ET": 0.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbLL.DLY",
+   "ok": true,
+   "seen": {
+    "fbLL.DLY": 2.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbLL.TS",
+   "ok": true,
+   "seen": {
+    "fbLL.TS": 0.1,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbLL.ET",
+   "ok": true,
+   "seen": {
+    "fbLL.ET": 0.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in rF",
+   "ok": true,
+   "seen": {
+    "rF": 50.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbKRawLo.Old",
+   "ok": true,
+   "seen": {
+    "fbKRawLo.Old": 4.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbKRawHi.Old",
+   "ok": true,
+   "seen": {
+    "fbKRawHi.Old": 20.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbKEuLo.Old",
+   "ok": true,
+   "seen": {
+    "fbKEuLo.Old": 0.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbKEuHi.Old",
+   "ok": true,
+   "seen": {
+    "fbKEuHi.Old": 100.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbKBadLo.Old",
+   "ok": true,
+   "seen": {
+    "fbKBadLo.Old": 3.5999999046325684,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbKBadHi.Old",
+   "ok": true,
+   "seen": {
+    "fbKBadHi.Old": 21.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbKBadDly.Old",
+   "ok": true,
+   "seen": {
+    "fbKBadDly.Old": 0.5,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbKFiltT.Old",
+   "ok": true,
+   "seen": {
+    "fbKFiltT.Old": 0.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbKLimHH.Old",
+   "ok": true,
+   "seen": {
+    "fbKLimHH.Old": 90.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbKLimH.Old",
+   "ok": true,
+   "seen": {
+    "fbKLimH.Old": 80.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbKLimL.Old",
+   "ok": true,
+   "seen": {
+    "fbKLimL.Old": 20.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbKLimLL.Old",
+   "ok": true,
+   "seen": {
+    "fbKLimLL.Old": 10.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbKHyst.Old",
+   "ok": true,
+   "seen": {
+    "fbKHyst.Old": 1.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbKDlyHL.Old",
+   "ok": true,
+   "seen": {
+    "fbKDlyHL.Old": 5.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbKDlyHHLL.Old",
+   "ok": true,
+   "seen": {
+    "fbKDlyHHLL.Old": 2.0,
+    "cycles": 3,
+    "wrong": ""
+   }
+  },
+  {
+   "check": "3E38 in fbKSubstVal.Old",
+   "ok": true,
+   "seen": {
+    "fbKSubstVal.Old": 0.0,
+    "cycles": 2,
+    "wrong": ""
+   }
+  }
+ ],
+ "verdict": "pass"
+}

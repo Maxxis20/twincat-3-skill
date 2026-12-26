@@ -1,0 +1,43 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "a limit parked far away: 1E11 stays, 1E30 is no number for this library, so the last good one is in force again and is shown",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test",
+   "ok": true,
+   "seen": {
+    "Bad": false,
+    "H": false,
+    "HH": false,
+    "L": false,
+    "LL": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "parked at 1E11: no alarm at 100 %",
+   "ok": true,
+   "seen": {
+    "HH": false,
+    "H": false,
+    "ParLim": false
+   }
+  },
+  {
+   "check": "parked at 1E30: the last good one, 90",
+   "ok": true,
+   "seen": {
+    "LimHH": 90.0,
+    "HH": true
+   }
+  },
+  {
+   "check": "shown",
+   "ok": true,
+   "seen": {}
+  }
+ ],
+ "verdict": "pass"
+}

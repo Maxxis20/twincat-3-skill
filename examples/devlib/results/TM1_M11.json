@@ -1,0 +1,191 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "every parameter of the motor that cannot work is shown",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "nothing to show",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "FbTime = -1.0: shown",
+   "ok": true,
+   "seen": {
+    "FbTime": -1.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "FbLoss = -1.0: shown",
+   "ok": true,
+   "seen": {
+    "FbLoss": -1.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "MaxStarts = -1: shown",
+   "ok": true,
+   "seen": {
+    "MaxStarts": -1,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "MaxStarts = 33: shown",
+   "ok": true,
+   "seen": {
+    "MaxStarts": 33,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "StartWin = -1.0: shown",
+   "ok": true,
+   "seen": {
+    "StartWin": -1.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "StartWin = 100000000000.0: shown",
+   "ok": true,
+   "seen": {
+    "StartWin": 99999997952.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "MaintHrs = -1.0: shown",
+   "ok": true,
+   "seen": {
+    "MaintHrs": -1.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "MaintStarts = -1: shown",
+   "ok": true,
+   "seen": {
+    "MaintStarts": -1,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "StartWin = 0.0: shown",
+   "ok": true,
+   "seen": {
+    "StartWin": 0.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "1000 h, interval 1 h: due",
+   "ok": true,
+   "seen": {
+    "MaintDue": true
+   }
+  },
+  {
+   "check": "interval 0: not watched, nothing to show",
+   "ok": true,
+   "seen": {
+    "MaintDue": false,
+    "ParLim": false
+   }
+  },
+  {
+   "check": "50 starts, interval 50: due",
+   "ok": true,
+   "seen": {
+    "MaintDue": true
+   }
+  },
+  {
+   "check": "interval 0: not watched",
+   "ok": true,
+   "seen": {
+    "MaintDue": false,
+    "ParLim": false
+   }
+  }
+ ],
+ "verdict": "pass"
+}

@@ -1,0 +1,52 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "FiltT 0: 81 for 4 s, 79.5, 81 for 6 s, 79.5, 78.9",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test",
+   "ok": true,
+   "seen": {
+    "Bad": false,
+    "H": false,
+    "HH": false,
+    "L": false,
+    "LL": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "no H at 4 s",
+   "ok": true,
+   "seen": {
+    "H": false,
+    "Pv": 80.99999237060547
+   }
+  },
+  {
+   "check": "H at 5 s, the dip restarted the delay",
+   "ok": true,
+   "after_s": 5.1,
+   "allowed_s": [
+    4.8,
+    5.4
+   ]
+  },
+  {
+   "check": "held inside the hysteresis",
+   "ok": true,
+   "seen": {
+    "H": true
+   }
+  },
+  {
+   "check": "clear at 78.9",
+   "ok": true,
+   "seen": {
+    "H": false
+   }
+  }
+ ],
+ "verdict": "pass"
+}

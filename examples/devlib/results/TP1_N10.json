@@ -1,0 +1,130 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "NaN, infinity, 3E38 written into the output while it is held, by hand, tracked and controlled at 60 %; SafeOut 0: it stays where it was",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "held with a bad PV: 60 % before",
+   "ok": true,
+   "seen": {
+    "Out": 60.0
+   }
+  },
+  {
+   "check": "held with a bad PV: nan in Out",
+   "ok": true,
+   "seen": {
+    "Out": 60.0
+   }
+  },
+  {
+   "check": "held with a bad PV: inf in Out",
+   "ok": true,
+   "seen": {
+    "Out": 60.0
+   }
+  },
+  {
+   "check": "held with a bad PV: 3e+38 in Out",
+   "ok": true,
+   "seen": {
+    "Out": 60.0
+   }
+  },
+  {
+   "check": "by hand: 60 % before",
+   "ok": true,
+   "seen": {
+    "Out": 60.0
+   }
+  },
+  {
+   "check": "by hand: nan in Out",
+   "ok": true,
+   "seen": {
+    "Out": 60.0
+   }
+  },
+  {
+   "check": "by hand: inf in Out",
+   "ok": true,
+   "seen": {
+    "Out": 60.0
+   }
+  },
+  {
+   "check": "by hand: 3e+38 in Out",
+   "ok": true,
+   "seen": {
+    "Out": 60.0
+   }
+  },
+  {
+   "check": "tracked: 60 % before",
+   "ok": true,
+   "seen": {
+    "Out": 60.0
+   }
+  },
+  {
+   "check": "tracked: nan in Out",
+   "ok": true,
+   "seen": {
+    "Out": 60.0
+   }
+  },
+  {
+   "check": "tracked: inf in Out",
+   "ok": true,
+   "seen": {
+    "Out": 60.0
+   }
+  },
+  {
+   "check": "tracked: 3e+38 in Out",
+   "ok": true,
+   "seen": {
+    "Out": 60.0
+   }
+  },
+  {
+   "check": "controlled: 60 % before",
+   "ok": true,
+   "seen": {
+    "Out": 60.0
+   }
+  },
+  {
+   "check": "controlled: nan in Out",
+   "ok": true,
+   "seen": {
+    "Out": 60.0
+   }
+  },
+  {
+   "check": "controlled: inf in Out",
+   "ok": true,
+   "seen": {
+    "Out": 60.0
+   }
+  },
+  {
+   "check": "controlled: 3e+38 in Out",
+   "ok": true,
+   "seen": {
+    "Out": 60.0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

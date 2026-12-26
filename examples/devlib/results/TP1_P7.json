@@ -1,0 +1,280 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "every parameter of the controller that cannot work is shown",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "nothing to show",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "Kp = -2.0: shown",
+   "ok": true,
+   "seen": {
+    "Kp": -2.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "Kp = 0.0: shown",
+   "ok": true,
+   "seen": {
+    "Kp": 0.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "Ti = -1.0: shown",
+   "ok": true,
+   "seen": {
+    "Ti": -1.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "Ti = 0.01: shown",
+   "ok": true,
+   "seen": {
+    "Ti": 0.009999999776482582,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "Td = -1.0: shown",
+   "ok": true,
+   "seen": {
+    "Td": -1.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "PvHi = 0.0: shown",
+   "ok": true,
+   "seen": {
+    "PvHi": 0.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "SpLo = 95.0: shown",
+   "ok": true,
+   "seen": {
+    "SpLo": 95.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "SpRate = -1.0: shown",
+   "ok": true,
+   "seen": {
+    "SpRate": -1.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "OutLo = -1.0: shown",
+   "ok": true,
+   "seen": {
+    "OutLo": -1.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "OutHi = 101.0: shown",
+   "ok": true,
+   "seen": {
+    "OutHi": 101.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "OutHi = -1.0: shown",
+   "ok": true,
+   "seen": {
+    "OutHi": -1.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "SafeOut = -1.0: shown",
+   "ok": true,
+   "seen": {
+    "SafeOut": -1.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "SafeOut = 101.0: shown",
+   "ok": true,
+   "seen": {
+    "SafeOut": 101.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "DevLim = -1.0: shown",
+   "ok": true,
+   "seen": {
+    "DevLim": -1.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "DevDly = -1.0: shown",
+   "ok": true,
+   "seen": {
+    "DevDly": -1.0,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "BadAct = 2: shown",
+   "ok": true,
+   "seen": {
+    "BadAct": 2,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "BadAct = -1: shown",
+   "ok": true,
+   "seen": {
+    "BadAct": -1,
+    "ParLim": true
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  }
+ ],
+ "verdict": "pass"
+}

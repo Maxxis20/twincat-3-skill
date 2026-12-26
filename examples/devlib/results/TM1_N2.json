@@ -1,0 +1,199 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "NaN and infinities at every parameter of the motor",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "NaN at FbTime",
+   "ok": true,
+   "seen": {
+    "FbTime": 6.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at FbLoss",
+   "ok": true,
+   "seen": {
+    "FbLoss": 1.5,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at StartWin",
+   "ok": true,
+   "seen": {
+    "StartWin": 3000.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at MaintHrs",
+   "ok": true,
+   "seen": {
+    "MaintHrs": 3900.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at TS",
+   "ok": true,
+   "seen": {
+    "TS": "nan",
+    "cycles": 3,
+    "calls with ParLim": 3
+   }
+  },
+  {
+   "check": "infinity at FbTime",
+   "ok": true,
+   "seen": {
+    "FbTime": 6.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at FbLoss",
+   "ok": true,
+   "seen": {
+    "FbLoss": 1.5,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at StartWin",
+   "ok": true,
+   "seen": {
+    "StartWin": 3000.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at MaintHrs",
+   "ok": true,
+   "seen": {
+    "MaintHrs": 3900.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at TS",
+   "ok": true,
+   "seen": {
+    "TS": "inf",
+    "cycles": 3,
+    "calls with ParLim": 3
+   }
+  },
+  {
+   "check": "minus infinity at FbTime",
+   "ok": true,
+   "seen": {
+    "FbTime": 6.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at FbLoss",
+   "ok": true,
+   "seen": {
+    "FbLoss": 1.5,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at StartWin",
+   "ok": true,
+   "seen": {
+    "StartWin": 3000.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at MaintHrs",
+   "ok": true,
+   "seen": {
+    "MaintHrs": 3900.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at TS",
+   "ok": true,
+   "seen": {
+    "TS": "-inf",
+    "cycles": 3,
+    "calls with ParLim": 3
+   }
+  },
+  {
+   "check": "3E38 at FbTime",
+   "ok": true,
+   "seen": {
+    "FbTime": 6.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at FbLoss",
+   "ok": true,
+   "seen": {
+    "FbLoss": 1.5,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at StartWin",
+   "ok": true,
+   "seen": {
+    "StartWin": 3000.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at MaintHrs",
+   "ok": true,
+   "seen": {
+    "MaintHrs": 3900.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at TS",
+   "ok": true,
+   "seen": {
+    "TS": 3.0000000054977558e+38,
+    "cycles": 2,
+    "calls with ParLim": 2
+   }
+  }
+ ],
+ "verdict": "pass"
+}

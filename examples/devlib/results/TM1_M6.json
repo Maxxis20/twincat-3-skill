@@ -1,0 +1,122 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "faults 2 and 4, a held start button, a missing permissive, a trip while stopped",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "fault 2 at 5 s with feedback while off",
+   "ok": true,
+   "after_s": 5.1,
+   "allowed_s": [
+    4.8,
+    5.4
+   ]
+  },
+  {
+   "check": "reset refused, the cause is there",
+   "ok": true,
+   "seen": {
+    "Fault": true
+   }
+  },
+  {
+   "check": "reset",
+   "ok": true,
+   "seen": {
+    "Fault": false
+   }
+  },
+  {
+   "check": "overload: fault at once",
+   "ok": true,
+   "cycles": 1
+  },
+  {
+   "check": "code 4",
+   "ok": true,
+   "seen": {
+    "FaultCode": 4
+   }
+  },
+  {
+   "check": "reset refused",
+   "ok": true,
+   "seen": {
+    "Fault": true
+   }
+  },
+  {
+   "check": "reset",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "a permissive refuses the start",
+   "ok": true,
+   "seen": {
+    "Out": false
+   }
+  },
+  {
+   "check": "and it is not remembered",
+   "ok": true,
+   "seen": {
+    "Out": false
+   }
+  },
+  {
+   "check": "a permissive does not stop",
+   "ok": true,
+   "seen": {
+    "Out": true
+   }
+  },
+  {
+   "check": "Local keeps the run state",
+   "ok": true,
+   "seen": {
+    "Out": true
+   }
+  },
+  {
+   "check": "a held start button does not start after a trip and reset",
+   "ok": true,
+   "seen": {
+    "Out": false,
+    "Tripped": false
+   }
+  },
+  {
+   "check": "first-out of a trip while stopped",
+   "ok": true,
+   "seen": {
+    "FirstOut": 3,
+    "Tripped": true,
+    "Unack": true
+   }
+  },
+  {
+   "check": "acknowledged, still tripped",
+   "ok": true,
+   "seen": {
+    "Unack": false,
+    "Tripped": true
+   }
+  }
+ ],
+ "verdict": "pass"
+}

@@ -1,0 +1,81 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "NaN and infinities at every parameter of the valve",
+ "samples": [],
+ "checks": [
+  {
+   "check": "NaN at TravTime",
+   "ok": true,
+   "seen": {
+    "TravTime": 14.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at TS",
+   "ok": true,
+   "seen": {
+    "TS": "nan",
+    "cycles": 3,
+    "calls with ParLim": 3
+   }
+  },
+  {
+   "check": "infinity at TravTime",
+   "ok": true,
+   "seen": {
+    "TravTime": 14.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at TS",
+   "ok": true,
+   "seen": {
+    "TS": "inf",
+    "cycles": 2,
+    "calls with ParLim": 3
+   }
+  },
+  {
+   "check": "minus infinity at TravTime",
+   "ok": true,
+   "seen": {
+    "TravTime": 14.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at TS",
+   "ok": true,
+   "seen": {
+    "TS": "-inf",
+    "cycles": 3,
+    "calls with ParLim": 2
+   }
+  },
+  {
+   "check": "3E38 at TravTime",
+   "ok": true,
+   "seen": {
+    "TravTime": 14.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at TS",
+   "ok": true,
+   "seen": {
+    "TS": 3.0000000054977558e+38,
+    "cycles": 2,
+    "calls with ParLim": 2
+   }
+  }
+ ],
+ "verdict": "pass"
+}

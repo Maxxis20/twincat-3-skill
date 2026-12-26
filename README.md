@@ -49,6 +49,7 @@ On one installation: build 4026.29, Windows 11 Pro in a virtual machine on Proxm
 | Folder | What |
 |---|---|
 | `examples/dh-ex2` | a district heating substation, the same controller in structured text, function block diagram and ladder, each with its own simulated plant, one operator page with the three side by side; 15 of 15 tests |
+| `examples/devlib` | a compiled device library with four block types (motor, valve, measurement, controller), a demo tank plant, one faceplate per type in TwinCAT HMI, two page styles; 65 of 65 tests, 6 of 6 long tests and a restart test |
 
 The operator page of `examples/dh-ex2`, made by script: the three controllers with their own plants, settled at -5 °C outdoors ([example](examples/dh-ex2/README.md)):
 
@@ -57,6 +58,14 @@ The operator page of `examples/dh-ex2`, made by script: the three controllers wi
 The hot water alarm of the same example as a function block diagram, made from text and shown in TwinCAT's editor with live values ([example](examples/dh-ex2/README.md)):
 
 ![alarm network in the function block diagram editor](examples/dh-ex2/shot-fbd.png)
+
+The operator page of `examples/devlib` in use, made and operated by script. The feed pump is tripped by the high level switch, and its faceplate shows the first cause ([example](examples/devlib/README.md)):
+
+![demo tank, pump tripped, interlock page of the faceplate](examples/devlib/img/style1-trip-interlocks.png)
+
+The same page in its second style, with the trend of the level controller after two disturbances ([example](examples/devlib/README.md)):
+
+![demo tank, trend of the level controller](examples/devlib/img/pid-trend.png)
 
 ## What you need
 

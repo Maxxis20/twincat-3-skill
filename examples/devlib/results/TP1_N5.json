@@ -1,0 +1,62 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "3E38 as measured value, set value, manual output and tracked value: finite, but it would overflow in the sums",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "Pv: a bad PV, safe output",
+   "ok": true,
+   "seen": {
+    "Forced": true,
+    "Out": 7.0
+   }
+  },
+  {
+   "check": "good again",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "OpSp: runs on with numbers in range",
+   "ok": true,
+   "seen": {
+    "Out": 7.0,
+    "Sp": 50.0
+   }
+  },
+  {
+   "check": "SpExt: runs on with numbers in range",
+   "ok": true,
+   "seen": {
+    "Out": 87.80000305175781,
+    "Sp": 10.0
+   }
+  },
+  {
+   "check": "OpOut: runs on with numbers in range",
+   "ok": true,
+   "seen": {
+    "Out": 87.80000305175781,
+    "Sp": 10.0
+   }
+  },
+  {
+   "check": "TrkVal: output in range",
+   "ok": true,
+   "seen": {
+    "Out": 87.80000305175781
+   }
+  }
+ ],
+ "verdict": "pass"
+}

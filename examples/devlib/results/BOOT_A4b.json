@@ -1,0 +1,50 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "TA2 has a wire break from the first call after the start of the PLC, TM4 in Auto is interlocked on its Bad; healed, broken again",
+ "samples": [],
+ "checks": [
+  {
+   "check": "first 20 cycles: TM4 never on, no start counted",
+   "ok": true,
+   "seen": {
+    "nBootOut": 0,
+    "nBootStarts": 0
+   }
+  },
+  {
+   "check": "bad, motor off",
+   "ok": true,
+   "seen": {
+    "TA2.Bad": true,
+    "TM4.Out": false
+   }
+  },
+  {
+   "check": "good after 0.5 s",
+   "ok": true,
+   "after_s": 0.6,
+   "allowed_s": [
+    0.3,
+    0.8
+   ]
+  },
+  {
+   "check": "one start",
+   "ok": true,
+   "seen": {
+    "TM4.Starts": 1
+   }
+  },
+  {
+   "check": "later BadDly counts: off after 0.5 s",
+   "ok": true,
+   "after_s": 0.6,
+   "allowed_s": [
+    0.3,
+    0.8
+   ]
+  }
+ ],
+ "verdict": "pass"
+}

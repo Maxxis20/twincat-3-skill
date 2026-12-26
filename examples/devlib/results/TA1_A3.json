@@ -1,0 +1,52 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "91 for 1.5 s; then Supp 1 and 91 for 3 s",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test",
+   "ok": true,
+   "seen": {
+    "Bad": false,
+    "H": false,
+    "HH": false,
+    "L": false,
+    "LL": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "no HH",
+   "ok": true,
+   "seen": {
+    "HH": false
+   }
+  },
+  {
+   "check": "HH without its alarm",
+   "ok": true,
+   "seen": {
+    "HH": true,
+    "AlmHH": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "status bit 8",
+   "ok": true,
+   "seen": {
+    "Status": 256
+   }
+  },
+  {
+   "check": "the alarm comes with the suppression gone",
+   "ok": true,
+   "seen": {
+    "AlmHH": true,
+    "Unack": true
+   }
+  }
+ ],
+ "verdict": "pass"
+}

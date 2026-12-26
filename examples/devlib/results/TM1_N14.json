@@ -1,0 +1,47 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "30 years of running hours and a start 30 years ago are numbers that may be there",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "rSec = 9.5e+08 stays",
+   "ok": true,
+   "seen": {
+    "rSec": 950000000.0
+   }
+  },
+  {
+   "check": "rSecSvc = 9.5e+08 stays",
+   "ok": true,
+   "seen": {
+    "rSecSvc": 950000000.0
+   }
+  },
+  {
+   "check": "aAge[32] = 9.5e+08 stays",
+   "ok": true,
+   "seen": {
+    "aAge[32]": 950000001.0000002
+   }
+  },
+  {
+   "check": "the hours on the page",
+   "ok": true,
+   "seen": {
+    "RunHrs": 263888.875
+   }
+  }
+ ],
+ "verdict": "pass"
+}

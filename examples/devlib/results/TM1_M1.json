@@ -1,0 +1,79 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "Man start with the feedback blocked; later the feedback lost while running",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "fault 1 at 5 s",
+   "ok": true,
+   "after_s": 5.2,
+   "allowed_s": [
+    4.5,
+    5.6
+   ]
+  },
+  {
+   "check": "code 1, off",
+   "ok": true,
+   "seen": {
+    "FaultCode": 1,
+    "Out": false
+   }
+  },
+  {
+   "check": "reset: healthy, stays off in Man",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "FaultCode": 0,
+    "Out": false
+   }
+  },
+  {
+   "check": "runs",
+   "ok": true,
+   "seen": {
+    "Out": true,
+    "Running": true,
+    "Fault": false
+   }
+  },
+  {
+   "check": "fault 3 at 1 s",
+   "ok": true,
+   "after_s": 1.1,
+   "allowed_s": [
+    0.8,
+    1.3
+   ]
+  },
+  {
+   "check": "code 3, off",
+   "ok": true,
+   "seen": {
+    "FaultCode": 3,
+    "Out": false
+   }
+  },
+  {
+   "check": "reset: stays off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Out": false
+   }
+  }
+ ],
+ "verdict": "pass"
+}

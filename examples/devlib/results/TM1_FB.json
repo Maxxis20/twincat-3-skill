@@ -1,0 +1,100 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "restart while the old feedback is still there, then a slow run-up; overload behind a fault 1",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "stopped, the feedback lags",
+   "ok": true,
+   "seen": {
+    "Out": false,
+    "Running": true
+   }
+  },
+  {
+   "check": "2.5 s without feedback in a run-up: no fault",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Out": true
+   }
+  },
+  {
+   "check": "now seen, so lost at 1 s",
+   "ok": true,
+   "after_s": 1.1,
+   "allowed_s": [
+    0.8,
+    1.4
+   ]
+  },
+  {
+   "check": "code 3",
+   "ok": true,
+   "seen": {
+    "FaultCode": 3
+   }
+  },
+  {
+   "check": "the old feedback never dropped: accepted",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Out": true
+   }
+  },
+  {
+   "check": "and its loss counts 1 s",
+   "ok": true,
+   "after_s": 1.1,
+   "allowed_s": [
+    0.8,
+    1.4
+   ]
+  },
+  {
+   "check": "no feedback: fault at 5 s",
+   "ok": true,
+   "after_s": 5.0,
+   "allowed_s": [
+    4.5,
+    5.6
+   ]
+  },
+  {
+   "check": "code 1",
+   "ok": true,
+   "seen": {
+    "FaultCode": 1
+   }
+  },
+  {
+   "check": "reset with the overload tripped: the code says so",
+   "ok": true,
+   "seen": {
+    "Fault": true,
+    "FaultCode": 4
+   }
+  },
+  {
+   "check": "reset",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "FaultCode": 0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

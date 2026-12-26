@@ -1,0 +1,59 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "from an output outside OutLo..OutHi into Auto: it starts at the limit and leaves it at once when the error asks for it",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "starts at 20.0",
+   "ok": true,
+   "seen": {
+    "Out": 20.049999237060547,
+    "rI": -39.95000381151835
+   }
+  },
+  {
+   "check": "3 s later it has moved 1 % or more",
+   "ok": true,
+   "seen": {
+    "Out": 21.450000762939453,
+    "rI": -38.55000372250871
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "starts at 80.0",
+   "ok": true,
+   "seen": {
+    "Out": 79.94999694824219,
+    "rI": 139.94999999682108
+   }
+  },
+  {
+   "check": "3 s later it has moved 1 % or more",
+   "ok": true,
+   "seen": {
+    "Out": 78.54999542236328,
+    "rI": 138.54999990781124
+   }
+  }
+ ],
+ "verdict": "pass"
+}

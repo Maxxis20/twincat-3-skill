@@ -1,0 +1,621 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "NaN and infinities at every parameter of the measurement",
+ "samples": [],
+ "checks": [
+  {
+   "check": "NaN at RawLo",
+   "ok": true,
+   "seen": {
+    "RawLo": 4.099999904632568,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at RawHi",
+   "ok": true,
+   "seen": {
+    "RawHi": 20.100000381469727,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at EuLo",
+   "ok": true,
+   "seen": {
+    "EuLo": 1.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at EuHi",
+   "ok": true,
+   "seen": {
+    "EuHi": 101.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at BadLo",
+   "ok": true,
+   "seen": {
+    "BadLo": 3.5,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at BadHi",
+   "ok": true,
+   "seen": {
+    "BadHi": 21.100000381469727,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at BadDly",
+   "ok": true,
+   "seen": {
+    "BadDly": 0.4000000059604645,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at FiltT",
+   "ok": true,
+   "seen": {
+    "FiltT": 0.5,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at LimHH",
+   "ok": true,
+   "seen": {
+    "LimHH": 91.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at LimH",
+   "ok": true,
+   "seen": {
+    "LimH": 81.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at LimL",
+   "ok": true,
+   "seen": {
+    "LimL": 19.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at LimLL",
+   "ok": true,
+   "seen": {
+    "LimLL": 9.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at Hyst",
+   "ok": true,
+   "seen": {
+    "Hyst": 1.100000023841858,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at DlyHL",
+   "ok": true,
+   "seen": {
+    "DlyHL": 5.099999904632568,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at DlyHHLL",
+   "ok": true,
+   "seen": {
+    "DlyHHLL": 2.0999999046325684,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at SubstVal",
+   "ok": true,
+   "seen": {
+    "SubstVal": 33.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "NaN at TS",
+   "ok": true,
+   "seen": {
+    "TS": "nan",
+    "cycles": 2,
+    "calls with ParLim": 3
+   }
+  },
+  {
+   "check": "infinity at RawLo",
+   "ok": true,
+   "seen": {
+    "RawLo": 4.099999904632568,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at RawHi",
+   "ok": true,
+   "seen": {
+    "RawHi": 20.100000381469727,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at EuLo",
+   "ok": true,
+   "seen": {
+    "EuLo": 1.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at EuHi",
+   "ok": true,
+   "seen": {
+    "EuHi": 101.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at BadLo",
+   "ok": true,
+   "seen": {
+    "BadLo": 3.5,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at BadHi",
+   "ok": true,
+   "seen": {
+    "BadHi": 21.100000381469727,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at BadDly",
+   "ok": true,
+   "seen": {
+    "BadDly": 0.4000000059604645,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at FiltT",
+   "ok": true,
+   "seen": {
+    "FiltT": 0.5,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at LimHH",
+   "ok": true,
+   "seen": {
+    "LimHH": 91.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at LimH",
+   "ok": true,
+   "seen": {
+    "LimH": 81.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at LimL",
+   "ok": true,
+   "seen": {
+    "LimL": 19.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at LimLL",
+   "ok": true,
+   "seen": {
+    "LimLL": 9.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at Hyst",
+   "ok": true,
+   "seen": {
+    "Hyst": 1.100000023841858,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at DlyHL",
+   "ok": true,
+   "seen": {
+    "DlyHL": 5.099999904632568,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at DlyHHLL",
+   "ok": true,
+   "seen": {
+    "DlyHHLL": 2.0999999046325684,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at SubstVal",
+   "ok": true,
+   "seen": {
+    "SubstVal": 33.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "infinity at TS",
+   "ok": true,
+   "seen": {
+    "TS": "inf",
+    "cycles": 3,
+    "calls with ParLim": 3
+   }
+  },
+  {
+   "check": "minus infinity at RawLo",
+   "ok": true,
+   "seen": {
+    "RawLo": 4.099999904632568,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at RawHi",
+   "ok": true,
+   "seen": {
+    "RawHi": 20.100000381469727,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at EuLo",
+   "ok": true,
+   "seen": {
+    "EuLo": 1.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at EuHi",
+   "ok": true,
+   "seen": {
+    "EuHi": 101.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at BadLo",
+   "ok": true,
+   "seen": {
+    "BadLo": 3.5,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at BadHi",
+   "ok": true,
+   "seen": {
+    "BadHi": 21.100000381469727,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at BadDly",
+   "ok": true,
+   "seen": {
+    "BadDly": 0.4000000059604645,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at FiltT",
+   "ok": true,
+   "seen": {
+    "FiltT": 0.5,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at LimHH",
+   "ok": true,
+   "seen": {
+    "LimHH": 91.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at LimH",
+   "ok": true,
+   "seen": {
+    "LimH": 81.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at LimL",
+   "ok": true,
+   "seen": {
+    "LimL": 19.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at LimLL",
+   "ok": true,
+   "seen": {
+    "LimLL": 9.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at Hyst",
+   "ok": true,
+   "seen": {
+    "Hyst": 1.100000023841858,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at DlyHL",
+   "ok": true,
+   "seen": {
+    "DlyHL": 5.099999904632568,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at DlyHHLL",
+   "ok": true,
+   "seen": {
+    "DlyHHLL": 2.0999999046325684,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at SubstVal",
+   "ok": true,
+   "seen": {
+    "SubstVal": 33.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "minus infinity at TS",
+   "ok": true,
+   "seen": {
+    "TS": "-inf",
+    "cycles": 3,
+    "calls with ParLim": 3
+   }
+  },
+  {
+   "check": "3E38 at RawLo",
+   "ok": true,
+   "seen": {
+    "RawLo": 4.099999904632568,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at RawHi",
+   "ok": true,
+   "seen": {
+    "RawHi": 20.100000381469727,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at EuLo",
+   "ok": true,
+   "seen": {
+    "EuLo": 1.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at EuHi",
+   "ok": true,
+   "seen": {
+    "EuHi": 101.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at BadLo",
+   "ok": true,
+   "seen": {
+    "BadLo": 3.5,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at BadHi",
+   "ok": true,
+   "seen": {
+    "BadHi": 21.100000381469727,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at BadDly",
+   "ok": true,
+   "seen": {
+    "BadDly": 0.4000000059604645,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at FiltT",
+   "ok": true,
+   "seen": {
+    "FiltT": 0.5,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at LimHH",
+   "ok": true,
+   "seen": {
+    "LimHH": 91.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at LimH",
+   "ok": true,
+   "seen": {
+    "LimH": 81.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at LimL",
+   "ok": true,
+   "seen": {
+    "LimL": 19.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at LimLL",
+   "ok": true,
+   "seen": {
+    "LimLL": 9.0,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at Hyst",
+   "ok": true,
+   "seen": {
+    "Hyst": 1.100000023841858,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at DlyHL",
+   "ok": true,
+   "seen": {
+    "DlyHL": 5.099999904632568,
+    "cycles": 2,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at DlyHHLL",
+   "ok": true,
+   "seen": {
+    "DlyHHLL": 2.0999999046325684,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at SubstVal",
+   "ok": true,
+   "seen": {
+    "SubstVal": 33.0,
+    "cycles": 3,
+    "calls with ParLim": 1
+   }
+  },
+  {
+   "check": "3E38 at TS",
+   "ok": true,
+   "seen": {
+    "TS": 3.0000000054977558e+38,
+    "cycles": 2,
+    "calls with ParLim": 2
+   }
+  }
+ ],
+ "verdict": "pass"
+}

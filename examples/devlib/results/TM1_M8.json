@@ -1,0 +1,45 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "Auto: overload with a contactor that stays in; the overload heals, reset",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "fault 4",
+   "ok": true,
+   "seen": {
+    "FaultCode": 4,
+    "Out": false
+   }
+  },
+  {
+   "check": "the feedback is still there: now fault 2, no start",
+   "ok": true,
+   "seen": {
+    "Fault": true,
+    "FaultCode": 2,
+    "Out": false
+   }
+  },
+  {
+   "check": "contactor out: reset, Auto starts",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "FaultCode": 0,
+    "Out": true
+   }
+  }
+ ],
+ "verdict": "pass"
+}

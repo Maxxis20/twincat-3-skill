@@ -1,0 +1,151 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "two starts allowed in an hour, both used; NaN, infinity, 3E38 in the start history: never one start more",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "limit reached",
+   "ok": true,
+   "seen": {
+    "StartInh": true
+   }
+  },
+  {
+   "check": "nan in aAge[2]: still reached",
+   "ok": true,
+   "seen": {
+    "StartInh": true,
+    "StartWait": 3594.39990234375
+   }
+  },
+  {
+   "check": "no start",
+   "ok": true,
+   "seen": {
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "limit reached",
+   "ok": true,
+   "seen": {
+    "StartInh": true
+   }
+  },
+  {
+   "check": "nan in aAge[1]: still reached",
+   "ok": true,
+   "seen": {
+    "StartInh": true,
+    "StartWait": 3499.5
+   }
+  },
+  {
+   "check": "no start",
+   "ok": true,
+   "seen": {
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "limit reached",
+   "ok": true,
+   "seen": {
+    "StartInh": true
+   }
+  },
+  {
+   "check": "inf in aAge[2]: still reached",
+   "ok": true,
+   "seen": {
+    "StartInh": true,
+    "StartWait": 3594.39990234375
+   }
+  },
+  {
+   "check": "no start",
+   "ok": true,
+   "seen": {
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "limit reached",
+   "ok": true,
+   "seen": {
+    "StartInh": true
+   }
+  },
+  {
+   "check": "inf in aAge[1]: still reached",
+   "ok": true,
+   "seen": {
+    "StartInh": true,
+    "StartWait": 3499.5
+   }
+  },
+  {
+   "check": "no start",
+   "ok": true,
+   "seen": {
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "limit reached",
+   "ok": true,
+   "seen": {
+    "StartInh": true
+   }
+  },
+  {
+   "check": "3e+38 in aAge[2]: still reached",
+   "ok": true,
+   "seen": {
+    "StartInh": true,
+    "StartWait": 3594.39990234375
+   }
+  },
+  {
+   "check": "no start",
+   "ok": true,
+   "seen": {
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "limit reached",
+   "ok": true,
+   "seen": {
+    "StartInh": true
+   }
+  },
+  {
+   "check": "3e+38 in aAge[1]: still reached",
+   "ok": true,
+   "seen": {
+    "StartInh": true,
+    "StartWait": 3499.5
+   }
+  },
+  {
+   "check": "no start",
+   "ok": true,
+   "seen": {
+    "RunCmd": false
+   }
+  }
+ ],
+ "verdict": "pass"
+}

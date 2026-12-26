@@ -1,0 +1,104 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "both limits; an end position lost; not closed; fail open",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and closed",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "FirstOut": 0,
+    "Closed": true,
+    "Out": false
+   }
+  },
+  {
+   "check": "both limits: fault at 1 s",
+   "ok": true,
+   "after_s": 1.1,
+   "allowed_s": [
+    0.9,
+    1.4
+   ]
+  },
+  {
+   "check": "code 3",
+   "ok": true,
+   "seen": {
+    "FaultCode": 3
+   }
+  },
+  {
+   "check": "reset refused, the cause is there",
+   "ok": true,
+   "seen": {
+    "Fault": true
+   }
+  },
+  {
+   "check": "reset",
+   "ok": true,
+   "seen": {
+    "Fault": false
+   }
+  },
+  {
+   "check": "end position lost: fault at 2 s",
+   "ok": true,
+   "after_s": 2.1,
+   "allowed_s": [
+    1.9,
+    2.4
+   ]
+  },
+  {
+   "check": "code 4",
+   "ok": true,
+   "seen": {
+    "FaultCode": 4
+   }
+  },
+  {
+   "check": "reset",
+   "ok": true,
+   "seen": {
+    "Fault": false
+   }
+  },
+  {
+   "check": "does not close: fault at 2 s",
+   "ok": true,
+   "after_s": 2.2,
+   "allowed_s": [
+    1.9,
+    2.5
+   ]
+  },
+  {
+   "check": "code 2",
+   "ok": true,
+   "seen": {
+    "FaultCode": 2
+   }
+  },
+  {
+   "check": "travel time below one cycle: ParLim",
+   "ok": true,
+   "seen": {
+    "ParLim": true
+   }
+  },
+  {
+   "check": "fail open: open without the solenoid",
+   "ok": true,
+   "seen": {
+    "OpenCmd": true,
+    "Out": false,
+    "Opened": true
+   }
+  }
+ ],
+ "verdict": "pass"
+}

@@ -1,0 +1,177 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "a gain of 2 and of -2: output at a limit for 300 s, then the error turns; TS 1.0 from the test: about ten times real time",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "gain 2.0: shown only when negative",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "gain 2.0, Pv 60.0: at the limit",
+   "ok": true,
+   "after_s": 91.0,
+   "allowed_s": [
+    0,
+    120
+   ]
+  },
+  {
+   "check": "300 s later: still there, I frozen",
+   "ok": true,
+   "seen": {
+    "Out": 100.0,
+    "rI": 80.00000000000001
+   }
+  },
+  {
+   "check": "the error has turned: leaves the limit within 5 s",
+   "ok": true,
+   "after_s": 1.0,
+   "allowed_s": [
+    0,
+    5
+   ]
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "gain 2.0: shown only when negative",
+   "ok": true,
+   "seen": {
+    "ParLim": false
+   }
+  },
+  {
+   "check": "gain 2.0, Pv 40.0: at the limit",
+   "ok": true,
+   "after_s": 61.0,
+   "allowed_s": [
+    0,
+    120
+   ]
+  },
+  {
+   "check": "300 s later: still there, I frozen",
+   "ok": true,
+   "seen": {
+    "Out": 7.815970093361102e-14,
+    "rI": 20.000000000000078
+   }
+  },
+  {
+   "check": "the error has turned: leaves the limit within 5 s",
+   "ok": true,
+   "after_s": 1.0,
+   "allowed_s": [
+    0,
+    5
+   ]
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "gain -2.0: shown only when negative",
+   "ok": true,
+   "seen": {
+    "ParLim": true
+   }
+  },
+  {
+   "check": "gain -2.0, Pv 60.0: at the limit",
+   "ok": true,
+   "after_s": 61.0,
+   "allowed_s": [
+    0,
+    120
+   ]
+  },
+  {
+   "check": "300 s later: still there, I frozen",
+   "ok": true,
+   "seen": {
+    "Out": 7.815970093361102e-14,
+    "rI": 20.000000000000078
+   }
+  },
+  {
+   "check": "the error has turned: leaves the limit within 5 s",
+   "ok": true,
+   "after_s": 1.0,
+   "allowed_s": [
+    0,
+    5
+   ]
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "gain -2.0: shown only when negative",
+   "ok": true,
+   "seen": {
+    "ParLim": true
+   }
+  },
+  {
+   "check": "gain -2.0, Pv 40.0: at the limit",
+   "ok": true,
+   "after_s": 91.0,
+   "allowed_s": [
+    0,
+    120
+   ]
+  },
+  {
+   "check": "300 s later: still there, I frozen",
+   "ok": true,
+   "seen": {
+    "Out": 100.0,
+    "rI": 80.00000000000001
+   }
+  },
+  {
+   "check": "the error has turned: leaves the limit within 5 s",
+   "ok": true,
+   "after_s": 1.0,
+   "allowed_s": [
+    0,
+    5
+   ]
+  }
+ ],
+ "verdict": "pass"
+}

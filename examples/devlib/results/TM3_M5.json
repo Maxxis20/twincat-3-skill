@@ -1,0 +1,83 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "hours since service 3999.95, run 4 min; TS 1.0 from the test: about ten times real time",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "not due",
+   "ok": true,
+   "seen": {
+    "MaintDue": false
+   }
+  },
+  {
+   "check": "due after 180 s of running",
+   "ok": true,
+   "after_s": 180.0,
+   "allowed_s": [
+    176,
+    184
+   ]
+  },
+  {
+   "check": "240 s counted",
+   "ok": true,
+   "seen": {
+    "rSec": 18000240.0,
+    "RunHrsSvc": 4000.0166015625
+   }
+  },
+  {
+   "check": "counted the start, low alarm",
+   "ok": true,
+   "seen": {
+    "Starts": 71,
+    "StartsSvc": 8,
+    "Unack": true
+   }
+  },
+  {
+   "check": "status bit 7",
+   "ok": true,
+   "seen": {
+    "Status": 201
+   }
+  },
+  {
+   "check": "service done",
+   "ok": true,
+   "seen": {
+    "MaintDue": false,
+    "StartsSvc": 0,
+    "Starts": 71
+   }
+  },
+  {
+   "check": "total hours stay",
+   "ok": true,
+   "seen": {
+    "RunHrs": 5000.068359375,
+    "RunHrsSvc": 0.0008333333535119891
+   }
+  },
+  {
+   "check": "due by starts",
+   "ok": true,
+   "seen": {
+    "MaintDue": true
+   }
+  }
+ ],
+ "verdict": "pass"
+}

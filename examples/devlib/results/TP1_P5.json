@@ -1,0 +1,186 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "Td 10: a bad PV heals 10 % away; no number at the other inputs; output limits outside 0..100",
+ "samples": [
+  {
+   "t": 0.01,
+   "Out": 40.0,
+   "rD": 0.0
+  },
+  {
+   "t": 0.03,
+   "Out": 40.0,
+   "rD": 0.0
+  },
+  {
+   "t": 0.14,
+   "Out": 40.016666412353516,
+   "rD": 0.0
+  },
+  {
+   "t": 0.25,
+   "Out": 40.03333282470703,
+   "rD": 0.0
+  },
+  {
+   "t": 0.36,
+   "Out": 40.04999923706055,
+   "rD": 0.0
+  },
+  {
+   "t": 0.46,
+   "Out": 40.06666564941406,
+   "rD": 0.0
+  },
+  {
+   "t": 0.57,
+   "Out": 40.08333206176758,
+   "rD": 0.0
+  },
+  {
+   "t": 0.67,
+   "Out": 40.099998474121094,
+   "rD": 0.0
+  },
+  {
+   "t": 0.78,
+   "Out": 40.11666488647461,
+   "rD": 0.0
+  },
+  {
+   "t": 0.87,
+   "Out": 40.13333511352539,
+   "rD": 0.0
+  },
+  {
+   "t": 0.99,
+   "Out": 40.150001525878906,
+   "rD": 0.0
+  },
+  {
+   "t": 1.09,
+   "Out": 40.16666793823242,
+   "rD": 0.0
+  },
+  {
+   "t": 1.2,
+   "Out": 40.18333435058594,
+   "rD": 0.0
+  },
+  {
+   "t": 1.3,
+   "Out": 40.20000076293945,
+   "rD": 0.0
+  },
+  {
+   "t": 1.41,
+   "Out": 40.21666717529297,
+   "rD": 0.0
+  },
+  {
+   "t": 1.52,
+   "Out": 40.233333587646484,
+   "rD": 0.0
+  },
+  {
+   "t": 1.63,
+   "Out": 40.25,
+   "rD": 0.0
+  },
+  {
+   "t": 1.74,
+   "Out": 40.266666412353516,
+   "rD": 0.0
+  },
+  {
+   "t": 1.84,
+   "Out": 40.28333282470703,
+   "rD": 0.0
+  },
+  {
+   "t": 1.95,
+   "Out": 40.29999923706055,
+   "rD": 0.0
+  }
+ ],
+ "checks": [
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "forced",
+   "ok": true,
+   "seen": {
+    "Forced": true
+   }
+  },
+  {
+   "check": "resumes from the held output: largest step 0.017 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.29999923706055,
+    "rD": 0.0
+   }
+  },
+  {
+   "check": "SpExt: the set value in force stays",
+   "ok": true,
+   "seen": {
+    "Sp": 52.0
+   }
+  },
+  {
+   "check": "tracking",
+   "ok": true,
+   "seen": {
+    "Out": 25.0
+   }
+  },
+  {
+   "check": "TrkVal: the output stays",
+   "ok": true,
+   "seen": {
+    "Out": 25.0
+   }
+  },
+  {
+   "check": "OpOut and OpSp too",
+   "ok": true,
+   "seen": {
+    "Out": 30.0,
+    "OpSp": 52.0
+   }
+  },
+  {
+   "check": "ParLim",
+   "ok": true,
+   "seen": {
+    "ParLim": true
+   }
+  },
+  {
+   "check": "the output stops at 0",
+   "ok": true,
+   "after_s": 0.7,
+   "allowed_s": [
+    0.0,
+    5
+   ]
+  },
+  {
+   "check": "not below",
+   "ok": true,
+   "seen": {
+    "Out": 0.0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

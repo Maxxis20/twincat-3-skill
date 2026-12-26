@@ -1,0 +1,29 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "an energy counter as measurement, up to 1E11",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test",
+   "ok": true,
+   "seen": {
+    "Bad": false,
+    "H": false,
+    "HH": false,
+    "L": false,
+    "LL": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "the value, through the filter",
+   "ok": true,
+   "seen": {
+    "Pv": 99999383552.0,
+    "rF": 99999383530.77756
+   }
+  }
+ ],
+ "verdict": "pass"
+}

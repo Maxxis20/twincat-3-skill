@@ -1,0 +1,25 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "33 parameters that are no number in the very first call of their block: each comes back as the default of its pin",
+ "samples": [],
+ "checks": [
+  {
+   "check": "not at their default",
+   "ok": true,
+   "seen": {
+    "nFirst": 0
+   }
+  },
+  {
+   "check": "some of them",
+   "ok": true,
+   "seen": {
+    "TF_A.LimHH": 90.0,
+    "TF_P.Kp": 2.0,
+    "TF_M.StartWin": 3600.0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

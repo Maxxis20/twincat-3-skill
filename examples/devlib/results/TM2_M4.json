@@ -1,0 +1,115 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "StartWin 120 s, 7 starts in 60 s; TS 0.5 from the test: about five times real time",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and off",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "Tripped": false,
+    "FirstOut": 0,
+    "RunCmd": false
+   }
+  },
+  {
+   "check": "start 1",
+   "ok": true,
+   "seen": {
+    "RunCmd": true
+   }
+  },
+  {
+   "check": "start 2",
+   "ok": true,
+   "seen": {
+    "RunCmd": true
+   }
+  },
+  {
+   "check": "start 3",
+   "ok": true,
+   "seen": {
+    "RunCmd": true
+   }
+  },
+  {
+   "check": "start 4",
+   "ok": true,
+   "seen": {
+    "RunCmd": true
+   }
+  },
+  {
+   "check": "start 5",
+   "ok": true,
+   "seen": {
+    "RunCmd": true
+   }
+  },
+  {
+   "check": "start 6",
+   "ok": true,
+   "seen": {
+    "RunCmd": true
+   }
+  },
+  {
+   "check": "start limit shown",
+   "ok": true,
+   "seen": {
+    "StartInh": true
+   }
+  },
+  {
+   "check": "7th start refused",
+   "ok": true,
+   "seen": {
+    "RunCmd": false,
+    "StartInh": true
+   }
+  },
+  {
+   "check": "inside the window",
+   "ok": true,
+   "seen": {
+    "aAge[6]": 55.5,
+    "StartWait": 64.5
+   }
+  },
+  {
+   "check": "allowed again",
+   "ok": true,
+   "after_s": 64.5,
+   "allowed_s": [
+    61.5,
+    66.5
+   ]
+  },
+  {
+   "check": "when the first start is 120 s old",
+   "ok": true,
+   "seen": {
+    "aAge[6]": 120.0
+   }
+  },
+  {
+   "check": "7th start accepted",
+   "ok": true,
+   "seen": {
+    "RunCmd": true
+   }
+  },
+  {
+   "check": "the limit does not stop a running motor",
+   "ok": true,
+   "seen": {
+    "RunCmd": true,
+    "StartInh": true
+   }
+  }
+ ],
+ "verdict": "pass"
+}

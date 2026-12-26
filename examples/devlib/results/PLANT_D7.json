@@ -1,0 +1,21 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "no number and huge numbers written into the plant model, whose level the README tells to write: the PLC runs, the model goes on",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: no trip, no fault, no start limit",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "32 writes: the PLC runs",
+   "ok": true,
+   "seen": {
+    "T01.LvlPct": 50.400001525878906
+   }
+  }
+ ],
+ "verdict": "pass"
+}

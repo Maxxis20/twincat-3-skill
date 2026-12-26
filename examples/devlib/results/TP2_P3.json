@@ -1,0 +1,44 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "output at OutHi for 300 s by a fixed error, then reversed; TS 1.0 from the test: about ten times real time",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "at the limit",
+   "ok": true,
+   "after_s": 81.0,
+   "allowed_s": [
+    0,
+    120
+   ]
+  },
+  {
+   "check": "300 s later: I frozen",
+   "ok": true,
+   "seen": {
+    "Out": 80.0,
+    "rI": 19.999998728434264
+   }
+  },
+  {
+   "check": "leaves OutHi within 5 s",
+   "ok": true,
+   "after_s": 1.0,
+   "allowed_s": [
+    0,
+    5
+   ]
+  }
+ ],
+ "verdict": "pass"
+}

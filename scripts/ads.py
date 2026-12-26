@@ -174,6 +174,13 @@ def main(a):
             m = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(m)
             tests = [(k, f) for k, f in vars(m).items() if k.startswith("test_") and callable(f) and re.search(rest[1] if len(rest) > 1 else "", k)]
+            try:
+                with pyads.Connection(netid, 10000) as sysm:        # the system service: it knows the build
+                    name, v = sysm.read_device_info()
+                said = f"{name} {v.version}.{v.revision}.{v.build}"
+            except pyads.ADSError:
+                said = "runtime gives no version"
+            print(f"# {said}, {time.strftime('%Y-%m-%d %H:%M')}")
             if not getattr(m, "PARALLEL", False):
                 raise SystemExit(1 if run(p, tests) else 0)
             raise SystemExit(1 if lanes(tests, lambda: pyads.Connection(netid, PORT), ok) else 0)

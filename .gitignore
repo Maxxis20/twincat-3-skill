@@ -12,3 +12,8 @@ __pycache__/
 !examples/dh-ex2/shot-normal.png
 !examples/dh-ex2/shot-fbd.png
 !examples/dh-ex2/shot-ld.png
+!examples/devlib/img/style1-running.png
+!examples/devlib/img/style2-running.png
+!examples/devlib/img/style1-trip-interlocks.png
+!examples/devlib/img/style2-trip-interlocks.png
+!examples/devlib/img/pid-trend.png

@@ -1,0 +1,45 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "Sim: open and close; Sim off",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: healthy and closed",
+   "ok": true,
+   "seen": {
+    "Fault": false,
+    "FirstOut": 0,
+    "Closed": true,
+    "Out": false
+   }
+  },
+  {
+   "check": "closed in Sim, no fault",
+   "ok": true,
+   "seen": {
+    "Closed": true,
+    "Fault": false
+   }
+  },
+  {
+   "check": "limit follows after 5 s",
+   "ok": true,
+   "after_s": 5.2,
+   "allowed_s": [
+    4.9,
+    5.5
+   ]
+  },
+  {
+   "check": "solenoid held off",
+   "ok": true,
+   "seen": {
+    "Out": false,
+    "OpenCmd": true,
+    "Status": 33
+   }
+  }
+ ],
+ "verdict": "pass"
+}

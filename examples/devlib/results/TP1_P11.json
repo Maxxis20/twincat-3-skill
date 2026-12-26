@@ -1,0 +1,46 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "a client writes the output pin while the block holds its output, by a bad PV and by a tracked value that is no number: one call later the held one is back",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "bad PV: 90.0 written, held",
+   "ok": true,
+   "seen": {
+    "Out": 40.0
+   }
+  },
+  {
+   "check": "bad PV: 0.0 written, held",
+   "ok": true,
+   "seen": {
+    "Out": 40.0
+   }
+  },
+  {
+   "check": "tracking a NaN: 90.0 written, held",
+   "ok": true,
+   "seen": {
+    "Out": 40.0
+   }
+  },
+  {
+   "check": "tracking a NaN: 0.0 written, held",
+   "ok": true,
+   "seen": {
+    "Out": 40.0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

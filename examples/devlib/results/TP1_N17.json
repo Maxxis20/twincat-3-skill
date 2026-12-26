@@ -1,0 +1,32 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "a large gain far from the set value: integral and derivative of a million are numbers that may be there",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "rI = 1e+06 stays",
+   "ok": true,
+   "seen": {
+    "rI": 1000000.0
+   }
+  },
+  {
+   "check": "the output is at its limit",
+   "ok": true,
+   "seen": {
+    "Out": 100.0
+   }
+  }
+ ],
+ "verdict": "pass"
+}

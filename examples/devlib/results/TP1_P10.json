@@ -1,0 +1,59 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
+ "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "stimulus": "a finite number far out in the set value ramp: inside SpLo to SpHi in the same call, back to the target on the ramp",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "rSp 1e+11: at most 90",
+   "ok": true,
+   "seen": {
+    "Sp": 88.0
+   }
+  },
+  {
+   "check": "back at 50",
+   "ok": true,
+   "after_s": 3.8,
+   "allowed_s": [
+    0.0,
+    5.0
+   ]
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "rSp -1e+11: at most 10",
+   "ok": true,
+   "seen": {
+    "Sp": 12.0
+   }
+  },
+  {
+   "check": "back at 50",
+   "ok": true,
+   "after_s": 3.8,
+   "allowed_s": [
+    0.0,
+    5.0
+   ]
+  }
+ ],
+ "verdict": "pass"
+}
