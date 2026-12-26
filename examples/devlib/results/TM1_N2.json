@@ -1,6 +1,6 @@
 {
- "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
- "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 23:23",
+ "library": "DevLib 1.0, sources sha256 04394edad94d",
  "stimulus": "NaN and infinities at every parameter of the motor",
  "samples": [],
  "checks": [
@@ -82,7 +82,7 @@
    "ok": true,
    "seen": {
     "StartWin": 3000.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -91,7 +91,7 @@
    "ok": true,
    "seen": {
     "MaintHrs": 3900.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -127,7 +127,7 @@
    "ok": true,
    "seen": {
     "StartWin": 3000.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -136,7 +136,7 @@
    "ok": true,
    "seen": {
     "MaintHrs": 3900.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -154,7 +154,7 @@
    "ok": true,
    "seen": {
     "FbTime": 6.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -163,7 +163,7 @@
    "ok": true,
    "seen": {
     "FbLoss": 1.5,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -172,7 +172,7 @@
    "ok": true,
    "seen": {
     "StartWin": 3000.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -181,7 +181,7 @@
    "ok": true,
    "seen": {
     "MaintHrs": 3900.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -190,8 +190,8 @@
    "ok": true,
    "seen": {
     "TS": 3.0000000054977558e+38,
-    "cycles": 2,
-    "calls with ParLim": 2
+    "cycles": 3,
+    "calls with ParLim": 3
    }
   }
  ],

@@ -1,12 +1,12 @@
-# TwinCAT System 3.1.4026, 2026-12-26 19:33
-# DevLib 1.0, sources sha256 53c8b11e6321, project devdemo
-   the start of TM2 is 4.7 s old, TP1 output 37.0 , cycles 4770
+# TwinCAT System 3.1.4026, 2026-12-26 23:33
+# DevLib 1.0, sources sha256 04394edad94d, project devdemo
+   the start of TM2 is 4.7 s old, TP1 output 37.0 , cycles 6640
 test_before                          6.2 s  PASS
 1 of 1 passed
 --- restart of TwinCAT
-# TwinCAT System 3.1.4026, 2026-12-26 19:34
-   cycles since the restart 164
-   the start of TM2 is 23.9 s old
+# TwinCAT System 3.1.4026, 2026-12-26 23:33
+   cycles since the restart 167
+   the start of TM2 is 24.7 s old
    TP1 in Auto, output 37.0
 test_after                           0.2 s  PASS
 test_reset                           0.8 s  PASS

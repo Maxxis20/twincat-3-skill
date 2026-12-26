@@ -112,6 +112,7 @@ IF nCycle <= 20 THEN
     nBootStarts := TM4.Starts - nStarts0;
 END_IF
 LONG_TEST(); // only for the tests: leave it out in a real plant
+PAIR_TEST(); // the same
 fbAlarms();
 rHrs := P01.RunHrs;
 IF F_IsNum(rHrs) THEN

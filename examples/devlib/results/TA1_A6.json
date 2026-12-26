@@ -1,0 +1,129 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 23:23",
+ "library": "DevLib 1.0, sources sha256 04394edad94d",
+ "stimulus": "a finite number far out in the filter memory, signal good and signal bad: the value starts again from the measurement, or holds inside what the transmitter can show; no limit alarm",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test",
+   "ok": true,
+   "seen": {
+    "Bad": false,
+    "H": false,
+    "HH": false,
+    "L": false,
+    "LL": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "rF 1e+11, signal good: 50 %, no alarm",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0,
+    "HH": false,
+    "LL": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "rF 1e+11, signal bad: held",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0,
+    "Bad": true
+   }
+  },
+  {
+   "check": "start of the test",
+   "ok": true,
+   "seen": {
+    "Bad": false,
+    "H": false,
+    "HH": false,
+    "L": false,
+    "LL": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "rF 107, signal good: 50 %, no alarm",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0,
+    "HH": false,
+    "LL": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "rF 107, signal bad: held",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0,
+    "Bad": true
+   }
+  },
+  {
+   "check": "start of the test",
+   "ok": true,
+   "seen": {
+    "Bad": false,
+    "H": false,
+    "HH": false,
+    "L": false,
+    "LL": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "rF -3, signal good: 50 %, no alarm",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0,
+    "HH": false,
+    "LL": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "rF -3, signal bad: held",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0,
+    "Bad": true
+   }
+  },
+  {
+   "check": "start of the test",
+   "ok": true,
+   "seen": {
+    "Bad": false,
+    "H": false,
+    "HH": false,
+    "L": false,
+    "LL": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "rF -1e+11, signal good: 50 %, no alarm",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0,
+    "HH": false,
+    "LL": false,
+    "Unack": false
+   }
+  },
+  {
+   "check": "rF -1e+11, signal bad: held",
+   "ok": true,
+   "seen": {
+    "Pv": 50.0,
+    "Bad": true
+   }
+  }
+ ],
+ "verdict": "pass"
+}

@@ -423,6 +423,16 @@ def test_TA1_A5(d):
     d.set(Hyst=1.0, Raw=12.0)
 
 
+@case("TA1", "a finite number far out in the filter memory, signal good and signal bad: the value starts again from the measurement, or holds inside what the transmitter can show; no limit alarm")
+def test_TA1_A6(d):
+    for big in 1.0e11, 107.0, -3.0, -1.0e11:             # 3.6 to 21 mA is -2.5 to 106.25 %
+        analog(d); d.set(FiltT=30.0, DlyHL=0.0, DlyHHLL=0.0); time.sleep(0.3); d.p.c.write_by_name("MAIN.TA1.rF", big); time.sleep(0.4)
+        d.ok(f"rF {big:g}, signal good: 50 %, no alarm", abs(d.get("Pv") - 50.0) < 0.1 and not any(d.get(x) for x in ("HH", "H", "L", "LL", "Unack")), "Pv", "HH", "LL", "Unack")
+        d.set(Raw=0.0); time.sleep(1.0); d.p.c.write_by_name("MAIN.TA1.rF", big); time.sleep(0.4)
+        d.ok(f"rF {big:g}, signal bad: held", d.get("Bad") and abs(d.get("Pv") - 50.0) < 0.1, "Pv", "Bad")
+    d.set(Raw=12.0, FiltT=0.0, DlyHL=5.0, DlyHHLL=2.0); time.sleep(0.8); d.pulse("OpAck")
+
+
 @case("", "TA2 has a wire break from the first call after the start of the PLC, TM4 in Auto is interlocked on its Bad; healed, broken again")
 def test_BOOT_A4b(d):
     d.ok("first 20 cycles: TM4 never on, no start counted", d.get("nCycle") > 20 and d.get("nBootOut") == 0 and d.get("nBootStarts") == 0, "nBootOut", "nBootStarts")
@@ -516,16 +526,86 @@ def test_TP1_P8(d):
     d.set(OutLo=0.0, OutHi=100.0)
 
 
-@case("TP1", "a finite number far out in the integral: the output is free again as soon as the error asks for it, the output of the call does not change")
+@case("TP1", "numbers far out, just outside and inside the range written into the integral, with an I part and without: the output goes on from where it was")
 def test_TP1_P9(d):
-    for big, pv, end in ((1.0e11, 40.0, 100.0), (-1.0e11, 60.0, 0.0)):
-        pid(d); d.set(OpMode=2); time.sleep(0.3); d.set(Pv=pv); time.sleep(0.3); d.p.c.write_by_name("MAIN.TP1.rI", big); time.sleep(3.0)
-        d.ok(f"rI {big:g}, the error asks the other way: 3 s later the output has left {end:g} %", abs(d.get("Out") - end) > 0.3 and abs(d.get("rI")) < 200, "Out", "rI")
+    for ti in 120.0, 0.0:
+        for x in (1.0e11, 4000.0, 130.0, 101.0, 60.0, -1.0, -30.0, -1.0e11):
+            pid(d); d.set(Ti=ti, Pv=52.0, OpMode=2); time.sleep(0.4); a = d.get("Out"); d.p.c.write_by_name("MAIN.TP1.rI", x); time.sleep(0.4)
+            d.ok(f"Ti {ti:g}, {x:g} into rI: the output stays", abs(d.get("Out") - a) < 0.2, "Out", "rI")
+        pid(d); d.set(Ti=ti, Pv=52.0, OpMode=2); time.sleep(0.4); a = d.get("Out"); d.p.c.write_by_name("MAIN.TP1.rIOld", 130.0); time.sleep(0.4)
+        d.ok(f"Ti {ti:g}, 130 into its copy: the output stays", abs(d.get("Out") - a) < 0.2, "Out", "rI")
+
+
+def pair(d, **k):
+    """one run of PAIR_TEST: 200 s of LibPid and of the plain controller in one cycle"""
+    for n, v in {**k, "xGo": True}.items():
+        d.p.c.write_by_name("PAIR_TEST." + n, v)
+    d.p.wait("PAIR_TEST.xGo", False, 5)
+
+
+@case("TP2", "side by side with a plain controller that has no limit on its integral, 200 s in the PLC: Manual to Auto at +45, 0 and -45 %, one sample of the measurement 60 % off, both ways, Td 0 and 10, just before Auto, early and late; other gains, Ti 0, the other direction, narrow limits; a jump of 1.5 spans")
+def test_TP2_P15(d):
+    base = dict(rKp=2.0, rTi=120.0, xDir=True, rLo=0.0, rHi=100.0)
+    runs = [({}, err, td, jump, at) for err in (45.0, 0.0, -45.0) for td in (0.0, 10.0) for jump in (60.0, -60.0) for at in (98, 102, 150, 600)]    # Auto comes in call 101
+    runs += [(k, err, 10.0, jump, at) for k in (dict(rKp=0.5, rTi=30.0, xDir=False, rLo=20.0, rHi=60.0), dict(rTi=0.0), dict(rKp=5.0, rTi=10.0, xDir=False))
+             for err in (20.0, 0.0, -20.0) for jump in (60.0, -60.0) for at in (98, 150)]
+    runs += [(k, 0.0, td, jump, 150) for k, td in (({}, 10.0), ({}, 100.0), (dict(rKp=0.05), 100.0)) for jump in (150.0, -150.0)]     # more than one span: a real measurement can do that
+    for k, err, td, jump, at in runs:
+        pair(d, rErr=err, rTd=td, rJump=jump, nJump=at, nWrite=0, **{**base, **k}); a, b, lo, hi = (d.p.get("PAIR_TEST." + x) for x in ("rMax", "rEnd", "rLow", "rHigh")); q = {**base, **k}
+        d.ok(f"{k or ''} error {err:g}, Td {td:g}, jump {jump:g} in call {at}: largest difference of Out {a:.4f} %, after Td {b:.4f} %; plain one {lo:.0f} to {hi:.0f} %",
+             a < 0.02 and (at < 101 or lo < q["rLo"] + 0.01 or hi > q["rHi"] - 0.01 or q["rKp"] < 0.1))
+    for k, v in base.items():
+        d.p.c.write_by_name("PAIR_TEST." + k, v)
+
+
+@case("TP2", "side by side as in P15, and a client writes one of the copies of the integral, or of the memory that tells whether it was in control: 0.1 s after the jump, in the middle of the kick of the D part, and at rest")
+def test_TP2_P16(d):
+    off = lambda n: d.p.c.get_symbol("PAIR_TEST.A." + n).index_offset - d.p.c.get_symbol("PAIR_TEST.A").index_offset
+    jumps = (45.0, -60.0), (-45.0, 60.0), (0.0, 60.0), (0.0, 10.0), (0.0, -10.0)   # 10 %: at the limit in the kick, and the right output is not there
+    runs = [(n, x, at, err, jump) for n in ("rI", "rIOld", "rIOld2") for err, jump in jumps for x in (60.0, 1.0e11, float("nan")) for at in (151, 154, 600)]
+    runs += [(n, x, at, err, jump) for n in ("xPidOld", "xPidOld2", "xPidOld3") for err, jump in jumps for x, at in ((False, 151), (False, 154), (False, 600), (True, 101))]   # TRUE in the call that goes to Auto
+    n0 = d.p.get("PAIR_TEST.nDone")
+    for n, x, at, err, jump in runs:
+        b = isinstance(x, bool)
+        pair(d, rErr=err, rTd=10.0, rJump=jump, nJump=150, nWrite=at, nOff=off(n), xByte=b, xWrite=b and x, rWrite=0.0 if b else x); a, lo, hi = (d.p.get("PAIR_TEST." + k) for k in ("rMax", "rLow", "rHigh"))
+        d.ok(f"{x} into {n} in call {at}, error {err:g}, jump {jump:g}: largest difference of Out {a:.4f} %; plain one {lo:.0f} to {hi:.0f} %", a < 0.02)
+    d.ok(f"all {len(runs)} writes were done", d.p.get("PAIR_TEST.nDone") - n0 == len(runs))
+    d.p.c.write_by_name("PAIR_TEST.nWrite", 0); d.p.c.write_by_name("PAIR_TEST.xByte", False)
+
+
+@case("TP2", "the measurement jumps by 60 % for a moment, D part 1200 % and none, right after Manual to Auto with an error of 45 %: 10 s later the output is where it would be without the jump")
+def test_TP2_P14(d):
+    # TS 0: the block takes the time of the task, 100 ms (values that a test sets go back after it, so TS 1.0 of P3 and P6 does not stay).
+    # "want" integrates without a pause; the block rightly stands still while the kick holds the output at its limit, up to 3 s = 2.3 %. P15 compares exactly
+    for err, td, jump in ((45.0, 0.0, -60.0), (-45.0, 10.0, 60.0)):
+        pid(d, TS=0.0); d.set(Td=td, DevLim=1000.0, Pv=50.0 + err); time.sleep(0.4); t0 = time.time(); d.set(OpMode=2); time.sleep(1.0)
+        d.p.c.write_by_name("MAIN.TP2.Pv", 50.0 + err + jump); time.sleep(0.25); d.p.c.write_by_name("MAIN.TP2.Pv", 50.0 + err); time.sleep(10.0)
+        want = 40.0 + 2.0 * err / 120.0 * (time.time() - t0); d.ok(f"error {err:g}, Td {td:g}, jump {jump:g}: {want:.1f} % +/- 4", abs(d.get("Out") - want) < 4.0, "Out", "rI")
+    d.set(Td=0.0, Pv=50.0, DevLim=10.0, OpMode=1)
+
+
+@case("TP1", "the operator tightens SpLo or SpHi with a ramp of 6 %/min: the set value steps to the new limit at once, and comes back on the ramp when the limit opens")
+def test_TP1_P13(d):
+    for lim, far in ((dict(SpHi=40.0), dict(SpHi=90.0)), (dict(SpLo=60.0), dict(SpLo=10.0))):
+        pid(d); d.set(SpLo=10.0, SpHi=90.0, SpRate=6.0); time.sleep(0.2); want = next(iter(lim.values()))
+        d.set(**lim); time.sleep(0.25); d.ok(f"{lim}: at the limit", abs(d.get("Sp") - want) < 0.05, "Sp")
+        d.set(**far); time.sleep(0.2); d.set(OpSp=50.0); time.sleep(2.0); s = abs(d.get("Sp") - want); d.ok(f"open again, 2 s of ramp: moved {s:.2f} %", 0.1 < s < 0.35, "Sp")
+    d.set(SpRate=0.0, OpSp=50.0)
+
+
+@case("TP1", "a finite number far out in the D part, and in the measurement it compares with: never more than a jump of the measurement over its whole span gives")
+def test_TP1_P12(d):
+    for big in 1.0e11, 20001.0, -20001.0, -1.0e11:        # the range at Kp 2: 20 000 %, ten spans
+        pid(d); d.set(Td=10.0, OpMode=2); time.sleep(0.5); a = d.get("Out"); d.p.c.write_by_name("MAIN.TP1.rD", big); time.sleep(0.4)
+        d.ok(f"rD {big:g}: thrown away, the output stays", abs(d.get("Out") - a) < 0.5, "Out", "rD")
+    pid(d); d.set(Td=10.0, OpMode=2); time.sleep(0.5); a = d.get("Out"); d.p.c.write_by_name("MAIN.TP1.rXOld", 1.0e11); time.sleep(12.0)
+    d.ok("rXOld 1E11: 12 s later the output is back", abs(d.get("Out") - a) < 2.0, "Out", "rD")
+    d.set(Td=0.0)
 
 
 @case("TP1", "a finite number far out in the set value ramp: inside SpLo to SpHi in the same call, back to the target on the ramp")
 def test_TP1_P10(d):
-    for big, lim in ((1.0e11, 90.0), (-1.0e11, 10.0)):
+    for big, lim in ((1.0e11, 90.0), (91.0, 90.0), (9.0, 10.0), (-1.0e11, 10.0)):
         pid(d); d.set(SpLo=10.0, SpHi=90.0, SpRate=600.0); time.sleep(0.2); d.p.c.write_by_name("MAIN.TP1.rSp", big); time.sleep(0.25)
         d.ok(f"rSp {big:g}: at most {lim:g}", 10.0 <= d.get("Sp") <= 90.0, "Sp"); d.until("back at 50", lambda: abs(d.get("Sp") - 50.0) < 0.01, 5.0)
 
@@ -621,7 +701,7 @@ MEMORY = {
     "LibMotor": """RunHrs RunHrsSvc StartWait aAge[1] aAge[2] aAge[6] aAge[32] rSec rSecSvc fbTs.OVR fbTs.TS fbNoOn.DLY fbNoOn.TS fbNoOn.ET fbNoOff.DLY fbNoOff.TS fbNoOff.ET fbLost.DLY fbLost.TS fbLost.ET fbSim.DLY fbSim.TS fbSim.ET fbKFbTime.Old fbKFbLoss.Old fbKStartWin.Old fbKMaintHrs.Old""".split(),
     "LibValve": """fbTs.OVR fbTs.TS fbSim.DLY fbSim.TS fbSim.ET fbTrav.DLY fbTrav.TS fbTrav.ET fbLeft.DLY fbLeft.TS fbLeft.ET fbBoth.DLY fbBoth.TS fbBoth.ET fbKTravTime.Old""".split(),
     "LibAnalog": """Pv PvMeas fbTs.OVR fbTs.TS fbBad.DLY fbBad.TS fbBad.ET fbGood.DLY fbGood.TS fbGood.ET fbHH.DLY fbHH.TS fbHH.ET fbH.DLY fbH.TS fbH.ET fbL.DLY fbL.TS fbL.ET fbLL.DLY fbLL.TS fbLL.ET rF fbKRawLo.Old fbKRawHi.Old fbKEuLo.Old fbKEuHi.Old fbKBadLo.Old fbKBadHi.Old fbKBadDly.Old fbKFiltT.Old fbKLimHH.Old fbKLimH.Old fbKLimL.Old fbKLimLL.Old fbKHyst.Old fbKDlyHL.Old fbKDlyHHLL.Old fbKSubstVal.Old""".split(),
-    "LibPid": """Out Sp Err PvUsed fbTs.OVR fbTs.TS fbDev.DLY fbDev.TS fbDev.ET fbKKp.Old fbKTi.Old fbKTd.Old fbKPvLo.Old fbKPvHi.Old fbKSpLo.Old fbKSpHi.Old fbKSpRate.Old fbKOutLo.Old fbKOutHi.Old fbKSafeOut.Old fbKDevLim.Old fbKDevDly.Old rXOld rSimX rI rIOld rOutOld rOpSpOld rD rSp""".split(),
+    "LibPid": """Out Sp Err PvUsed fbTs.OVR fbTs.TS fbDev.DLY fbDev.TS fbDev.ET fbKKp.Old fbKTi.Old fbKTd.Old fbKPvLo.Old fbKPvHi.Old fbKSpLo.Old fbKSpHi.Old fbKSpRate.Old fbKOutLo.Old fbKOutHi.Old fbKSafeOut.Old fbKDevLim.Old fbKDevDly.Old rXOld rSimX rI rIOld rIOld2 rOutOld rOpSpOld rD rSp""".split(),
 }
 # MEMORY END
 
@@ -758,7 +838,8 @@ def test_TA1_N16(d):
 
 @case("TP1", "a large gain far from the set value: integral and derivative of a million are numbers that may be there")
 def test_TP1_N17(d):
-    pid(d); d.set(Kp=1000.0, Ti=0.0, OpSp=50.0, Pv=50.0, OpMode=2); time.sleep(0.3); stays(d, {"rI": 1.0e6}); d.eq("the output is at its limit", Out=100.0)
+    pid(d); d.set(Kp=1000.0, Ti=0.0, OpSp=50.0, Pv=50.0, OpMode=2); time.sleep(0.3); d.p.c.write_list_by_name({"MAIN.TP1.rI": 1.0e6, "MAIN.TP1.rIOld": 1.0e6, "MAIN.TP1.rIOld2": 1.0e6}); time.sleep(0.3)   # all copies in one request: else the block sees the write
+    d.eq("they stay; the output is at its limit", rI=1.0e6, rIOld=1.0e6, Out=100.0)
 
 
 # ----------------------------------------------------------------------------------------------------- the demo plant, SPEED

@@ -1,0 +1,459 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 23:23",
+ "library": "DevLib 1.0, sources sha256 04394edad94d",
+ "stimulus": "side by side with a plain controller that has no limit on its integral, 200 s in the PLC: Manual to Auto at +45, 0 and -45 %, one sample of the measurement 60 % off, both ways, Td 0 and 10, just before Auto, early and late; other gains, Ti 0, the other direction, narrow limits; a jump of 1.5 spans",
+ "samples": [],
+ "checks": [
+  {
+   "check": " error 45, Td 0, jump 60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 45, Td 0, jump 60 in call 102: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 45, Td 0, jump 60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 45, Td 0, jump 60 in call 600: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 45, Td 0, jump -60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 45, Td 0, jump -60 in call 102: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 45, Td 0, jump -60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 45, Td 0, jump -60 in call 600: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 45, Td 10, jump 60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 45, Td 10, jump 60 in call 102: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 45, Td 10, jump 60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 45, Td 10, jump 60 in call 600: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 45, Td 10, jump -60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 45, Td 10, jump -60 in call 102: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 45, Td 10, jump -60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 45, Td 10, jump -60 in call 600: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 0, Td 0, jump 60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 0, Td 0, jump 60 in call 102: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 0, Td 0, jump 60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 0, Td 0, jump 60 in call 600: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 0, Td 0, jump -60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 0, Td 0, jump -60 in call 102: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 0, Td 0, jump -60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 0, Td 0, jump -60 in call 600: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 0, Td 10, jump 60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 0, Td 10, jump 60 in call 102: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 0, Td 10, jump 60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 0, Td 10, jump 60 in call 600: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 0, Td 10, jump -60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 0, Td 10, jump -60 in call 102: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 0, Td 10, jump -60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 0, Td 10, jump -60 in call 600: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error -45, Td 0, jump 60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error -45, Td 0, jump 60 in call 102: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error -45, Td 0, jump 60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error -45, Td 0, jump 60 in call 600: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error -45, Td 0, jump -60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error -45, Td 0, jump -60 in call 102: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error -45, Td 0, jump -60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error -45, Td 0, jump -60 in call 600: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error -45, Td 10, jump 60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error -45, Td 10, jump 60 in call 102: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error -45, Td 10, jump 60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error -45, Td 10, jump 60 in call 600: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error -45, Td 10, jump -60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error -45, Td 10, jump -60 in call 102: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error -45, Td 10, jump -60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error -45, Td 10, jump -60 in call 600: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 0.5, 'rTi': 30.0, 'xDir': False, 'rLo': 20.0, 'rHi': 60.0} error 20, Td 10, jump 60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 20 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 0.5, 'rTi': 30.0, 'xDir': False, 'rLo': 20.0, 'rHi': 60.0} error 20, Td 10, jump 60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 20 to 60 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 0.5, 'rTi': 30.0, 'xDir': False, 'rLo': 20.0, 'rHi': 60.0} error 20, Td 10, jump -60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 20 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 0.5, 'rTi': 30.0, 'xDir': False, 'rLo': 20.0, 'rHi': 60.0} error 20, Td 10, jump -60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 20 to 60 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 0.5, 'rTi': 30.0, 'xDir': False, 'rLo': 20.0, 'rHi': 60.0} error 0, Td 10, jump 60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 0.5, 'rTi': 30.0, 'xDir': False, 'rLo': 20.0, 'rHi': 60.0} error 0, Td 10, jump 60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 20 to 60 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 0.5, 'rTi': 30.0, 'xDir': False, 'rLo': 20.0, 'rHi': 60.0} error 0, Td 10, jump -60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 0.5, 'rTi': 30.0, 'xDir': False, 'rLo': 20.0, 'rHi': 60.0} error 0, Td 10, jump -60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 20 to 60 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 0.5, 'rTi': 30.0, 'xDir': False, 'rLo': 20.0, 'rHi': 60.0} error -20, Td 10, jump 60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 60 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 0.5, 'rTi': 30.0, 'xDir': False, 'rLo': 20.0, 'rHi': 60.0} error -20, Td 10, jump 60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 20 to 60 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 0.5, 'rTi': 30.0, 'xDir': False, 'rLo': 20.0, 'rHi': 60.0} error -20, Td 10, jump -60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 60 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 0.5, 'rTi': 30.0, 'xDir': False, 'rLo': 20.0, 'rHi': 60.0} error -20, Td 10, jump -60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 20 to 60 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rTi': 0.0} error 20, Td 10, jump 60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rTi': 0.0} error 20, Td 10, jump 60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rTi': 0.0} error 20, Td 10, jump -60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rTi': 0.0} error 20, Td 10, jump -60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rTi': 0.0} error 0, Td 10, jump 60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rTi': 0.0} error 0, Td 10, jump 60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rTi': 0.0} error 0, Td 10, jump -60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rTi': 0.0} error 0, Td 10, jump -60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rTi': 0.0} error -20, Td 10, jump 60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rTi': 0.0} error -20, Td 10, jump 60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rTi': 0.0} error -20, Td 10, jump -60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rTi': 0.0} error -20, Td 10, jump -60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 5.0, 'rTi': 10.0, 'xDir': False} error 20, Td 10, jump 60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 5.0, 'rTi': 10.0, 'xDir': False} error 20, Td 10, jump 60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 5.0, 'rTi': 10.0, 'xDir': False} error 20, Td 10, jump -60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 5.0, 'rTi': 10.0, 'xDir': False} error 20, Td 10, jump -60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 5.0, 'rTi': 10.0, 'xDir': False} error 0, Td 10, jump 60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 5.0, 'rTi': 10.0, 'xDir': False} error 0, Td 10, jump 60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 5.0, 'rTi': 10.0, 'xDir': False} error 0, Td 10, jump -60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 40 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 5.0, 'rTi': 10.0, 'xDir': False} error 0, Td 10, jump -60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 5.0, 'rTi': 10.0, 'xDir': False} error -20, Td 10, jump 60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 5.0, 'rTi': 10.0, 'xDir': False} error -20, Td 10, jump 60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 5.0, 'rTi': 10.0, 'xDir': False} error -20, Td 10, jump -60 in call 98: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 40 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 5.0, 'rTi': 10.0, 'xDir': False} error -20, Td 10, jump -60 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 0, Td 10, jump 150 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 0, Td 10, jump -150 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 0, Td 100, jump 150 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 11 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": " error 0, Td 100, jump -150 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 69 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 0.05} error 0, Td 100, jump 150 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 39 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "{'rKp': 0.05} error 0, Td 100, jump -150 in call 150: largest difference of Out 0.0000 %, after Td 0.0000 %; plain one 0 to 41 %",
+   "ok": true,
+   "seen": {}
+  }
+ ],
+ "verdict": "pass"
+}

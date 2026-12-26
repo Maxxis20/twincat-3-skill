@@ -1,6 +1,6 @@
 {
- "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
- "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 23:23",
+ "library": "DevLib 1.0, sources sha256 04394edad94d",
  "stimulus": "A4d: NaN, infinity, 3E38 written into the timers of the valve",
  "samples": [],
  "checks": [
@@ -9,7 +9,7 @@
    "ok": true,
    "seen": {
     "fbTs.OVR": 0.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -27,7 +27,7 @@
    "ok": true,
    "seen": {
     "fbSim.DLY": 5.0,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -36,7 +36,7 @@
    "ok": true,
    "seen": {
     "fbSim.TS": 0.1,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -45,7 +45,7 @@
    "ok": true,
    "seen": {
     "fbSim.ET": 0.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -54,7 +54,7 @@
    "ok": true,
    "seen": {
     "fbTrav.DLY": 15.0,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -63,7 +63,7 @@
    "ok": true,
    "seen": {
     "fbTrav.TS": 0.1,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -72,7 +72,7 @@
    "ok": true,
    "seen": {
     "fbTrav.ET": 0.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -81,7 +81,7 @@
    "ok": true,
    "seen": {
     "fbLeft.DLY": 2.0,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -90,7 +90,7 @@
    "ok": true,
    "seen": {
     "fbLeft.TS": 0.1,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -99,7 +99,7 @@
    "ok": true,
    "seen": {
     "fbLeft.ET": 0.0,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -117,7 +117,7 @@
    "ok": true,
    "seen": {
     "fbBoth.TS": 0.1,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -126,7 +126,7 @@
    "ok": true,
    "seen": {
     "fbBoth.ET": 0.0,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -144,7 +144,7 @@
    "ok": true,
    "seen": {
     "fbTs.OVR": 0.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -153,7 +153,7 @@
    "ok": true,
    "seen": {
     "fbTs.TS": 0.1,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -171,7 +171,7 @@
    "ok": true,
    "seen": {
     "fbSim.TS": 0.1,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -180,7 +180,7 @@
    "ok": true,
    "seen": {
     "fbSim.ET": 0.0,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -207,7 +207,7 @@
    "ok": true,
    "seen": {
     "fbTrav.ET": 0.0,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -234,7 +234,7 @@
    "ok": true,
    "seen": {
     "fbLeft.ET": 0.0,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -243,7 +243,7 @@
    "ok": true,
    "seen": {
     "fbBoth.DLY": 1.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -261,7 +261,7 @@
    "ok": true,
    "seen": {
     "fbBoth.ET": 0.0,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -270,7 +270,7 @@
    "ok": true,
    "seen": {
     "fbKTravTime.Old": 15.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -297,7 +297,7 @@
    "ok": true,
    "seen": {
     "fbSim.DLY": 5.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -315,7 +315,7 @@
    "ok": true,
    "seen": {
     "fbSim.ET": 0.0,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -333,7 +333,7 @@
    "ok": true,
    "seen": {
     "fbTrav.TS": 0.1,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -360,7 +360,7 @@
    "ok": true,
    "seen": {
     "fbLeft.TS": 0.1,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -369,7 +369,7 @@
    "ok": true,
    "seen": {
     "fbLeft.ET": 0.0,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -378,7 +378,7 @@
    "ok": true,
    "seen": {
     "fbBoth.DLY": 1.0,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -387,7 +387,7 @@
    "ok": true,
    "seen": {
     "fbBoth.TS": 0.1,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -396,7 +396,7 @@
    "ok": true,
    "seen": {
     "fbBoth.ET": 0.0,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -405,7 +405,7 @@
    "ok": true,
    "seen": {
     "fbKTravTime.Old": 15.0,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   }

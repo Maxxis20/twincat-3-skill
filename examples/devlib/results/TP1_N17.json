@@ -1,6 +1,6 @@
 {
- "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
- "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 23:23",
+ "library": "DevLib 1.0, sources sha256 04394edad94d",
  "stimulus": "a large gain far from the set value: integral and derivative of a million are numbers that may be there",
  "samples": [],
  "checks": [
@@ -14,16 +14,11 @@
    }
   },
   {
-   "check": "rI = 1e+06 stays",
+   "check": "they stay; the output is at its limit",
    "ok": true,
    "seen": {
-    "rI": 1000000.0
-   }
-  },
-  {
-   "check": "the output is at its limit",
-   "ok": true,
-   "seen": {
+    "rI": 1000000.0,
+    "rIOld": 1000000.0,
     "Out": 100.0
    }
   }

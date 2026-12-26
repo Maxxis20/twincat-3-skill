@@ -1,6 +1,6 @@
 {
- "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
- "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 23:23",
+ "library": "DevLib 1.0, sources sha256 04394edad94d",
  "stimulus": "wire break 3.0 mA; substitute; low side; Sim; limits out of order",
  "samples": [],
  "checks": [
@@ -79,7 +79,7 @@
   {
    "check": "a NaN is a bad signal",
    "ok": true,
-   "after_s": 0.5,
+   "after_s": 0.6,
    "allowed_s": [
     0.3,
     0.8

@@ -49,7 +49,7 @@ On one installation: build 4026.29, Windows 11 Pro in a virtual machine on Proxm
 | Folder | What |
 |---|---|
 | `examples/dh-ex2` | a district heating substation, the same controller in structured text, function block diagram and ladder, each with its own simulated plant, one operator page with the three side by side; 15 of 15 tests |
-| `examples/devlib` | a compiled device library with four block types (motor, valve, measurement, controller), a demo tank plant, one faceplate per type in TwinCAT HMI, two page styles; 65 of 65 tests, 6 of 6 long tests and a restart test |
+| `examples/devlib` | a compiled device library with four block types (motor, valve, measurement, controller), a demo tank plant, one faceplate per type in TwinCAT HMI, two page styles; 71 of 71 tests, 7 of 7 long tests and a restart test |
 
 The operator page of `examples/dh-ex2`, made by script: the three controllers with their own plants, settled at -5 °C outdoors ([example](examples/dh-ex2/README.md)):
 

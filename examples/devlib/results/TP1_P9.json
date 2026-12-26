@@ -1,7 +1,7 @@
 {
- "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
- "library": "DevLib 1.0, sources sha256 53c8b11e6321",
- "stimulus": "a finite number far out in the integral: the output is free again as soon as the error asks for it, the output of the call does not change",
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 23:23",
+ "library": "DevLib 1.0, sources sha256 04394edad94d",
+ "stimulus": "numbers far out, just outside and inside the range written into the integral, with an I part and without: the output goes on from where it was",
  "samples": [],
  "checks": [
   {
@@ -14,11 +14,11 @@
    }
   },
   {
-   "check": "rI 1e+11, the error asks the other way: 3 s later the output has left 100 %",
+   "check": "Ti 120, 1e+11 into rI: the output stays",
    "ok": true,
    "seen": {
-    "Out": 99.53333282470703,
-    "rI": 119.53333333333336
+    "Out": 40.02333450317383,
+    "rI": 36.02333333333331
    }
   },
   {
@@ -31,11 +31,283 @@
    }
   },
   {
-   "check": "rI -1e+11, the error asks the other way: 3 s later the output has left 0 %",
+   "check": "Ti 120, 4000 into rI: the output stays",
    "ok": true,
    "seen": {
-    "Out": 0.4833333194255829,
-    "rI": -19.516666666666694
+    "Out": 40.02333450317383,
+    "rI": 36.02333333333331
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "Ti 120, 130 into rI: the output stays",
+   "ok": true,
+   "seen": {
+    "Out": 40.02333450317383,
+    "rI": 36.02333333333331
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "Ti 120, 101 into rI: the output stays",
+   "ok": true,
+   "seen": {
+    "Out": 40.02333450317383,
+    "rI": 36.02333333333331
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "Ti 120, 60 into rI: the output stays",
+   "ok": true,
+   "seen": {
+    "Out": 40.02333450317383,
+    "rI": 36.02333333333331
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "Ti 120, -1 into rI: the output stays",
+   "ok": true,
+   "seen": {
+    "Out": 40.02333450317383,
+    "rI": 36.02333333333331
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "Ti 120, -30 into rI: the output stays",
+   "ok": true,
+   "seen": {
+    "Out": 40.02333450317383,
+    "rI": 36.02333333333331
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "Ti 120, -1e+11 into rI: the output stays",
+   "ok": true,
+   "seen": {
+    "Out": 40.02333450317383,
+    "rI": 36.02333333333331
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "Ti 120, 130 into its copy: the output stays",
+   "ok": true,
+   "seen": {
+    "Out": 40.02000045776367,
+    "rI": 36.01999999999998
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "Ti 0, 1e+11 into rI: the output stays",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "rI": 36.0
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "Ti 0, 4000 into rI: the output stays",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "rI": 36.0
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "Ti 0, 130 into rI: the output stays",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "rI": 36.0
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "Ti 0, 101 into rI: the output stays",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "rI": 36.0
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "Ti 0, 60 into rI: the output stays",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "rI": 36.0
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "Ti 0, -1 into rI: the output stays",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "rI": 36.0
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "Ti 0, -30 into rI: the output stays",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "rI": 36.0
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "Ti 0, -1e+11 into rI: the output stays",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "rI": 36.0
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "Ti 0, 130 into its copy: the output stays",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "rI": 36.0
    }
   }
  ],

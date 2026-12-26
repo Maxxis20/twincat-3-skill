@@ -1,6 +1,6 @@
 {
- "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
- "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 23:23",
+ "library": "DevLib 1.0, sources sha256 04394edad94d",
  "stimulus": "A4d: NaN, infinity, 3E38 written into the filter and the timers of the measurement",
  "samples": [],
  "checks": [
@@ -39,7 +39,7 @@
    "ok": true,
    "seen": {
     "fbTs.OVR": 0.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -57,7 +57,7 @@
    "ok": true,
    "seen": {
     "fbBad.DLY": 0.5,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -66,7 +66,7 @@
    "ok": true,
    "seen": {
     "fbBad.TS": 0.1,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -75,7 +75,7 @@
    "ok": true,
    "seen": {
     "fbBad.ET": 0.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -93,7 +93,7 @@
    "ok": true,
    "seen": {
     "fbGood.TS": 0.1,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -101,7 +101,7 @@
    "check": "NaN in fbGood.ET",
    "ok": true,
    "seen": {
-    "fbGood.ET": 0.2,
+    "fbGood.ET": 0.30000000000000004,
     "cycles": 3,
     "wrong": ""
    }
@@ -111,7 +111,7 @@
    "ok": true,
    "seen": {
     "fbHH.DLY": 2.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -120,7 +120,7 @@
    "ok": true,
    "seen": {
     "fbHH.TS": 0.1,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -138,7 +138,7 @@
    "ok": true,
    "seen": {
     "fbH.DLY": 5.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -147,7 +147,7 @@
    "ok": true,
    "seen": {
     "fbH.TS": 0.1,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -165,7 +165,7 @@
    "ok": true,
    "seen": {
     "fbL.DLY": 5.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -174,7 +174,7 @@
    "ok": true,
    "seen": {
     "fbL.TS": 0.1,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -192,7 +192,7 @@
    "ok": true,
    "seen": {
     "fbLL.DLY": 2.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -201,7 +201,7 @@
    "ok": true,
    "seen": {
     "fbLL.TS": 0.1,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -219,7 +219,7 @@
    "ok": true,
    "seen": {
     "rF": 50.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -246,7 +246,7 @@
    "ok": true,
    "seen": {
     "fbKEuLo.Old": 0.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -309,7 +309,7 @@
    "ok": true,
    "seen": {
     "fbKLimH.Old": 80.0,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -336,7 +336,7 @@
    "ok": true,
    "seen": {
     "fbKHyst.Old": 1.0,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -345,7 +345,7 @@
    "ok": true,
    "seen": {
     "fbKDlyHL.Old": 5.0,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -354,7 +354,7 @@
    "ok": true,
    "seen": {
     "fbKDlyHHLL.Old": 2.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -363,7 +363,7 @@
    "ok": true,
    "seen": {
     "fbKSubstVal.Old": 0.0,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -372,7 +372,7 @@
    "ok": true,
    "seen": {
     "Pv": 50.0,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -399,7 +399,7 @@
    "ok": true,
    "seen": {
     "fbTs.TS": 0.1,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -417,7 +417,7 @@
    "ok": true,
    "seen": {
     "fbBad.TS": 0.1,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -444,7 +444,7 @@
    "ok": true,
    "seen": {
     "fbGood.TS": 0.1,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -452,7 +452,7 @@
    "check": "infinity in fbGood.ET",
    "ok": true,
    "seen": {
-    "fbGood.ET": 0.2,
+    "fbGood.ET": 0.30000000000000004,
     "cycles": 3,
     "wrong": ""
    }
@@ -462,7 +462,7 @@
    "ok": true,
    "seen": {
     "fbHH.DLY": 2.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -471,7 +471,7 @@
    "ok": true,
    "seen": {
     "fbHH.TS": 0.1,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -489,7 +489,7 @@
    "ok": true,
    "seen": {
     "fbH.DLY": 5.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -516,7 +516,7 @@
    "ok": true,
    "seen": {
     "fbL.DLY": 5.0,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -534,7 +534,7 @@
    "ok": true,
    "seen": {
     "fbL.ET": 0.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -552,7 +552,7 @@
    "ok": true,
    "seen": {
     "fbLL.TS": 0.1,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -561,7 +561,7 @@
    "ok": true,
    "seen": {
     "fbLL.ET": 0.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -570,7 +570,7 @@
    "ok": true,
    "seen": {
     "rF": 50.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -579,7 +579,7 @@
    "ok": true,
    "seen": {
     "fbKRawLo.Old": 4.0,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -597,7 +597,7 @@
    "ok": true,
    "seen": {
     "fbKEuLo.Old": 0.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -642,7 +642,7 @@
    "ok": true,
    "seen": {
     "fbKFiltT.Old": 0.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -660,7 +660,7 @@
    "ok": true,
    "seen": {
     "fbKLimH.Old": 80.0,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -669,7 +669,7 @@
    "ok": true,
    "seen": {
     "fbKLimL.Old": 20.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -687,7 +687,7 @@
    "ok": true,
    "seen": {
     "fbKHyst.Old": 1.0,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -696,7 +696,7 @@
    "ok": true,
    "seen": {
     "fbKDlyHL.Old": 5.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -759,7 +759,7 @@
    "ok": true,
    "seen": {
     "fbBad.DLY": 0.5,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -777,7 +777,7 @@
    "ok": true,
    "seen": {
     "fbBad.ET": 0.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -786,7 +786,7 @@
    "ok": true,
    "seen": {
     "fbGood.DLY": 0.5,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -803,8 +803,8 @@
    "check": "3E38 in fbGood.ET",
    "ok": true,
    "seen": {
-    "fbGood.ET": 0.2,
-    "cycles": 2,
+    "fbGood.ET": 0.30000000000000004,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -849,7 +849,7 @@
    "ok": true,
    "seen": {
     "fbH.TS": 0.1,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -876,7 +876,7 @@
    "ok": true,
    "seen": {
     "fbL.TS": 0.1,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -903,7 +903,7 @@
    "ok": true,
    "seen": {
     "fbLL.TS": 0.1,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   },
@@ -939,7 +939,7 @@
    "ok": true,
    "seen": {
     "fbKRawHi.Old": 20.0,
-    "cycles": 3,
+    "cycles": 2,
     "wrong": ""
    }
   },
@@ -1065,7 +1065,7 @@
    "ok": true,
    "seen": {
     "fbKSubstVal.Old": 0.0,
-    "cycles": 2,
+    "cycles": 3,
     "wrong": ""
    }
   }

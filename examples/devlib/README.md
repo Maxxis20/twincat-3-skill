@@ -4,16 +4,11 @@
 a tank with a feed pump, an outlet valve, a level measurement and a level controller. The operator page has one faceplate per type, shared
 by all devices of that type, and two styles.
 
-**Proven** on build 4026.29, on the user-mode runtime with a simulated plant: 65 of 65 tests (`results.txt`, `results/`), 6 of 6 with a cycle
+**Proven** on build 4026.29, on the user-mode runtime with a simulated plant: 71 of 71 tests (`results.txt`, `results/`), 7 of 7 with a cycle
 filled with 10 000 calls of each block (`results-long.txt`), a TwinCAT restart (`results-restart.txt`), and the page operated with the mouse by
 script in both styles (`results-page.txt`). Every result names the runtime, the date and the library with a checksum of its sources. No I/O
 modules, no real plant.
 **Not a safety function**: `SafIlk` inputs are the image of a safety system that must exist elsewhere.
-
-**Known fault in this version**, in the controller. After a change from Manual to Auto with a large error, one bad sample of the measurement can pull the integral in: the output is then wrong, by up to the full range,
-and comes back only with `Ti`. Example with `Kp` 2, `Ti` 120 s, `Manual` 40 %, error 45 %: the integral is rightly at -50 there, one sample 60 % too low lifts it to 0, and the output stands at 98 % instead of 52 %. At rest nothing happens.
-Found in a model of the block, not yet shown on the PLC. The cause is one line in `lib/50_pid.st`: `rI := LIMIT(rOutLo - MAX(rPD, 0.0), rI, rOutHi - MIN(rPD, 0.0));`. Until the repair is here: delete that line and build the library again.
-What that gives up: a client that writes a number far out into `rI` then holds the output at a limit until Manual and back (test P9 fails); the anti-windup does not need the line.
 
 Prompt to reproduce: [PROMPT.md](PROMPT.md). Pins as built, with defaults: [PINS.md](PINS.md).
 
@@ -75,12 +70,24 @@ $T hmi-shot img/end1.png 1600x900 page.steps && $T hmi-shot img/end2.png 1600x90
   table below (tests N6 to N11, each with NaN, infinity and 3E38).
 
 - **A client can write in the middle of a cycle**, between two lines of a block, into outputs as well as inputs. So each input pin is read once in a call, what was read is checked, and only that copy is used; each output is
-  worked out in a variable that no client reaches (`VAR_TEMP` has no ADS symbol) and written last. The outputs that hold a state (latches, limit states, counters) are read once at the head of the next call: what a client writes there counts, see the table. Tests: 7480 NaN writes into all REAL pins, inputs and outputs, in the middle of the calls: the PLC runs (N21);
-  in 3.51 million calls none moved the output or the measurement (N23). `Sim` switched in the middle of a call never closes the contactor without a counted start (N26). An operator value is written back only while the pin still holds
-  what the block took; what is left of that race are the few instructions between this check and the write. N25 sends mode and output in one request while Auto writes the same pin: none lost, but the race is so rare that the test is a hint, not a proof.
+  worked out in a variable that no client reaches (`VAR_TEMP` has no ADS symbol) and written last. The outputs that hold a state (latches, limit states, counters) are read once at the head of the next call: what a client writes there counts, see the table. Tests: 7684 NaN writes into all REAL pins, inputs and outputs, in the middle of the calls: the PLC runs (N21);
+  in 3.47 million calls none moved the output or the measurement (N23). `Sim` switched in the middle of a call never closes the contactor without a counted start (N26). An operator value is written back only while the pin still holds
+  what the block took; what is left of that race are the few instructions between this check and the write. N25 sends mode and output by hand in one request while Auto writes the same pin: with a block that runs without a pause 5 of 54 285 requests lost the value, and the output stayed where Auto had it. At one call every 10 ms that is about one in ten million; the operator sees the old value and enters it again.
   What stays open is a write into the memory **inside** a block; the table below lists the worst that each can do. Let clients write set values and buttons only. What **your** program takes from an output pin, a client can have
   written there: check it before you compare or calculate (`F_IsNum` in the demo).
 - **Slow times** hold at a cycle of 1 ms: a filter of 300 s, `Ti` 3600 s and a delay of 2400 s are right to the last digit shown (N22). All such memories are LREAL.
+
+**The way from Manual to Auto.** The integral is set so that the output goes on where it is: output minus P part. With a large error it rightly lies far outside `OutLo` to `OutHi` then, so it has no limit of its own; the anti-windup only
+stops it while the output is at a limit and the error pushes further. It judges the output of the call before: one spike of a single call is integrated once, as in a controller without limits (a spike of 60 % at `Kp` 2, `Ti` 120 s, 0.1 s: 0.1 %; at `Kp` 10, `Ti` 1 s: 60 %). The D part starts at 0. What that gives up: while the measurement moves steadily, the D part builds up again within `Td` / 10 and the output makes that small move; with
+`Kp` 2, `Td` 10 s and 0.1 % per second it is 2 %. Tests: P14, and P15 side by side with a plain controller in 90 cases.
+
+**`BadAct` 0 holds the last output, whatever it was.** If the measurement jumps before it is reported bad, the P and D part of that jump are in the output that is held: with `Td` 10 s it can be 100 % where 50 % was right, and after the
+healing only `Ti` brings it back. The default, `BadAct` 1 with `SafeOut`, holds nothing. This follows from the program; there is no test for it.
+
+**Repaired faults of this controller**, all in the first public version (library checksum 53c8b11e6321; the one of this version is in `results.txt`). After Manual to Auto with a large error, one bad sample of the measurement made a limit on the integral
+pull it in: output wrong by up to 50 % for the time of `Ti`. And a jump of the measurement shortly before Auto, with a D part, was cancelled by the integral and then died away: wrong by up to 82 %. And one number written into the integral during such a jump made the output wrong by up to 100 %; now three copies vote. If you built the library before, build it again.
+
+**`SpLo` and `SpHi` are hard limits.** When you tighten them, the set value steps to the new limit in the same call, also with `SpRate` above 0; the output makes the step that goes with it. When you open them again, it goes back to the target on the ramp (P13).
 
 **What a client can still do**, worst case for each value that it can write
 
@@ -97,12 +104,14 @@ $T hmi-shot img/end1.png 1600x900 page.steps && $T hmi-shot img/end2.png 1600x90
 | `aAge` | written old: starts beyond the limit; written 0: no start for one window; negative counts as 0 (M13) |
 | timers (`ET`) | that alarm or fault comes at once, or one delay later; written again and again: never |
 | `fbTs.xInit`, `fbTs.tOld`, where the block measures its time | written again and again: all time of the block stands still (no supervision, no integral, no ramp, no filter), or runs up to 1 s in every call |
-| integral `rI` | the output jumps, inside `OutLo` to `OutHi`. With an I part it leaves the limit as soon as the error asks for it (P9) and comes back with `Ti`; with `Ti` 0 it stays until Manual and back |
-| D part | the output jumps, inside `OutLo` to `OutHi`, and comes back with `Td` / 10: from 1E11 the output is at a limit for about 3 times `Td` |
-| `xPidOld` | written FALSE again and again: the controller stands still |
+| one of the three copies of the integral, `rI`, `rIOld`, `rIOld2` | nothing, with any number and at any moment: the two that agree are right (P9, P16) |
+| two of the three, the same number in one request | the output jumps, inside `OutLo` to `OutHi`, and comes back with `Ti`; a number far out, or `Ti` 0: it stays there until Manual and back |
+| two of the three, two different numbers | the integral is worked out again from the last output. At rest: no jump. During a kick of the D part with the output at a limit: wrong by up to the full range, for the time of `Ti` |
+| D part `rD`, and the measurement it compares with, `rXOld` | the output jumps, inside `OutLo` to `OutHi`, at most as after a jump of the measurement over ten spans, and comes back with `Td` / 10: at `Kp` 2 within 1.2 `Td`. What is beyond that is thrown away; only the D action of that moment is lost (P12) |
+| one of the three `xPidOld`, `xPidOld2`, `xPidOld3` (in control in the call before) | nothing (P16); two of them FALSE in one request: as two different numbers in the integral |
 | `rOutOld`, the held output | with a bad PV and `BadAct` 0, or tracking with no number at `TrkVal`: the output goes to the value written, 0 to 100, and stays there until the PV is good or tracking ends |
 | set value ramp `rSp` | the set value jumps, inside `SpLo` to `SpHi`, and comes back on the ramp (P10) |
-| filter of the measurement | the value jumps, to any number below 2^40, and comes back with `FiltT`: from 1E11 that takes 30 times `FiltT`. A false limit alarm, or a true one hidden for that long |
+| filter of the measurement | the value jumps, but never outside what the transmitter can show between `BadLo` and `BadHi`, and comes back with `FiltT`; beyond that it starts again from the measurement in the same call (A6). A false limit alarm, or a true one hidden for that long; with a bad signal the wrong value is held |
 | `xInit`, `nModeOld`, the memory of edges | as if the block were started again, a button pressed, or a press missed |
 | running hours, start counters | wrong for good |
 | parameters, modes, `Sim`, and interlock inputs that nothing is wired to | they are pins: the block takes them |
@@ -114,10 +123,10 @@ The checks of the parameters (`fbK<pin>`) have a pin `X` by reference. Its symbo
 | Memory | Starts again from | Cost |
 |---|---|---|
 | held output of the controller | `OpOut`, which follows it | none: a valve held at 60 % stays there (N10) |
-| integral | its copy; both spoiled: the last output | none; no jump |
+| integral | its copies; all three spoiled: the last output | none; no jump at rest |
 | set value of the operator | its copy | none: on a ramp the target stays, not the point reached (N18) |
 | set value ramp | the last set value | no jump |
-| D part | 0, the integral takes over what it gave | no jump, the D action of that moment |
+| D part | 0 | the D action of that moment |
 | filter of the measurement | the last value | no jump |
 | any delay | 0 | that alarm or fault comes up to one delay later |
 | age of a start | the next newer start; the newest counts as now | fewer starts for a while, never one more than allowed (N11) |

@@ -119,6 +119,13 @@ Installation: build 4026.29.0 on Windows 11 Pro 26300 in a Proxmox VM.
 - **proven**: reading finds what tests do not. Have the blocks read by somebody who only reads them, with the list of tests, also after all tests have passed, and
   the repairs once more: repairs make new faults. Run a new test against the old blocks first: it must fail there.
 
+- **proven**: do not limit the integral of a PID controller. After Manual to Auto with a large error the right integral lies far outside the output range; a limit makes one bad sample move the output by up to 50 %
+  for the time of `Ti`. Anti-windup by standing still is enough. On the way to Auto start the D part at 0 and set I = Out - P: with D in it, a kick from just before is cancelled for good (82 % measured).
+- **proven**: compare a controller with a plain one inside the PLC, both called in one loop with the same measurement and a jump of exactly one call. It finds what tests from a client miss, and has no tolerance to argue about.
+- **proven**: a memory that a client must not move is kept three times; two copies that agree win. Working it back from the output fails when the output is at its limit.
+- **proven**: a write by a client between the check and the write of the block (two instructions) can still be lost: 5 of 54 285 in a block that runs without a pause.
+- **proven**: after a command that ran into its timeout, the guest agent of a virtual machine may answer a later command with the old result. Check for a mark of your own in every answer before the next step.
+
 ## Step sequences (SFC)
 
 - **proven**: no two underscores in a row in an IEC name. A step whose name ends in `_` gets the action `x__entry`, and the build fails.

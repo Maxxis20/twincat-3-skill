@@ -6,7 +6,7 @@ VAR
     SupplyOk : BOOL := TRUE; // feed supply available
     AlmAck : BOOL; // operator: acknowledge everything
     SPEED : INT := 1; // 1 = real time, the blocks measure their cycle; n > 1 = n passes of 0.1 s in a cycle, for tests
-    sLib : STRING := 'DevLib 1.0, sources sha256 53c8b11e6321'; // for the results: what the tests ran on
+    sLib : STRING := 'DevLib 1.0, sources sha256 04394edad94d'; // for the results: what the tests ran on
     nCycle : DINT;
     nBack : DINT; // test: steps back of the run hours of P01; not 0 = something wrote an old copy of the whole block
     rHrsOld : REAL;
@@ -180,6 +180,7 @@ IF nCycle <= 20 THEN
     nBootStarts := TM4.Starts - nStarts0;
 END_IF
 LONG_TEST(); // only for the tests: leave it out in a real plant
+PAIR_TEST(); // the same
 fbAlarms();
 rHrs := P01.RunHrs;
 IF F_IsNum(rHrs) THEN

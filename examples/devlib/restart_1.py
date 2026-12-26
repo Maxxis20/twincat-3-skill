@@ -23,4 +23,5 @@ def test_before(p):
     for n, v in (("TM1.Tripped", True), ("TM1.FirstOut", 1), ("TM2.StartInh", True), ("TM2.RunCmd", True), ("TV1.FaultCode", 4)):
         p.check("MAIN." + n, v)
     print("   the start of TM2 is", round(p.get("MAIN.TM2.aAge[1]"), 1), "s old, TP1 output", round(p.get("MAIN.TP1.Out"), 3), ", cycles", p.get("MAIN.nCycle"))
+    p.c.write_by_name("MAIN.nCycle", 1000000000)             # a restart starts it again: restart_2.py looks
     p.changed = {}                                           # keep it for the restart

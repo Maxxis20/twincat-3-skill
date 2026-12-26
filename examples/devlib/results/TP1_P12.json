@@ -1,0 +1,94 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 23:23",
+ "library": "DevLib 1.0, sources sha256 04394edad94d",
+ "stimulus": "a finite number far out in the D part, and in the measurement it compares with: never more than a jump of the measurement over its whole span gives",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "rD 1e+11: thrown away, the output stays",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "rD": 0.0
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "rD 20001: thrown away, the output stays",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "rD": 0.0
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "rD -20001: thrown away, the output stays",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "rD": 0.0
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "rD -1e+11: thrown away, the output stays",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "rD": 0.0
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "rXOld 1E11: 12 s later the output is back",
+   "ok": true,
+   "seen": {
+    "Out": 39.71286392211914,
+    "rD": -0.2871348007205999
+   }
+  }
+ ],
+ "verdict": "pass"
+}

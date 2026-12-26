@@ -1,0 +1,43 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 23:23",
+ "library": "DevLib 1.0, sources sha256 04394edad94d",
+ "stimulus": "the measurement jumps by 60 % for a moment, D part 1200 % and none, right after Manual to Auto with an error of 45 %: 10 s later the output is where it would be without the jump",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "error 45, Td 0, jump -60: 48.5 % +/- 4",
+   "ok": true,
+   "seen": {
+    "Out": 48.150001525878906,
+    "rI": -41.850000001589144
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "error -45, Td 10, jump 60: 31.5 % +/- 4",
+   "ok": true,
+   "seen": {
+    "Out": 33.403343200683594,
+    "rI": 123.4250000015896
+   }
+  }
+ ],
+ "verdict": "pass"
+}

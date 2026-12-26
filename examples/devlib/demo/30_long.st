@@ -15,6 +15,8 @@ VAR
     rWant : REAL;
     nMan : DINT; // times judged
     nLost : DINT; // times the operator's output was not there
+    rLost : REAL; // the last output that was there instead, and what was asked for
+    rLostWant : REAL;
     nWait : INT;
     rWantOld : REAL;
     xClose : BOOL; // a client switches M.Sim; MaxStarts 1, StartWin 0.0035: in the call after a closing the start limit must be there
@@ -96,7 +98,12 @@ IF xRun THEN
             IF nWait >= 4 THEN
                 IF P.Mode = 1 THEN // else this program took the mode back at the same moment
                     nMan := nMan + 1;
-                    nLost := nLost + SEL(P.Out = rWant, 1, 0);
+                    rO := P.Out;
+                    IF rO <> rWantOld THEN
+                        nLost := nLost + 1;
+                        rLost := rO;
+                        rLostWant := rWantOld;
+                    END_IF
                 END_IF
                 nWait := 0;
                 P.OpMode := 2;
@@ -106,5 +113,128 @@ IF xRun THEN
             nHH := nCalls;
         END_IF
     END_FOR
+END_IF
+END_PROGRAM
+
+// Belongs to the tests as well: the plain controller that LibPid is compared with. P, I and filtered D, span 100, set value 50; the integral
+// stands still while the output of the call before is at its limit and it pushes further that way. No other limit, no check of anything.
+FUNCTION_BLOCK FB_PIDREF
+VAR_INPUT
+    Pv : REAL;
+    Auto : BOOL;
+    Man : REAL;
+    KP : LREAL;
+    TI : LREAL; // s, 0 = no I part
+    Td : REAL;
+    DIR : BOOL; // TRUE: the output rises with the measurement
+    LO : LREAL;
+    HI : LREAL;
+    TS : REAL;
+END_VAR
+VAR_OUTPUT
+    Out : LREAL;
+END_VAR
+VAR
+    rI : LREAL;
+    rD : LREAL;
+    rPvOld : REAL;
+    xOld : BOOL;
+END_VAR
+VAR_TEMP
+    e : LREAL;
+    rStep : LREAL;
+    rSign : LREAL;
+END_VAR
+rSign := SEL(DIR, -1.0, 1.0);
+e := rSign * (Pv - 50.0);
+IF Td > 0.0 THEN
+    rD := rD + (rSign * KP * Td * (Pv - rPvOld) / TS - rD) * TS / (Td / 10.0 + TS);
+ELSE
+    rD := 0.0;
+END_IF
+rPvOld := Pv;
+IF NOT Auto THEN
+    Out := Man;
+ELSE
+    rStep := 0.0;
+    IF TI > 0.0 THEN
+        rStep := KP * TS / TI * e;
+    END_IF
+    IF NOT xOld THEN
+        rD := 0.0; // a kick from before the change to Auto dies away, an integral that cancels it does not
+        rI := Out - KP * e;
+    ELSIF NOT (Out >= HI - 0.0001 AND rStep > 0.0) AND NOT (Out <= LO + 0.0001 AND rStep < 0.0) THEN
+        rI := rI + rStep;
+    END_IF
+    Out := LIMIT(LO, KP * e + rI + rD, HI);
+END_IF
+xOld := Auto;
+END_FUNCTION_BLOCK
+
+// xGo: 2000 calls of both, 0.1 s apart, in one cycle: 100 in Manual at 40 % with the error rErr, then Auto; in one call the measurement is rJump off
+PROGRAM PAIR_TEST
+VAR
+    xGo : BOOL;
+    rErr : REAL;
+    rJump : REAL;
+    rTd : REAL;
+    rKp : REAL := 2.0;
+    rTi : REAL := 120.0;
+    xDir : BOOL := TRUE;
+    rLo : REAL := 0.0;
+    rHi : REAL := 100.0;
+    nJump : INT := 150; // the call with the jump
+    nWrite : INT; // before this call rWrite goes into the LREAL nOff bytes behind the start of A, as a client would do it; 0 = never
+    nOff : UDINT;
+    rWrite : LREAL;
+    xByte : BOOL; // one byte instead, a BOOL: xWrite
+    xWrite : BOOL;
+    nDone : UDINT; // writes done, so that the test sees that they were
+    rMax : LREAL; // largest difference of the two outputs, in any call
+    rEnd : LREAL; // the same from Td after the jump on, ten times the time of the D filter
+    rLow : LREAL; // lowest and highest output of the plain one: the jump has to reach a limit, or this proves nothing
+    rHigh : LREAL;
+    A : LibPid;
+    B : FB_PIDREF;
+END_VAR
+VAR_TEMP
+    i : INT;
+    rPv : REAL;
+    rDiff : LREAL;
+    pW : POINTER TO LREAL;
+    pX : POINTER TO BOOL;
+END_VAR
+IF xGo THEN
+    rMax := 0.0;
+    rEnd := 0.0;
+    rLow := 100.0;
+    rHigh := 0.0;
+    A.OpOut := 40.0;
+    A.OpSp := 50.0;
+    FOR i := 1 TO 2000 DO
+        IF i = nWrite AND nOff > 0 AND nOff <= SIZEOF(A) - SEL(xByte, 8, 1) THEN
+            nDone := nDone + 1;
+            IF xByte THEN
+                pX := ADR(A) + nOff;
+                pX^ := xWrite;
+            ELSE
+                pW := ADR(A) + nOff;
+                pW^ := rWrite;
+            END_IF
+        END_IF
+        rPv := 50.0 + rErr + SEL(i = nJump, 0.0, rJump);
+        A(Pv := rPv, OpMode := SEL(i > 100, 1, 2), Kp := rKp, Ti := rTi, Td := rTd, Dir := xDir, SpRate := 0.0, OutLo := rLo, OutHi := rHi, TS := 0.1);
+        B(Pv := rPv, Auto := i > 100, Man := 40.0, KP := rKp, TI := rTi, Td := rTd, DIR := xDir, LO := rLo, HI := rHi, TS := 0.1);
+        rDiff := ABS(A.Out - B.Out);
+        IF i > 100 THEN
+            rMax := MAX(rMax, rDiff);
+            rLow := MIN(rLow, B.Out);
+            rHigh := MAX(rHigh, B.Out);
+        END_IF
+        IF i > nJump + REAL_TO_INT(rTd * 10.0) + 1 THEN
+            rEnd := MAX(rEnd, rDiff);
+        END_IF
+    END_FOR
+    xGo := FALSE;
 END_IF
 END_PROGRAM

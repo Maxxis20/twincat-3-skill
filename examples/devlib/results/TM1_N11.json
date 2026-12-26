@@ -1,6 +1,6 @@
 {
- "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
- "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 23:23",
+ "library": "DevLib 1.0, sources sha256 04394edad94d",
  "stimulus": "two starts allowed in an hour, both used; NaN, infinity, 3E38 in the start history: never one start more",
  "samples": [],
  "checks": [
@@ -136,7 +136,7 @@
    "ok": true,
    "seen": {
     "StartInh": true,
-    "StartWait": 3499.5
+    "StartWait": 3499.60009765625
    }
   },
   {

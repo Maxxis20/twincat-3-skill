@@ -103,6 +103,9 @@ VAR_TEMP // one call only, no client reaches these: o... the outputs, i... the i
     oUnack : BOOL;
     rH : REAL;
     rL : REAL;
+    rEuA : REAL; // the measurement at BadLo and at BadHi: a good one is never outside
+    rEuB : REAL;
+    xFar : BOOL;
     rRaw : REAL;
 END_VAR
 // what the call works with: each input that is used more than once is read here, and the outputs that hold a state
@@ -189,8 +192,18 @@ ELSE
     oPvMeas := fbKEuLo.Old + (rRaw - fbKRawLo.Old) * (fbKEuHi.Old - fbKEuLo.Old) / (fbKRawHi.Old - fbKRawLo.Old);
 END_IF
 oPv := LibNum(oPv, oPvMeas);
-IF NOT LibIsNumL(rF) THEN // memory that is no number: the filter starts again
-    rF := oPv;
+rEuA := fbKEuLo.Old;
+rEuB := fbKEuHi.Old;
+IF ABS(fbKRawHi.Old - fbKRawLo.Old) >= 1.0E-6 THEN
+    rEuA := fbKEuLo.Old + (fbKBadLo.Old - fbKRawLo.Old) * (fbKEuHi.Old - fbKEuLo.Old) / (fbKRawHi.Old - fbKRawLo.Old);
+    rEuB := fbKEuLo.Old + (fbKBadHi.Old - fbKRawLo.Old) * (fbKEuHi.Old - fbKEuLo.Old) / (fbKRawHi.Old - fbKRawLo.Old);
+END_IF
+xFar := TRUE;
+IF LibIsNumL(rF) THEN
+    xFar := rF < MIN(rEuA, rEuB) OR rF > MAX(rEuA, rEuB);
+END_IF
+IF xFar THEN // memory that is no number, or that no good signal can give: the filter starts again from the measurement; while the signal is bad the value last shown holds
+    rF := LIMIT(MIN(rEuA, rEuB), oPv, MAX(rEuA, rEuB));
     xInit := FALSE;
 END_IF
 IF NOT xOor THEN

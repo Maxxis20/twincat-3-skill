@@ -1,16 +1,18 @@
-# TwinCAT System 3.1.4026, 2026-12-26 19:29
-# DevLib 1.0, sources sha256 53c8b11e6321
-   7480 times NaN written in 46 s, 110 rounds, the PLC runs, parameters not back: []
-test_N21_inside_the_block           48.8 s  PASS
-   7350 times NaN written, 3510000 calls of each block, calls with a jump: 0
+# TwinCAT System 3.1.4026, 2026-12-26 23:28
+# DevLib 1.0, sources sha256 04394edad94d
+   7684 times NaN written in 46 s, 113 rounds, the PLC runs, parameters not back: []
+test_N21_inside_the_block           48.6 s  PASS
+   7650 times NaN written, 3474377 calls of each block, calls with a jump: 0
 test_N23_no_jump                    44.4 s  PASS
-   3104 writes, the PLC runs, alarms in the list afterwards 2
-test_N24_alarm_list                 16.1 s  PASS
-   7240 requests, 1213 times to Manual and judged, the operator's value lost: 0
+   3200 writes, the PLC runs, alarms in the list afterwards 2
+test_N24_alarm_list                 16.2 s  PASS
+   7237 requests, 1228 times to Manual and judged, the operator's value lost: 0; last one 0.0 for 0.0
 test_N25_operator_wins              42.5 s  PASS
-   Sim switched 8292 times, the contactor closed 654 times, closings that are not in the start history: 0
+   Sim switched 8570 times, the contactor closed 696 times, closings that are not in the start history: 0
 test_N26_sim_inside_the_block       42.8 s  PASS
-   86589 calls of each block in a second
+   644 presses of 13 buttons, without effect: {}
+test_N27_buttons                    61.9 s  PASS
+   85872 calls of each block in a second
    after 3600000 calls: filter 100 to 50: 50.0003; integral from 40 %, right 40.5000: 40.5000 %; delay of 2400 s: came after 2400.000 s
-test_N22_slow_memories              42.7 s  PASS
-6 of 6 passed
+test_N22_slow_memories              43.0 s  PASS
+7 of 7 passed

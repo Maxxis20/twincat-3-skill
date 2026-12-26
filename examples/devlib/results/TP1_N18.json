@@ -1,6 +1,6 @@
 {
- "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
- "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 23:23",
+ "library": "DevLib 1.0, sources sha256 04394edad94d",
  "stimulus": "OpSp that is no number on a ramp: the operator's target stays, by set value and in Cas; a bias without I part (Ti 0) stays when the output is at its limit",
  "samples": [],
  "checks": [
@@ -17,7 +17,7 @@
    "check": "on the ramp",
    "ok": true,
    "seen": {
-    "Sp": 50.900001525878906
+    "Sp": 51.0
    }
   },
   {
@@ -31,7 +31,7 @@
    "check": "still on the ramp",
    "ok": true,
    "seen": {
-    "Sp": 51.400001525878906
+    "Sp": 51.5
    }
   },
   {
@@ -105,7 +105,7 @@
    "check": "still on the ramp",
    "ok": true,
    "seen": {
-    "Sp": 51.5
+    "Sp": 51.400001525878906
    }
   },
   {

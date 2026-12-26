@@ -1,0 +1,55 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 23:23",
+ "library": "DevLib 1.0, sources sha256 04394edad94d",
+ "stimulus": "the operator tightens SpLo or SpHi with a ramp of 6 %/min: the set value steps to the new limit at once, and comes back on the ramp when the limit opens",
+ "samples": [],
+ "checks": [
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "{'SpHi': 40.0}: at the limit",
+   "ok": true,
+   "seen": {
+    "Sp": 40.0
+   }
+  },
+  {
+   "check": "open again, 2 s of ramp: moved 0.19 %",
+   "ok": true,
+   "seen": {
+    "Sp": 40.189998626708984
+   }
+  },
+  {
+   "check": "start of the test: Man 40 %",
+   "ok": true,
+   "seen": {
+    "Out": 40.0,
+    "Sp": 50.0,
+    "Mode": 1
+   }
+  },
+  {
+   "check": "{'SpLo': 60.0}: at the limit",
+   "ok": true,
+   "seen": {
+    "Sp": 60.0
+   }
+  },
+  {
+   "check": "open again, 2 s of ramp: moved 0.19 %",
+   "ok": true,
+   "seen": {
+    "Sp": 59.810001373291016
+   }
+  }
+ ],
+ "verdict": "pass"
+}

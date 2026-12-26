@@ -1,6 +1,6 @@
 {
- "run": "TwinCAT System 3.1.4026, 2026-12-26 19:25",
- "library": "DevLib 1.0, sources sha256 53c8b11e6321",
+ "run": "TwinCAT System 3.1.4026, 2026-12-26 23:23",
+ "library": "DevLib 1.0, sources sha256 04394edad94d",
  "stimulus": "NaN and infinities at every parameter of the controller, in Auto and with a bad PV",
  "samples": [],
  "checks": [
@@ -18,7 +18,7 @@
    "ok": true,
    "seen": {
     "Kp": 2.5,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -27,7 +27,7 @@
    "ok": true,
    "seen": {
     "Ti": 90.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -36,7 +36,7 @@
    "ok": true,
    "seen": {
     "Td": 5.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -45,7 +45,7 @@
    "ok": true,
    "seen": {
     "PvLo": 1.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -54,7 +54,7 @@
    "ok": true,
    "seen": {
     "PvHi": 99.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -63,7 +63,7 @@
    "ok": true,
    "seen": {
     "SpLo": 11.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -72,7 +72,7 @@
    "ok": true,
    "seen": {
     "SpHi": 89.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -81,7 +81,7 @@
    "ok": true,
    "seen": {
     "SpRate": 12.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -117,7 +117,7 @@
    "ok": true,
    "seen": {
     "DevLim": 9.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -171,7 +171,7 @@
    "ok": true,
    "seen": {
     "PvLo": 1.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -180,7 +180,7 @@
    "ok": true,
    "seen": {
     "PvHi": 99.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -189,7 +189,7 @@
    "ok": true,
    "seen": {
     "SpLo": 11.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -198,7 +198,7 @@
    "ok": true,
    "seen": {
     "SpHi": 89.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -243,7 +243,7 @@
    "ok": true,
    "seen": {
     "DevLim": 9.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -288,7 +288,7 @@
    "ok": true,
    "seen": {
     "Td": 5.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -315,7 +315,7 @@
    "ok": true,
    "seen": {
     "SpLo": 11.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -333,7 +333,7 @@
    "ok": true,
    "seen": {
     "SpRate": 12.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -342,7 +342,7 @@
    "ok": true,
    "seen": {
     "OutLo": 2.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -360,7 +360,7 @@
    "ok": true,
    "seen": {
     "SafeOut": 7.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -369,7 +369,7 @@
    "ok": true,
    "seen": {
     "DevLim": 9.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -387,8 +387,8 @@
    "ok": true,
    "seen": {
     "TS": "-inf",
-    "cycles": 2,
-    "calls with ParLim": 2
+    "cycles": 3,
+    "calls with ParLim": 3
    }
   },
   {
@@ -396,7 +396,7 @@
    "ok": true,
    "seen": {
     "Kp": 2.5,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -441,7 +441,7 @@
    "ok": true,
    "seen": {
     "SpLo": 11.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -459,7 +459,7 @@
    "ok": true,
    "seen": {
     "SpRate": 12.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -468,7 +468,7 @@
    "ok": true,
    "seen": {
     "OutLo": 2.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -477,7 +477,7 @@
    "ok": true,
    "seen": {
     "OutHi": 98.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -495,7 +495,7 @@
    "ok": true,
    "seen": {
     "DevLim": 9.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -513,7 +513,7 @@
    "ok": true,
    "seen": {
     "TS": 3.0000000054977558e+38,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 3
    }
   },
@@ -538,7 +538,7 @@
    "ok": true,
    "seen": {
     "SafeOut": 7.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -556,7 +556,7 @@
    "ok": true,
    "seen": {
     "SafeOut": 7.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   }

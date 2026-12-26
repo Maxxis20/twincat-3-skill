@@ -76,19 +76,29 @@ VAR
     rXOld : REAL;
     rSimX : LREAL;
     rI : LREAL;
-    rIOld : LREAL; // the integral once more
+    rIOld : LREAL; // the integral twice more, written together with it: two of the three that agree are right, so one written by a client does nothing
+    rIOld2 : LREAL;
     rOutOld : REAL; // the output once more
     rOpSpOld : REAL; // the operator's set value once more: on a ramp Sp is not what he asked for
     rD : LREAL;
     rSp : LREAL; // the ramp, finer than the pin
     xPid : BOOL;
-    xPidOld : BOOL;
+    xPidOld : BOOL; // in control in the last call; three times, two of them decide, like the integral
+    xPidOld2 : BOOL;
+    xPidOld3 : BOOL;
     xDevOld : BOOL;
 END_VAR
 VAR_TEMP // one call only, no client reaches these: o... the outputs, i... the inputs that are used more than once
     iSim : BOOL;
     rStepI : LREAL; // what the I part would move in this call
-    rPD : LREAL; // P and D part
+    rInt : LREAL; // the integral of this call
+    rInt2 : LREAL;
+    rInt3 : LREAL;
+    xWasPid : BOOL;
+    xI1 : BOOL;
+    xI2 : BOOL;
+    xI3 : BOOL;
+    rDMax : LREAL; // the D part after a jump of the measurement over ten spans: a real one can move more than one, PvLo to PvHi do not limit it
     iSpExt : REAL;
     iTrkOn : BOOL;
     iTrkVal : REAL;
@@ -204,14 +214,37 @@ rSp := LIMIT(rSpLo, LibNumL(rSp, oSp), rSpHi); // a ramp from far outside would 
 rOpSpOld := LibNum(rOpSpOld, oSp);
 rOpSp := LibNum(rOpSpIn, SEL(xInit, oSp, rOpSpOld));
 IF NOT LibIsNumL(rD) THEN
-    rD := 0.0;
-    xPidOld := FALSE; // the integral takes over what the D part gave
+    rD := 0.0; // only the D action of this moment is lost
 END_IF
-IF NOT LibIsNumL(rI) THEN
-    rI := LibNumL(rIOld, 0.0);
-    IF NOT LibIsNumL(rIOld) THEN
-        xPidOld := FALSE;
-    END_IF
+rDMax := 10000.0 * ABS(REAL_TO_LREAL(fbKKp.Old));
+IF ABS(rD) > rDMax THEN // a number, but no movement of the process gives it
+    rD := 0.0;
+END_IF
+xI1 := xPidOld;
+xI2 := xPidOld2;
+xI3 := xPidOld3;
+xWasPid := (xI1 AND xI2) OR (xI1 AND xI3) OR (xI2 AND xI3);
+rInt := rI; // each copy is read once: a client can write between two reads. No comparison with a value that is no number: it stops the PLC
+rInt2 := rIOld;
+rInt3 := rIOld2;
+xI1 := LibIsNumL(rInt);
+xI2 := LibIsNumL(rInt2);
+xI3 := LibIsNumL(rInt3);
+IF xI1 AND xI2 AND_THEN rInt = rInt2 THEN
+    ; // the normal case
+ELSIF xI1 AND xI3 AND_THEN rInt = rInt3 THEN
+    ;
+ELSIF xI2 AND xI3 AND_THEN rInt2 = rInt3 THEN
+    rInt := rInt2;
+ELSIF xI1 AND NOT xI2 AND NOT xI3 THEN
+    ; // the only number left
+ELSIF xI2 AND NOT xI1 AND NOT xI3 THEN
+    rInt := rInt2;
+ELSIF xI3 AND NOT xI1 AND NOT xI2 THEN
+    rInt := rInt3;
+ELSE
+    rInt := 0.0;
+    xWasPid := FALSE; // no two agree: worked out again from the last output
 END_IF
 
 IF oMode <> nModeOld THEN
@@ -257,6 +290,7 @@ xBadOld := xBad;
 IF fbKTd.Old > 0.0 AND NOT xBad THEN
     IF fbTs.TS > 0.0 THEN
         rD := rD + (REAL_TO_LREAL(fbKKp.Old) * fbKTd.Old * (oPvUsed - rXOld) / rSpan * SEL(iDir, -100.0, 100.0) / fbTs.TS - rD) * fbTs.TS / (fbKTd.Old / 10.0 + fbTs.TS);
+        rD := LIMIT(-rDMax, rD, rDMax);
     END_IF
 ELSE
     rD := 0.0;
@@ -275,20 +309,23 @@ ELSIF NOT xPid THEN
     rU := LIMIT(0.0, LibNum(rOpOutIn, oOut), 100.0);
     LibPut(X := OpOut, TOOK := rOpOutIn, NEW := LREAL_TO_REAL(rU));
 ELSE
-    IF NOT xPidOld THEN
-        rI := LIMIT(rOutLo, oOut, rOutHi) - fbKKp.Old * oErr - rD; // from the output this call can give: from one below OutLo it would stay at OutLo for long
+    IF NOT xWasPid THEN
+        rD := 0.0; // a kick from before the change to Auto dies away; an integral that cancels it would not
+        rInt := LIMIT(rOutLo, oOut, rOutHi) - fbKKp.Old * oErr; // from the output this call can give: from one below OutLo it would stay at OutLo for long
     ELSIF fbKTi.Old > 0.0 THEN
         rStepI := fbKKp.Old * fbTs.TS / rTi * oErr;
         IF NOT (oOut >= rOutHi - 0.0001 AND rStepI > 0.0) AND NOT (oOut <= rOutLo + 0.0001 AND rStepI < 0.0) THEN
-            rI := rI + rStepI;
+            rInt := rInt + rStepI;
         END_IF
-        rPD := fbKKp.Old * oErr + rD;
-        rI := LIMIT(rOutLo - MAX(rPD, 0.0), rI, rOutHi - MIN(rPD, 0.0)); // never changes the output of this call, only what lies beyond its limits and would hold it there
     END_IF
-    rU := LIMIT(rOutLo, fbKKp.Old * oErr + rI + rD, rOutHi);
+    rU := LIMIT(rOutLo, fbKKp.Old * oErr + rInt + rD, rOutHi);
 END_IF
 xPidOld := xPid;
-rIOld := rI;
+xPidOld2 := xPid;
+xPidOld3 := xPid;
+rI := rInt;
+rIOld := rInt;
+rIOld2 := rInt;
 rOpSpOld := rOpSp;
 oAtLim := xPid AND (rU >= rOutHi - 0.0001 OR rU <= rOutLo + 0.0001);
 oOut := LREAL_TO_REAL(rU);
