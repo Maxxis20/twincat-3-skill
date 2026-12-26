@@ -62,7 +62,7 @@ def networks(ld):
     "// All three controllers in one task, each with its own plant. Before them every set value is taken over into its checked copy:\n"
     "// a NaN in a comparison stops the PLC. Take these lines along when you copy a controller\nPROGRAM MAIN\n"
     + "".join(f"F_TAKE(ADR({g}.{n}), ADR({g}.SV.{n}));\n" for g in ("PROG_ST", "PROG_FBD", "PROG_LD") for n, _ in REALS)
-    + "BLOCK_TEST(); // only for the tests: leave it out in a real plant\nPROG_ST();\nPROG_FBD();\nPROG_LD();\nEND_PROGRAM\n")
+    + "BLOCK_TEST(); // only for the tests: leave it out in a real plant\nPI_TEST(); // the same\nPROG_ST();\nPROG_FBD();\nPROG_LD();\nEND_PROGRAM\n")
 for lang in ("fbd", "ld"):
     nets = [{"title": t, "to": to, "from": e} if to else {"title": t, "call": e} for t, to, e in networks(lang == "ld")]
     (HERE / f"src/prog_{lang}.json").write_text(json.dumps(

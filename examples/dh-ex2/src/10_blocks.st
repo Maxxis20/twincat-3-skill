@@ -113,7 +113,8 @@ Q := X AND rT >= DELAY;
 END_FUNCTION_BLOCK
 
 // PI controller, heating direction: the output rises when PV is below SP. Gain = 100 / proportional band.
-// The integral is held inside the output range (anti wind-up). It is LREAL for the same reason as the filter: with TI 600 s in a cycle of 1 ms it stood still in REAL.
+// Anti wind-up: the integral stands still while the output is at 0 or 100 % and the error pushes further that way. It is never set from the output limit: one bad sample of PV would move it by up to 100 %.
+// It is LREAL for the same reason as the filter: with TI 600 s in a cycle of 1 ms it stood still in REAL.
 FUNCTION_BLOCK FB_PI
 VAR_INPUT
     PV : REAL;
@@ -131,12 +132,15 @@ VAR
     rErr : REAL;
     rKp : REAL;
     rI : LREAL;
-    rU : LREAL;
-    rLim : LREAL;
+    rIOld : LREAL; // the integral once more, written together with it: a difference shows that a client has written one of them
+    rStep : LREAL; // what the integral would move in this call
     rYOld : REAL; // the output once more
     xNew : BOOL;
 END_VAR
-xNew := NOT F_FINITE_L(rI); // spoiled from outside: worked out again below, so that the valve stays where it is
+xNew := NOT F_FINITE_L(rI) OR NOT F_FINITE_L(rIOld); // spoiled from outside: worked out again below, so that the valve stays where it is
+IF NOT xNew THEN
+    xNew := rI <> rIOld;
+END_IF
 IF xNew THEN
     rI := 0.0;
 END_IF
@@ -145,6 +149,7 @@ IF NOT F_FINITE(rYOld) THEN
 END_IF
 IF NOT EN_CTRL OR PBAND <= 0.0 THEN
     rI := 0.0;
+    rIOld := 0.0;
     Y := 0.0;
     rYOld := 0.0;
     RETURN;
@@ -158,14 +163,15 @@ IF xNew THEN
     rI := rYOld - rKp * rErr;
 END_IF
 IF TI > 0.0 THEN
-    rI := rI + rKp * rErr * TS / TI;
+    rStep := rKp * rErr * TS / TI;
+    IF NOT (rYOld >= 100.0 AND rStep > 0.0) AND NOT (rYOld <= 0.0 AND rStep < 0.0) THEN
+        rI := rI + rStep;
+    END_IF
 ELSE
     rI := 0.0;
 END_IF
-rU := rKp * rErr + rI;
-rLim := LIMIT(0.0, rU, 100.0);
-rI := rI + (rLim - rU);
-Y := LREAL_TO_REAL(rLim);
+rIOld := rI;
+Y := LREAL_TO_REAL(LIMIT(0.0, rKp * rErr + rI, 100.0));
 rYOld := Y;
 END_FUNCTION_BLOCK
 

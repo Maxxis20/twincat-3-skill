@@ -217,6 +217,7 @@ F_TAKE(ADR(PROG_LD.SIM_TOUT), ADR(PROG_LD.SV.SIM_TOUT));
 F_TAKE(ADR(PROG_LD.SIM_TAP), ADR(PROG_LD.SV.SIM_TAP));
 F_TAKE(ADR(PROG_LD.SIM_SPEED), ADR(PROG_LD.SV.SIM_SPEED));
 BLOCK_TEST(); // only for the tests: leave it out in a real plant
+PI_TEST(); // the same
 PROG_ST();
 PROG_FBD();
 PROG_LD();

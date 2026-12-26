@@ -1,10 +1,11 @@
+# TwinCAT System 3.1.4026, 2026-12-26 23:07 (page.steps)
 ok after 0,0 s: Math.abs(parseFloat(TcHmi.Controls.get('S_TE1').getText())-58)<0.8 && Math.abs(parseFloat(TcHmi.Controls.get('S_TE2A').getText())-parseFloat(TcHmi.Controls.get('S_SP').getText()))<0.8 && Math.abs(parseFloat(TcHmi.Controls.get('F_TE1').getText())-58)<0.8 && Math.abs(parseFloat(TcHmi.Controls.get('F_TE2A').getText())-parseFloat(TcHmi.Controls.get('F_SP').getText()))<0.8 && Math.abs(parseFloat(TcHmi.Controls.get('L_TE1').getText())-58)<0.8 && Math.abs(parseFloat(TcHmi.Controls.get('L_TE2A').getText())-parseFloat(TcHmi.Controls.get('L_SP').getText()))<0.8
 ok after 0,0 s: TcHmi.Controls.get('S_ALARM').getVisibility()=='Collapsed' && TcHmi.Controls.get('F_ALARM').getVisibility()=='Collapsed' && TcHmi.Controls.get('L_ALARM').getVisibility()=='Collapsed'
 shot shot-normal.png
 clicked S_P2_TRIP
 clicked F_P2_TRIP
 clicked L_P2_TRIP
-ok after 0,3 s: TcHmi.Controls.get('S_ALARM').getVisibility()=='Visible' && parseFloat(TcHmi.Controls.get('S_TV2').getText())==0 && TcHmi.Controls.get('F_ALARM').getVisibility()=='Visible' && parseFloat(TcHmi.Controls.get('F_TV2').getText())==0 && TcHmi.Controls.get('L_ALARM').getVisibility()=='Visible' && parseFloat(TcHmi.Controls.get('L_TV2').getText())==0
+ok after 0,5 s: TcHmi.Controls.get('S_ALARM').getVisibility()=='Visible' && parseFloat(TcHmi.Controls.get('S_TV2').getText())==0 && TcHmi.Controls.get('F_ALARM').getVisibility()=='Visible' && parseFloat(TcHmi.Controls.get('F_TV2').getText())==0 && TcHmi.Controls.get('L_ALARM').getVisibility()=='Visible' && parseFloat(TcHmi.Controls.get('L_TV2').getText())==0
 shot shot-p2-fault.png
 clicked S_P2_RESET
 clicked F_P2_RESET
@@ -19,13 +20,14 @@ clicked F_P1_RESET
 clicked L_P1_RESET
 ok after 0,3 s: TcHmi.Controls.get('S_ALARM').getVisibility()=='Collapsed' && TcHmi.Controls.get('F_ALARM').getVisibility()=='Collapsed' && TcHmi.Controls.get('L_ALARM').getVisibility()=='Collapsed'
 PAGE OK
+# TwinCAT System 3.1.4026, 2026-12-26 23:10 (page-tapping.steps)
 clicked S_SIM_TAP_UP
 clicked F_SIM_TAP_UP
 clicked L_SIM_TAP_UP
-ok after 0,5 s: parseFloat(TcHmi.Controls.get('S_TE1').getText())<57 && parseFloat(TcHmi.Controls.get('F_TE1').getText())<57 && parseFloat(TcHmi.Controls.get('L_TE1').getText())<57
-ok after 64,7 s: Math.abs(parseFloat(TcHmi.Controls.get('S_TE1').getText())-58)<0.8 && parseFloat(TcHmi.Controls.get('S_TV1').getText())>15 && Math.abs(parseFloat(TcHmi.Controls.get('F_TE1').getText())-58)<0.8 && parseFloat(TcHmi.Controls.get('F_TV1').getText())>15 && Math.abs(parseFloat(TcHmi.Controls.get('L_TE1').getText())-58)<0.8 && parseFloat(TcHmi.Controls.get('L_TV1').getText())>15
+ok after 0,7 s: parseFloat(TcHmi.Controls.get('S_TE1').getText())<57 && parseFloat(TcHmi.Controls.get('F_TE1').getText())<57 && parseFloat(TcHmi.Controls.get('L_TE1').getText())<57
+ok after 64,2 s: Math.abs(parseFloat(TcHmi.Controls.get('S_TE1').getText())-58)<0.8 && parseFloat(TcHmi.Controls.get('S_TV1').getText())>15 && Math.abs(parseFloat(TcHmi.Controls.get('F_TE1').getText())-58)<0.8 && parseFloat(TcHmi.Controls.get('F_TV1').getText())>15 && Math.abs(parseFloat(TcHmi.Controls.get('L_TE1').getText())-58)<0.8 && parseFloat(TcHmi.Controls.get('L_TV1').getText())>15
 clicked S_SIM_TAP_DN
 clicked F_SIM_TAP_DN
 clicked L_SIM_TAP_DN
-ok after 0,3 s: parseFloat(TcHmi.Controls.get('S_SIM_TAP').getText())==0 && parseFloat(TcHmi.Controls.get('F_SIM_TAP').getText())==0 && parseFloat(TcHmi.Controls.get('L_SIM_TAP').getText())==0
+ok after 0,5 s: parseFloat(TcHmi.Controls.get('S_SIM_TAP').getText())==0 && parseFloat(TcHmi.Controls.get('F_SIM_TAP').getText())==0 && parseFloat(TcHmi.Controls.get('L_SIM_TAP').getText())==0
 PAGE OK

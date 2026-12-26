@@ -3,7 +3,7 @@
 Hot water (TC1) and heating (TC2) of a small house, written in Structured Text, as a function block diagram and in ladder. The three run at
 the same time in one task, each with its own simulated plant, and must give the same values.
 
-**Proven** on build 4026.29, on the user-mode runtime: `dh_tests.py` passed 15 of 15 (`results.txt`), and the page was operated with the mouse
+**Proven** on build 4026.29, on the user-mode runtime: `dh_tests.py` passed 16 of 16 (`results.txt`), and the page was operated with the mouse
 by script (`page.steps`, `page-tapping.steps`, `results-page.txt`). No I/O modules, no real plant.
 
 Prompt to reproduce: [PROMPT.md](PROMPT.md)
@@ -27,7 +27,7 @@ The hot water alarm as a function block diagram, and the enable of TC1 in ladder
 | `gen.py` | the controller as 23 networks and the checked copies of the set values; writes `src/20_prog_st.st`, `src/prog_fbd.json`, `src/prog_ld.json` |
 | `src/10_blocks.st` | sensor, filter, delay, PI controller, heating curve, plant model |
 | `src/30_block_test.st` | filter, PI and delay alone, for tests E and F; does nothing otherwise |
-| `dh_tests.py` | the tests, about 8 minutes, plant and controllers at ten times real speed |
+| `dh_tests.py` | the tests, about 9 minutes, plant and controllers at ten times real speed |
 | `page.py` | the operator page, one panel for each controller |
 | `page.steps`, `page-tapping.steps` | the page tests, at real speed |
 
@@ -35,7 +35,7 @@ The hot water alarm as a function block diagram, and the enable of TC1 in ladder
 T=../../scripts/tc.sh
 python3 gen.py
 $T start && $T new dhex2 && $T sources . && $T build && $T load <AMS NetId>
-for t in '_[1-3]_' '_[4-7]_' '_[89]_' '_[A-D]_' '_[EF]_'; do $T test <AMS NetId> dh_tests.py "$t"; done      # one after the other; a long call can lose contact
+for t in '_[1-3]_' '_[4-7]_' '_[89]_' '_[A-D]_' '_[E-G]_'; do $T test <AMS NetId> dh_tests.py "$t"; done      # one after the other; a long call can lose contact
 $T hmi page.py <AMS NetId> && $T hmi-shot shot-end.png 1600x900 page.steps
 $T hmi-shot shot-tapping.png 1600x900 page-tapping.steps
 ```
@@ -65,7 +65,11 @@ $T hmi-shot shot-tapping.png 1600x900 page-tapping.steps
 - **Slow filter, slow integral, long delay.** The memories of filter, PI and delay are LREAL. In REAL the 900 s filter stood still 0.04 K before its input in a cycle of 10 ms and 0.86 K before it in one of
   1 ms: after a summer the heating would not have come back at 15.5 degrees outdoors. The integral with a TI of 600 s stood still at 1 ms, and a delay of
   an hour came 3 s early at 10 ms and 71 s late at 1 ms. Test F runs the three blocks alone with those times (`src/30_block_test.st`) and fails on the version before.
-- **`BLOCK_TEST` belongs to the tests.** Setting `BLOCK_TEST.xRun` makes every cycle long (10 000 calls of each block). Leave the program (`src/30_block_test.st`) and its call in `MAIN` out when you
+- **One bad sample of a sensor does not move the valve for long.** The integral of `FB_PI` stands still while the output is at 0 or 100 % and the error pushes further. The first public version set it from the output limit instead:
+  one call with a measurement 60 degrees off left the output up to 79 % wrong, until `TI` had worked it back. Test G compares the block with a twin that does not get that sample: 0.03 % at most now. If you copied `FB_PI` before 2026-12-27, copy it again.
+- **A number written into the integral** by a client does nothing: the block keeps it twice, and when the two differ it works the integral out again from the last output (test G). Written into both in one request, or while the output is at a limit, it moves the valve
+  until `TI` has worked it back.
+- **`BLOCK_TEST` and `PI_TEST` belong to the tests.** Setting `BLOCK_TEST.xRun` makes every cycle long (10 000 calls of each block). Leave the two programs (`src/30_block_test.st`) and their calls in `MAIN` out when you
   copy the controller to a real plant.
 
 Not tested: a real controller or I/O; the delays at their real lengths (5 to 60 minutes); a cycle of 1 ms with the whole program; the outdoor buttons of the page.

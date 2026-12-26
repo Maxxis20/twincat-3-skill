@@ -124,7 +124,7 @@ def spoil(p, names, kinds, tol=5.0):
 def test_8_memory(p):
     """a client writes numbers that are none into the memory of the blocks: the PLC runs on, no valve moves"""
     start(p)
-    spoil(p, ("fbPI1.rI", "fbPI2.rI", "fbPI1.Y", "fbPI2.Y", "fbPI1.rYOld", "fbPI2.rYOld", "fbOutFilt.Y", "fbOutFilt.rMem", "fbOutFilt.rMemOld", "fbAlm1.rT", "fbAlm2.rT", "fbSumDly.rT", "fbPlant.fbTe1.rMem", "fbPlant.fbTe2.rMem", "SV.DHW_SP",
+    spoil(p, ("fbPI1.rI", "fbPI2.rI", "fbPI1.rIOld", "fbPI2.rIOld", "fbPI1.Y", "fbPI2.Y", "fbPI1.rYOld", "fbPI2.rYOld", "fbOutFilt.Y", "fbOutFilt.rMem", "fbOutFilt.rMemOld", "fbAlm1.rT", "fbAlm2.rT", "fbSumDly.rT", "fbPlant.fbTe1.rMem", "fbPlant.fbTe2.rMem", "SV.DHW_SP",
               "fbCycle.TS", "TS", "rOut", "TV1", "TV2", "TE1", "TE2A", "TE2B", "TE2B_F", "HEAT_SP"), NONE)
     until(p, "settled again", settled(45.25), 300)
 
@@ -237,3 +237,24 @@ def test_7_enables(p):
     start(p)
     put(p, "DHW_ENABLE", False); put(p, "HEAT_ENABLE", False)
     until(p, "both off", lambda g: not g("P1_RUN") and not g("P2_RUN") and g("TV1") == 0 and g("TV2") == 0, 5)
+
+
+def test_G_bad_sample(p):
+    """PI alone, beside a twin without the bad sample: one call with a measurement 60 degrees off, then the output is back where the twin is. And a number written into the integral"""
+    bad = []
+    for err in 0.0, 10.0, -10.0:
+        for jump in 60.0, -60.0:
+            for at in 2, 1000:
+                for k, v in ("rErr", err), ("rJump", jump), ("nJump", at), ("xGo", True):
+                    p.c.write_by_name("PI_TEST." + k, v)
+                p.wait("PI_TEST.xGo", False, 5); d, y = p.get("PI_TEST.rMax"), p.get("PI_TEST.rAt")
+                print(f"   error {err:g}, one call {jump:g} off (output {y:.0f} %): largest difference afterwards {d:.3f} %")
+                if d > 0.1 or y not in (0.0, 100.0):
+                    bad.append((err, jump, at, d))
+    start(p); y0 = {g: p.get(f"{g}.TV1") for g in PROGS}
+    for x in 1.0e11, 4000.0, -300.0:
+        for g in PROGS:
+            p.c.write_by_name(f"{g}.fbPI1.rI", x)
+        time.sleep(0.5); y = {g: p.get(f"{g}.TV1") for g in PROGS}; print(f"   {x:g} into the integral of TV1: {y}, before {y0}")
+        bad += [(x, g) for g in PROGS if abs(y[g] - y0[g]) > 5]
+    assert not bad, bad
