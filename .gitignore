@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+# projects, screenshots and archives: never commit
+*.tnzip
+*.tszip
+*.tclrs
+*.tclrq
+*.png
+*.zip
