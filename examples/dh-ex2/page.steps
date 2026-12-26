@@ -1,0 +1,22 @@
+# the page operated with the mouse, one test at a time on the three panels: tc.sh hmi-shot shot.png 1600x900 page.steps; 3 minutes after a load, when the loops have settled
+until 60 Math.abs(parseFloat(TcHmi.Controls.get('S_TE1').getText())-58)<0.8 && Math.abs(parseFloat(TcHmi.Controls.get('S_TE2A').getText())-parseFloat(TcHmi.Controls.get('S_SP').getText()))<0.8 && Math.abs(parseFloat(TcHmi.Controls.get('F_TE1').getText())-58)<0.8 && Math.abs(parseFloat(TcHmi.Controls.get('F_TE2A').getText())-parseFloat(TcHmi.Controls.get('F_SP').getText()))<0.8 && Math.abs(parseFloat(TcHmi.Controls.get('L_TE1').getText())-58)<0.8 && Math.abs(parseFloat(TcHmi.Controls.get('L_TE2A').getText())-parseFloat(TcHmi.Controls.get('L_SP').getText()))<0.8
+until 2 TcHmi.Controls.get('S_ALARM').getVisibility()=='Collapsed' && TcHmi.Controls.get('F_ALARM').getVisibility()=='Collapsed' && TcHmi.Controls.get('L_ALARM').getVisibility()=='Collapsed'
+shot shot-normal.png
+click S_P2_TRIP
+click F_P2_TRIP
+click L_P2_TRIP
+until 3 TcHmi.Controls.get('S_ALARM').getVisibility()=='Visible' && parseFloat(TcHmi.Controls.get('S_TV2').getText())==0 && TcHmi.Controls.get('F_ALARM').getVisibility()=='Visible' && parseFloat(TcHmi.Controls.get('F_TV2').getText())==0 && TcHmi.Controls.get('L_ALARM').getVisibility()=='Visible' && parseFloat(TcHmi.Controls.get('L_TV2').getText())==0
+wait 1
+shot shot-p2-fault.png
+click S_P2_RESET
+click F_P2_RESET
+click L_P2_RESET
+until 3 TcHmi.Controls.get('S_ALARM').getVisibility()=='Collapsed' && TcHmi.Controls.get('F_ALARM').getVisibility()=='Collapsed' && TcHmi.Controls.get('L_ALARM').getVisibility()=='Collapsed'
+click S_P1_TRIP
+click F_P1_TRIP
+click L_P1_TRIP
+until 3 TcHmi.Controls.get('S_ALARM').getVisibility()=='Visible' && parseFloat(TcHmi.Controls.get('S_TV1').getText())>1 && TcHmi.Controls.get('F_ALARM').getVisibility()=='Visible' && parseFloat(TcHmi.Controls.get('F_TV1').getText())>1 && TcHmi.Controls.get('L_ALARM').getVisibility()=='Visible' && parseFloat(TcHmi.Controls.get('L_TV1').getText())>1
+click S_P1_RESET
+click F_P1_RESET
+click L_P1_RESET
+until 3 TcHmi.Controls.get('S_ALARM').getVisibility()=='Collapsed' && TcHmi.Controls.get('F_ALARM').getVisibility()=='Collapsed' && TcHmi.Controls.get('L_ALARM').getVisibility()=='Collapsed'

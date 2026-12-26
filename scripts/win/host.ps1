@@ -152,10 +152,11 @@ public static class TcHmiX {
 }
 '@ }
   function TcHmiDir { TcHmiLib; $f = [TcHmiX]::File($dte); if(-not $f){ throw 'no HMI project in the solution' }; Split-Path $f }
-  # TcHmiNew: the HMI project <solution>\HMI, if there is none yet. Its server settings hold a private key: never copy them out
-  function TcHmiNew {
+  # TcHmiNew [folder]: the HMI project <solution>\HMI, or <folder>\<name of the solution>\HMI, if there is none yet. Its server settings hold a private key: never copy them out
+  function TcHmiNew([string]$root){
     TcHmiLib; if([TcHmiX]::File($dte)){ return "HMI project: $(TcHmiDir)" }
-    $d = Join-Path (Split-Path $dte.Solution.FullName) 'HMI'; if(Test-Path $d){ throw "$d exists, but is not in the solution" }
+    $d = Split-Path $dte.Solution.FullName; if($root){ $d = Join-Path $root ([IO.Path]::GetFileNameWithoutExtension($dte.Solution.FullName)); [void](New-Item -ItemType Directory -Force $d) }
+    $d = Join-Path $d 'HMI'; if(Test-Path $d){ throw "$d exists, but is not in the solution" }
     [void]$dte.Solution.AddFromTemplate("$hmi\Templates\ProjectTemplates\TcXaeShell\StarterPrj_PackagesConfig\StarterPrj.vstemplate", $d, 'HMI', $false)
     $end = (Get-Date).AddSeconds(90); while(-not [TcHmiX]::Ready($dte)){ if((Get-Date) -gt $end){ throw 'the HMI project did not get ready' }; Start-Sleep 1 }
     $dte.ExecuteCommand('File.SaveAll'); "new HMI project: $(TcHmiDir)" }

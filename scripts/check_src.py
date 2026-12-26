@@ -15,6 +15,8 @@ RESERVED = set("S R ST STN LD LDN AT LT LE GT GE EQ NE ADD SUB MUL DIV MOD AND O
 # so are the standard functions: a block instance named Log gave 347 errors
 RESERVED |= set("ABS SQRT LN LOG EXP EXPT SIN COS TAN ASIN ACOS ATAN SEL MUX MIN MAX LIMIT MOVE TRUNC SHL SHR ROL ROR SIZEOF ADR ANY".split())
 RESERVED |= set("FINAL ABSTRACT PUBLIC PRIVATE PROTECTED INTERNAL".split())   # and the access words: a variable Final gave 28 errors
+# and the names of types: a variable DT (DATE_AND_TIME) gave 7 errors
+RESERVED |= set("DT TOD DATE TIME LTIME DATE_AND_TIME TIME_OF_DAY BOOL BYTE WORD DWORD LWORD SINT USINT INT UINT DINT UDINT LINT ULINT REAL LREAL STRING WSTRING".split())
 DECLARED = re.compile(r"^\s*(\w+(?:\s*,\s*\w+)*)\s*(?:AT\s*%\S+\s*)?:(?!=)", re.M)
 
 

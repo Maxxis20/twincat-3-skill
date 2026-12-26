@@ -60,6 +60,9 @@ Values that must survive a restart are `PERSISTENT` inside the block. Guard ever
 ## Tests
 
 - `PARALLEL = True` in the test file and names `test_<lane>_<name>`: the lanes run at the same time. Two lanes must not write the same values.
+- **Keep one call under two minutes**: contact with the machine is lost more often in a long one, and a call ends at 600 s. Split with a pattern:
+  `tc.sh test <AMS NetId> tests.py '_(1|2)$'`. One call after the other, never two test runs at a time on one PLC.
+- `tc.sh testlog` prints what the last test run said, also after lost contact.
 - Exit code 75, `NOT JUDGED`: contact was lost or the time was up. It says nothing about the program. The command has already repeated itself
   once where that was safe. Look at `tc.sh ads <AMS NetId> state` first: a PLC stopped by an exception looks the same.
 
@@ -86,10 +89,11 @@ Values that must survive a restart are `PERSISTENT` inside the block. Guard ever
   - `MAY HAVE STARTED` (121): contact was lost or the answer could not be read. The command may have run. Wait two minutes, then look at what it was meant to change: `tc.sh status`,
     `tc.sh last`, `vm.sh shot`, for a load `tc.sh ads <AMS NetId> state`. Send it again only if it did not happen. No answer still: tell the user and stop.
   - `ALREADY STARTED` (126), `WRONG ANSWER` (125): it ran or may have run, its output is lost. Look in the same way. `NO ANSWER` (125): it did not parse or did not start.
-  - `TIMEOUT` (124): it still runs. A dialog may be waiting: `tc.sh dialog list`. Its output comes later with `tc.sh last`.
+  - `TIMEOUT` (124): it still runs. A dialog may be waiting: `tc.sh dialog list`. Its output comes later with `tc.sh last`, which shows the output of the last command as often as you ask.
   - `REFUSED` (122, 123): nothing started. 123: a person works on the desktop; wait. 122: the desktop is not on the console: `tc.sh console`.
   - `BUSY` (125): nothing started, the previous desktop script still runs. If it hangs: `vm.sh stopui`.
-  - `nothing was started` (1): the VM is off or does not exist.
+  - `nothing was started` (1): refused before the command reached the machine (no such VM, no guest agent set up, no connection). `nothing was run` (125): see the reason after it.
+    A VM that is off says `MAY HAVE STARTED`, because the host says the same when it goes off during a command.
 - A person may be on the desktop over remote desktop. Over Proxmox and ssh the scripts then refuse to click (in Git Bash on the machine itself
   nothing checks that): wait, do not force it. After they
   have left: `tc.sh console` (`reference/virtual-machine.md`).

@@ -4,13 +4,14 @@
   ads.py <AMS NetId> state
   ads.py <AMS NetId> read <symbol> ...            e.g. MAIN.fTemp GVL_Plant.xRun
   ads.py <AMS NetId> write <symbol>=<value> ...   values: TRUE FALSE 12 1.5 'text'
-  ads.py <AMS NetId> test <file.py>               the file has  def test_xxx(p):  functions, p is a Plc
+  ads.py <AMS NetId> test <file.py> [regex]       the file has  def test_xxx(p):  functions, p is a Plc; only the tests whose name matches
                                                   (PARALLEL = True in it: see lanes() below)
 
 Run it on the TwinCAT machine itself: local ADS needs no route. Needs Python with the package pyads, PLC port 851.
 Writing is refused unless the target says that it is a user-mode runtime (a test bench); --any-target lifts that."""
 import concurrent.futures
 import importlib.util
+import re
 import sys
 import time
 import traceback
@@ -172,7 +173,7 @@ def main(a):
             spec = importlib.util.spec_from_file_location("bench_tests", rest[0])
             m = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(m)
-            tests = [(k, f) for k, f in vars(m).items() if k.startswith("test_") and callable(f)]
+            tests = [(k, f) for k, f in vars(m).items() if k.startswith("test_") and callable(f) and re.search(rest[1] if len(rest) > 1 else "", k)]
             if not getattr(m, "PARALLEL", False):
                 raise SystemExit(1 if run(p, tests) else 0)
             raise SystemExit(1 if lanes(tests, lambda: pyads.Connection(netid, PORT), ok) else 0)

@@ -1,0 +1,10 @@
+# second part of the page test: hot water tapping, 5 l/min
+click S_SIM_TAP_UP
+click F_SIM_TAP_UP
+click L_SIM_TAP_UP
+until 15 parseFloat(TcHmi.Controls.get('S_TE1').getText())<57 && parseFloat(TcHmi.Controls.get('F_TE1').getText())<57 && parseFloat(TcHmi.Controls.get('L_TE1').getText())<57
+until 85 Math.abs(parseFloat(TcHmi.Controls.get('S_TE1').getText())-58)<0.8 && parseFloat(TcHmi.Controls.get('S_TV1').getText())>15 && Math.abs(parseFloat(TcHmi.Controls.get('F_TE1').getText())-58)<0.8 && parseFloat(TcHmi.Controls.get('F_TV1').getText())>15 && Math.abs(parseFloat(TcHmi.Controls.get('L_TE1').getText())-58)<0.8 && parseFloat(TcHmi.Controls.get('L_TV1').getText())>15
+click S_SIM_TAP_DN
+click F_SIM_TAP_DN
+click L_SIM_TAP_DN
+until 5 parseFloat(TcHmi.Controls.get('S_SIM_TAP').getText())==0 && parseFloat(TcHmi.Controls.get('F_SIM_TAP').getText())==0 && parseFloat(TcHmi.Controls.get('L_SIM_TAP').getText())==0

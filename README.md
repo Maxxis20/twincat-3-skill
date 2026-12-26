@@ -44,7 +44,19 @@ On one installation: build 4026.29, Windows 11 Pro in a virtual machine on Proxm
 - `scripts/tc.sh`: the commands (`new`, `sources`, `build`, `load`, `test`, `hmi`, `hmi-shot`, ...). `scripts/vm.sh`: the machine (PowerShell, files,
   screenshot, mouse and keys). `scripts/win/`: the PowerShell side. `scripts/hmi_page.py`: an operator page from a few drawing calls.
 
-There are no examples in this repository yet.
+## Examples
+
+| Folder | What |
+|---|---|
+| `examples/dh-ex2` | a district heating substation, the same controller in structured text, function block diagram and ladder, each with its own simulated plant, one operator page with the three side by side; 15 of 15 tests |
+
+The operator page of `examples/dh-ex2`, made by script: the three controllers with their own plants, settled at -5 °C outdoors ([example](examples/dh-ex2/README.md)):
+
+![district heating substation, three controllers side by side](examples/dh-ex2/shot-normal.png)
+
+The hot water alarm of the same example as a function block diagram, made from text and shown in TwinCAT's editor with live values ([example](examples/dh-ex2/README.md)):
+
+![alarm network in the function block diagram editor](examples/dh-ex2/shot-fbd.png)
 
 ## What you need
 
@@ -64,7 +76,7 @@ Then the settings in the head of `scripts/config.sh`, and `scripts/tc.sh check`.
 ## What it changes on the TwinCAT machine
 
 - A work folder, `C:\agentwork\tc` (`TC_WORK`): the projects, the scripts, and the last commands with their output as plain text.
-- Two scheduled tasks, `tc-agent-ui` and `tc-agent-ui-high`, that start scripts in the desktop session. Nothing removes them: delete them when you are done.
+- Scheduled tasks, `tc-agent-ui` and `tc-agent-ui-high`, over ssh also `tc-agent-pic` (screenshots), that start scripts in the desktop session. Nothing removes them: delete them when you are done.
 - The screen resolution, for good (`tc.sh console`, `TC_SCREEN`).
 - `tc.sh load` restarts TwinCAT and replaces the program on the target. `tc.sh lib-save` removes the template's empty `MAIN` and `PlcTask` from the open project and installs the library.
 - `console force` throws out a person who is connected over remote desktop.

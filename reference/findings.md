@@ -48,12 +48,22 @@ Installation: build 4026.29.0 on Windows 11 Pro 26300 in a Proxmox VM.
   load, one behind the other: look again after the click.
 - **proven**: a NaN in a `PERSISTENT` variable stops the PLC again in the first cycle after a restart of TwinCAT, and a download does not cure it. The way out: write a good
   value over ADS while the PLC is stopped (state 6), then `load`. So a block puts every REAL parameter back to its last good number before it compares anything
-  (keep a copy, test the bits, copy back), and a block that reads the parameters of another one before that one's call needs the same guard.
+  (keep a copy, test the bits, copy back; for what clients write at any moment, use only the copy: next entries), and a block that reads the parameters of another one before that one's call needs the same guard.
 - **proven**: over ADS a client can write the inner variables of a block too: an integral, a filter, the time in a delay, a compiled library's block included. Guards on
   the inputs do not see that. Check the memory at the head of the call, before the first comparison, and let it start again from a copy, the feedback or the last output. Starting
   from 0 shuts a valve; a start time that is forgotten allows one start too many.
 - **proven**: a guard has a limit, and the limit must be above the largest value that may rightly be there (running seconds of 30 years, an energy counter). Test that value too. Show it
   when a value was replaced: a signal that is no number must not just freeze.
+- **proven**: an ADS write can land in the middle of a PLC cycle (user-mode runtime), after the guard has checked a number and before it is used. NaN written into the 72 set values of
+  a program whose guard repaired them in place stopped it within the first 72 writes while its cycle was made long. **A copy closes that for set values**: read the set value once per cycle into a private
+  variable, check what was read, use only the copy; 8000 such writes did not stop the same program. A 32-bit read cannot be torn. It does not help the inner variables of blocks: let clients
+  write set values and buttons only, and in a test write inner values while the block under test stands still, or the result is chance.
+- **proven**: a slow filter or integral with its memory in REAL stands still. `Y := Y + (X - Y) * TS / TAU` with 900 s stopped 0.04 K before its input in a cycle of 10 ms and 0.86 K before it at 1 ms;
+  a PI with TI 600 s at 1 ms did not integrate at all from 90 %. Tests with a faster clock do not show it. Keep such memories in LREAL, and test the block alone with its real times, many calls in a cycle.
+- **proven**: an array index out of range and a division by zero stop the PLC as well. Every whole number that a client can write and that ends in an array index (a step, a place in
+  a ring, a chosen device) needs a `LIMIT` right before its use, and every divisor a lower limit: a filter time of -1 s made one zero.
+- **proven**: a limit parked at a huge number, 1E30, falls to such a guard: it is thrown away and the default is in force again. Say so in the upgrade note, or park at 1E11.
+- **proven**: a "last good" copy starts with the default of its pin, not with 0: else a pin that is no number in the very first call becomes 0.
 - **proven**: loading a changed program right after such a stop failed once with `AdsError 1809, symbol version invalid` in a message box that
   UI Automation does not list. The box holds the host: look at a screenshot, confirm it, `load` again.
 - **proven**: a persistent copy of a set value is lost at a restart when the pin it follows is not persistent: the first pass takes the pin's 0 over the kept value. Set the pin
@@ -188,6 +198,7 @@ Installation: build 4026.29.0 on Windows 11 Pro 26300 in a Proxmox VM.
   browser reports errors until the first values arrive. `hmi_page.py` writes them. A parameter of a user control must not be called `Kind`.
 - **manual** and seen: a red vertical band in a trend is an error range (`ErrorMarkingColor` of the trend control): the server stored an error code instead of a
   value, at every download and restart of TwinCAT. For a clean picture let the whole time span pass after the last one.
+- **proven**: after `tc.sh open` the page answers only when `tc.sh hmi` has run. Its first start can take longer than the 30 s that `hmi-shot` waits ("THE PAGE DID NOT START"): repeat it.
 - **proven**: a trend on a dark page needs its own colours: `trend(..., ink=, ground=)` sets the axes, `sections-background-color`, `grid-background-color` and also
   `background-color`; without the last a white frame stays around the chart.
 - **proven**: `TcHmi.View.load` shows a second view. Its trends never ask the server for data until `setStart` is called while they are

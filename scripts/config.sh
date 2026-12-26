@@ -20,5 +20,9 @@ if [ -z "${TC_TRANSPORT:-}" ]; then
 fi
 PY=python3                                             # one that really runs: on Windows "python3" may be the Store's stub
 for c in python3 python py; do "$c" -c 'import sys' >/dev/null 2>&1 && { PY=$c; break; }; done
-export TC_HOME TC_WORK TC_TRANSPORT PY
+# folder of the projects. Another one, e.g. a link to a network share (mklink /D), holds solution and PLC; the HMI projects stay in
+# <work folder>\prj, because their server settings hold a private key. Scripts always run from the work folder: keep that on a local disk
+TC_PRJ=${TC_PRJ:-$TC_WORK\\prj}
+[[ $TC_PRJ =~ $work_ok ]] || { echo "TC_PRJ: a folder like C:\\agentwork\\tc\\prj, letters, digits and _ . - only" >&2; exit 2; }
+export TC_HOME TC_WORK TC_PRJ TC_TRANSPORT PY
 if [ -n "${TC_SSH:-}" ]; then export TC_SSH; fi

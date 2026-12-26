@@ -1,0 +1,71 @@
+# dh-ex2: a district heating substation, the same controller in three languages
+
+Hot water (TC1) and heating (TC2) of a small house, written in Structured Text, as a function block diagram and in ladder. The three run at
+the same time in one task, each with its own simulated plant, and must give the same values.
+
+**Proven** on build 4026.29, on the user-mode runtime: `dh_tests.py` passed 15 of 15 (`results.txt`), and the page was operated with the mouse
+by script (`page.steps`, `page-tapping.steps`, `results-page.txt`). No I/O modules, no real plant.
+
+Prompt to reproduce: [PROMPT.md](PROMPT.md)
+
+**The same task by a fresh agent**, one run, 2026-12-26: an AI agent (Claude Opus 5.6) that had only the task, the description of operation and this skill (commit e675b84, without examples)
+took 48 min 20 s from its start to its final report. TwinCAT was installed, the trial licences were typed in, and the engineering shell was closed. Checked afterwards on all three of its
+controllers: a build without errors, settling, both pump trips, the tapping step and the outdoor step. Not checked by us: its delayed alarms, sensor faults and summer stop, and what it does with a
+number that is none. This is our record; the files of that run are not shipped here. Its context also held the general working rules of our agents, without any TwinCAT code. The files in this folder are not from it.
+
+![normal](shot-normal.png)
+
+The hot water alarm as a function block diagram, and the enable of TC1 in ladder, both online:
+
+![FBD](shot-fbd.png)
+![ladder](shot-ld.png)
+
+| File | What |
+|---|---|
+| `vars.st` | the variables, the same for all three |
+| `st_body.st` | the controller in Structured Text |
+| `gen.py` | the controller as 23 networks and the checked copies of the set values; writes `src/20_prog_st.st`, `src/prog_fbd.json`, `src/prog_ld.json` |
+| `src/10_blocks.st` | sensor, filter, delay, PI controller, heating curve, plant model |
+| `src/30_block_test.st` | filter, PI and delay alone, for tests E and F; does nothing otherwise |
+| `dh_tests.py` | the tests, about 8 minutes, plant and controllers at ten times real speed |
+| `page.py` | the operator page, one panel for each controller |
+| `page.steps`, `page-tapping.steps` | the page tests, at real speed |
+
+```bash
+T=../../scripts/tc.sh
+python3 gen.py
+$T start && $T new dhex2 && $T sources . && $T build && $T load <AMS NetId>
+for t in '_[1-3]_' '_[4-7]_' '_[89]_' '_[A-D]_' '_[EF]_'; do $T test <AMS NetId> dh_tests.py "$t"; done      # one after the other; a long call can lose contact
+$T hmi page.py <AMS NetId> && $T hmi-shot shot-end.png 1600x900 page.steps
+$T hmi-shot shot-tapping.png 1600x900 page-tapping.steps
+```
+
+- `SIM_SPEED` multiplies the time of controller and plant alike: 1 is real time. The controller holds it at 1 to 100, so that a 0 written there does not stop the
+  time of the delayed alarms (test D). The tests shorten the filter and the long delays too.
+- A fault of P1 is an alarm only: hot water flows through the exchanger without it. A fault of P2 closes TV2.
+- A loop rests anywhere inside the 0.5 degree dead band of its controller. The tests take 0.8 degrees as "at the set value".
+- The three are compared when settled (0.5 degrees, 2 %), not in the middle of a change: the test writes to them one after the other.
+- One valve can stand beside the others for a moment, TV1 by 0.83 % (half a degree of a band of 60) and TV2 by 1.25 % (of a band of 40): when the error falls below the dead band the
+  proportional part drops out, and the three pass that edge at slightly different times.
+- The plant model starts with TE2B at -5, the start value of `SIM_TOUT`. The controller reads it one cycle before the model is called for the
+  first time; with 0 there the 900 s filter showed a wrong outdoor temperature for most of an hour after a load. Read straight after a load:
+  -5.0 in all three.
+- The page test needs settled loops at the start. After `dh_tests.py` that takes a minute or two, as the page runs at real speed.
+- **A NaN written by a client into a set value does not stop the controller**, at whatever moment it comes. On TwinCAT a comparison with a NaN stops the whole PLC, and any ADS client
+  can write one, also in the middle of a cycle.
+  - Set values: `MAIN` reads each of them once per cycle, checks what it has read (`F_TAKE`: no NaN, no infinity, below 2^40, not too near 0 to divide by) and puts it into a copy, `SV`. The
+    controllers use only the copies. A bad number is replaced by the last good one, without a sign. Test 9 writes each kind into each set value; test E writes NaN 8000 times into all 72 of them while the cycle is
+    made long. The version before checked the set value itself and stopped within the first 72 writes. The lines are in `MAIN`, not in the controllers: take them along when you copy one.
+  - Sensors: no number reads as -999, a sensor fault for as long as it lasts (`FB_SENSOR`). Test A holds it on each of the three sensors. A fault of TE1 or TE2A closes the valve of
+    that loop; one of TE2B takes the fallback, and the heating goes on.
+  - Memory of the blocks: the PI and the filter have a copy and go on from there, no valve moves by more than 5 %; a delay starts again and is late by its length (tests 8 and C). A spoiled
+    outdoor filter does not start the heating in a cool summer night (test B).
+  - **Not safe: writes into inner variables** (memory of a block, `TE1`, `TV1`, the copies in `SV`). One that lands inside a cycle, between check and use, can still stop the PLC. Tests 8, B and C
+    write such values while the PLC runs, so a stop there would be chance; none came. Let clients write the set values and buttons only.
+- **Slow filter, slow integral, long delay.** The memories of filter, PI and delay are LREAL. In REAL the 900 s filter stood still 0.04 K before its input in a cycle of 10 ms and 0.86 K before it in one of
+  1 ms: after a summer the heating would not have come back at 15.5 degrees outdoors. The integral with a TI of 600 s stood still at 1 ms, and a delay of
+  an hour came 3 s early at 10 ms and 71 s late at 1 ms. Test F runs the three blocks alone with those times (`src/30_block_test.st`) and fails on the version before.
+- **`BLOCK_TEST` belongs to the tests.** Setting `BLOCK_TEST.xRun` makes every cycle long (10 000 calls of each block). Leave the program (`src/30_block_test.st`) and its call in `MAIN` out when you
+  copy the controller to a real plant.
+
+Not tested: a real controller or I/O; the delays at their real lengths (5 to 60 minutes); a cycle of 1 ms with the whole program; the outdoor buttons of the page.
