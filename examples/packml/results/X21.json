@@ -1,0 +1,56 @@
+{
+ "test": "X21",
+ "what": "the emergency stop at a machine that stands for another reason already",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 18:43",
+ "program": "packml 5de568ba800f, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 29,
+ "checks": [
+  {
+   "check": "Held by the operator: reason before; then state, reason, alarm",
+   "expected": "another one; Aborted, 16, 16",
+   "got": [
+    20,
+    9,
+    16,
+    16
+   ],
+   "ok": true
+  },
+  {
+   "check": "Suspended: reason before; then state, reason, alarm",
+   "expected": "another one; Aborted, 16, 16",
+   "got": [
+    21,
+    9,
+    16,
+    16
+   ],
+   "ok": true
+  },
+  {
+   "check": "Stopped: reason before; then state, reason, alarm",
+   "expected": "another one; Aborted, 16, 16",
+   "got": [
+    22,
+    9,
+    16,
+    16
+   ],
+   "ok": true
+  },
+  {
+   "check": "Unholding after an operator's Hold: reason before; then state, reason, alarm",
+   "expected": "another one; Aborted, 16, 16",
+   "got": [
+    20,
+    9,
+    16,
+    16
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

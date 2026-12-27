@@ -5,7 +5,7 @@ sequential function chart (SFC), three unit modes, PackTags, stop reasons, count
 The conveyor plant is simulated; no I/O modules. The drives are the motor block of the device library [devlib](../devlib/README.md). The task was a written
 specification; [PROMPT.md](PROMPT.md) says it in a user's words.
 
-**Proven** on build 4026.29, on the user-mode runtime with a plant model: 38 of 38 tests (`results.txt`, `results/`), 4 of 4 with full cycles (`results-slow.txt`; the first only names the program), a restart of TwinCAT in four
+**Proven** on build 4026.29, on the user-mode runtime with a plant model: 40 of 40 tests (`results.txt`, `results/`), 4 of 4 with full cycles (`results-slow.txt`; the first only names the program), a restart of TwinCAT in four
 situations (`results-restart.txt`), the pages operated with the mouse and by typing (`results-page.txt`). Every record names the checksums of the sources it was made with. No I/O modules, no real line.
 
 ![Line overview](img/overview.png)
@@ -32,9 +32,9 @@ More: [the line around a held machine](img/faults.png), [emergency stop](img/eme
 | `src/30_machine.st` | **the machine**, one type |
 | `src/40_plant.st` | plant model with random and injected faults; the crew that repairs in long runs |
 | `src/45_shift.st`, `src/65_view.st` | calendar of the shifts; lines for the pages |
-| `src/80_rigs.st` | **tests only**: four separate copies of line and plant. The test pins (`Alone`, `aLoose`, `aHold`, `aSC` of the line) count there only: `MAIN` sets `Rig` to FALSE in every call |
+| `src/80_rigs.st` | **tests only**: four separate copies of line and plant. The test pins (`Alone`, `aLoose`, `aHold`, `aSC`, `aDeaf` of the line) count there only: `MAIN` sets `Rig` to FALSE in every call |
 | `line_tests.py`, `slow_tests.py`, `restart_tests.py`, `results.py` | the tests, writes into the middle of a pass, power loss, result files |
-| `results-before.txt` | the tests X11 to X19 and M4 on the blocks before the repairs of the fifth reading: what failed there |
+| `results-before.txt` | the tests X11 to X21 and M4 on the blocks before the repairs they belong to: what failed there |
 | `page.py`, `page_face.py`, `*.steps`, `prep_pages.py` | the pages and their tests |
 
 ## Build and test
@@ -84,9 +84,11 @@ stop is pressed.
   wins: Abort, Stop, Hold, then the rest.
 - **Suspended** is entered and left by the machine: 2 bottles or fewer on the infeed for 3 s, or the outfeed above 95 % for 2 s; back above 10 % and below 70 %.
 - **Held** needs a person: 5 short fills, 3 bad torques or 5 vision rejects in a row, reel empty, jam (no bottle for 3 s with bottles waiting), drive fault.
-- **What stops a machine takes the run command away at the drive** (all but the emergency stop, see below), in the same pass and in every state that has one (Starting, Execute, Unholding, Unsuspending, Completing); the state chart follows. So the motor stands even when the chart does not move on:
+- **What stops a machine takes the run command away at the drive**, in the same pass and in every state that has one (Starting, Execute, Unholding, Unsuspending, Completing); the state chart follows. So the motor stands even when the chart does not move on:
   test X15 holds each of the four acting ones and raises each alarm.
-  **The emergency stop acts through the chart**: Abort leads to Aborting in the same pass, and there the drive has no run command. No pin and no command refuses an Abort, so the motor stood in every case of X15; but it is the one stop that does not act at the drive itself. That repair is planned.
+  **The emergency stop is the first of them**: it takes the run command away and is kept until the machine is in a state without one, so a button that is pressed only for a moment starts no motor when it is let go. A jog ends for good. The Abort of the chart comes with it.
+  **It takes the stop reason too**, also from a machine that is Held by a fault: the alarm of the fault stays in the list, but the stop reason and the time in the OEE go to "Emergency stop" until the next Execute.
+  Test X20: the chart of a machine takes no command at all (test pin), the button is pressed for 1 s, in each of the five states with a run command and while jogging: the motor is off within 0.1 s and stays off.
   The infeed is shut in an acting state, so a jam cannot be told from waiting there: it takes the length of that state longer (6 s in Starting, 5 s in the others), and what has counted goes along into Execute.
   A jam that is there before the start stops the motor after 4.0 s, after an Unhold or Unsuspend after 3.1 s; in Execute after 3.0 s.
 - **An acting state has a time limit**: its own time and 5 s more (`acting_more_s`). Then the machine stops itself, alarm 18, and the alarm stays in Stopped until Reset. Resetting has no limit, it waits for the format. Clearing, Stopping and Aborting give the alarm only: the motor is off there and no Stop is possible.
@@ -141,20 +143,22 @@ Four copies of the line run at the same time, each up to a point in time that th
 | X10 | a client writes the unit mode first and its request some passes later | passed |
 | X11..X13 | the signals of a machine gone for one pass: at work, during a jam, while it waits | nothing happens; the jam alarm comes after 3.1 s instead of 3.0 s |
 | X14 | a jam that is there before the start, the Unhold, the Unsuspend | motor off after 4.0, 3.1, 3.1 s |
-| X15 | Starting, Unholding, Unsuspending, Completing held by a test pin, and in each: jam, torque, overload, emergency stop, reel, vision, nothing at all | 27 cases: the motor stands and stays off |
+| X15 | Starting, Unholding, Unsuspending, Completing held by a test pin, and in each: jam, torque, overload, emergency stop, reel, vision, nothing at all | 27 cases: the motor stands and stays off, reason and alarm are the right ones |
 | X16 | the infeed level of a starved machine wrong for one pass, 31 to 100 000 bottles and -5 | stays Suspended |
 | X17 | the count of bottles in wrong for one pass, -500 to 32 767, at labeller and filler | ignored, warning 103 |
 | X18, X19 | a client writes the test pins, the state of a machine, the running shift, the pin of the clock | no effect |
+| X20 | the emergency stop pressed for 1 s while the chart takes no command, in 5 states and while jogging | motor off within 0.1 s, no start afterwards |
+| X21 | the emergency stop at a machine that is Held, Suspended, Stopped or on the way out of a Hold | Aborted with reason 16 in each |
 | L30 | 23 inputs of the motor block that a machine does not use, written once by a client | back in the next pass |
 | A4c, A4d | NaN, infinity, 3E38 into parameters and into the memory of the blocks, wild whole numbers | the PLC runs on |
-| F22a..F22d | every number of line, plant model, crew and clock that a client can write, one by one, 2456 numbers, 10185 writes | the PLC runs on |
+| F22a..F22d | every number of line, plant model, crew and clock that a client can write, one by one, 2464 numbers, 10209 writes | the PLC runs on |
 | M1 (`slow_tests.py`) | no numbers and wild indexes written into the middle of a pass, 9570 writes | the PLC runs on, the line comes up after a cold start |
-| M4 (`slow_tests.py`) | Jog written TRUE at any moment of a pass into a machine that may not jog, 9600 writes | its motor never starts |
+| M4 (`slow_tests.py`) | Jog written TRUE at any moment of a pass into a machine that may not jog, 9650 writes | its motor never starts |
 | M3 (`slow_tests.py`) | five buttons pressed at any moment of a pass, 695 presses | none lost |
 
 T6 checks the bookkeeping of the bottles, not the control: the plant model moves whole bottles from one count to the next.
 
-## Six readings
+## Seven readings
 
 After 17 tests had passed, a second agent read the blocks without running them and found eight faults and a test with a wrong expectation. Seven were repaired here, the eighth
 belongs to the device library. The worst:
@@ -181,14 +185,15 @@ A fifth agent read the whole example again, with a model of the blocks in Python
 
 Also from it: a number written into the state or the running shift took the stop reason away or closed the shift. **`results-before.txt` has the runs of the tests on the blocks before these repairs**: X14 to X19 fail there (in X15 the four cases with the emergency stop pass). X11 to X13 pass there, their repair is one step older; on the blocks before that one X11, X12b and the
 "blocked" half of X13 fail (part 2 of the file). X12a passes there too, it is the case beside X12b; the "starved" half of X13 was not run there and shows no old fault. **Jog was found by reading**: M4 did not hit that gap on the blocks before either. That the counter of the event log must be read once
-was found by reading too. In a machine every input that a client can write is now read once in a pass, commands and page values included, but for its number and the time stamp; counted by a script, 63 of 65. The same for the line, 10 of 11.
+was found by reading too. In a machine every input that a client can write is now read once in a pass, commands and page values included, but for its number and the time stamp; counted by a script, 64 of 66. The same for the line, 11 of 12.
 
 A further reading checked these repairs, with the Python model brought up to the new blocks and not on a PLC. It confirmed them and found no new fault of weight. It left open:
 
-- The emergency stop does not act at the drive itself ("The machine" above).
-- After an Abort out of an acting state the stop reason can show an older one: the record of X15 has 22, 20 and 21 (operator Stop, Hold, Suspend) where 16 (emergency stop) belongs. The alarm is the right one.
+- The emergency stop acted through the chart only. **Repaired since**: it acts at the drive (X20).
+- After an Abort the stop reason could be an older one: operator Stop, Hold or Suspend. **Repaired since**: 16 in each case (X15, X21). `results-before.txt`, part 3, has X15, X20 and X21 on the blocks before these two repairs: all three fail there. One more reading checked these two repairs with a Python model of the block, nothing ran on a PLC in that reading, and found no fault of weight.
 - A slow coast-down against the time limit ("The machine" above).
-- Memories of the block that a client can write, such as the trip counter `nTrip` and the age of the state `nAge`, are not guarded: who writes them can give the motor its command back for a moment after a jam, or keep the time limit away. They are in the same class as any other memory of a block.
+- Memories of the block that a client can write, such as the trip counter `nTrip` and the age of the state `nAge`, are not guarded. Who writes them can give the motor its command back for a moment after a jam, or keep the time limit away.
+  After an emergency stop, with the chart held and the button let go, `nTrip := 0` gives the motor its command back **for good** (a reader's model, not run on the PLC); a chart that is not held is in Aborted by then, without a run command. They are in the same class as any other memory of a block.
 
 ## Deviations from the specification
 

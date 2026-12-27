@@ -2,15 +2,15 @@
  "test": "F22d",
  "what": "every number that a client can write, with values that are none, huge or outside every row: the PLC runs on",
  "bench": "TwinCAT 4026.29, user-mode runtime",
- "when": "2026-12-27 16:57",
- "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "when": "2026-12-27 18:44",
+ "program": "packml 5de568ba800f, DevLib 04394edad94d",
  "pass": true,
  "line_s": 84,
  "checks": [
   {
-   "check": "613 numbers, 2518 writes",
+   "check": "615 numbers, 2558 writes",
    "expected": "the PLC runs, more than 100 numbers",
-   "got": 613,
+   "got": 615,
    "ok": true
   },
   {

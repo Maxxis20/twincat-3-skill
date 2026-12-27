@@ -2,8 +2,8 @@
  "test": "X9i",
  "what": "run-out: Stop by hand on the FILLER with bottles inside it only",
  "bench": "TwinCAT 4026.29, user-mode runtime",
- "when": "2026-12-27 16:55",
- "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "when": "2026-12-27 18:42",
+ "program": "packml 5de568ba800f, DevLib 04394edad94d",
  "pass": true,
  "line_s": 162,
  "checks": [

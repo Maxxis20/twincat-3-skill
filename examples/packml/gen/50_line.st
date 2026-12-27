@@ -11,6 +11,7 @@ VAR_INPUT
     aLoose : ARRAY[1..CFG.nMach] OF BOOL; // the machine does not look at its conveyors
     aHold : ARRAY[1..CFG.nMach] OF BOOL; // its acting states do not end
     aSC : ARRAY[1..CFG.nMach] OF BOOL; // state complete, once
+    aDeaf : ARRAY[1..CFG.nMach] OF BOOL; // the chart takes no command
     OpCmd : DINT; // 1 Start, 2 Run-out, 3 Stop, 4 Emergency stop, 5 Clear, 6 Changeover to OpProd, 7 no order; the line clears it
     OpProd : DINT := 1;
 END_VAR
@@ -339,7 +340,7 @@ ELSIF Sh.Pause THEN
 END_IF
 
 // ---- the machines
-//@m #(No := $, F := taF[$], Coupled := NOT (xRig AND aLoose[$]), TstHold := xRig AND aHold[$], TstSC := xRig AND aSC[$], LineCmd := aLc[$], LineProd := SEL(xAlone, nP, 0), RunOut := nStep = 4, PrevDone := @, PD := PD, ClearOk := xOk, nHour := Sh.nHour, MT := MT, Stamp := Sh.Stamp, Evt := Evt);
+//@m #(No := $, F := taF[$], Coupled := NOT (xRig AND aLoose[$]), TstHold := xRig AND aHold[$], TstSC := xRig AND aSC[$], TstDeaf := xRig AND aDeaf[$], LineCmd := aLc[$], LineProd := SEL(xAlone, nP, 0), RunOut := nStep = 4, PrevDone := @, PD := PD, ClearOk := xOk, nHour := Sh.nHour, MT := MT, Stamp := Sh.Stamp, Evt := Evt);
 //@m aSC[$] := FALSE;
 //@m aCmd[$] := #.Cmd;
 

@@ -12,6 +12,7 @@ VAR_INPUT
     aLoose : ARRAY[1..CFG.nMach] OF BOOL; // the machine does not look at its conveyors
     aHold : ARRAY[1..CFG.nMach] OF BOOL; // its acting states do not end
     aSC : ARRAY[1..CFG.nMach] OF BOOL; // state complete, once
+    aDeaf : ARRAY[1..CFG.nMach] OF BOOL; // the chart takes no command
     OpCmd : DINT; // 1 Start, 2 Run-out, 3 Stop, 4 Emergency stop, 5 Clear, 6 Changeover to OpProd, 7 no order; the line clears it
     OpProd : DINT := 1;
 END_VAR
@@ -343,16 +344,16 @@ ELSIF Sh.Pause THEN
 END_IF
 
 // ---- the machines
-FILLER(No := 1, F := taF[1], Coupled := NOT (xRig AND aLoose[1]), TstHold := xRig AND aHold[1], TstSC := xRig AND aSC[1], LineCmd := aLc[1], LineProd := SEL(xAlone, nP, 0), RunOut := nStep = 4, PrevDone := TRUE, PD := PD, ClearOk := xOk, nHour := Sh.nHour, MT := MT, Stamp := Sh.Stamp, Evt := Evt);
+FILLER(No := 1, F := taF[1], Coupled := NOT (xRig AND aLoose[1]), TstHold := xRig AND aHold[1], TstSC := xRig AND aSC[1], TstDeaf := xRig AND aDeaf[1], LineCmd := aLc[1], LineProd := SEL(xAlone, nP, 0), RunOut := nStep = 4, PrevDone := TRUE, PD := PD, ClearOk := xOk, nHour := Sh.nHour, MT := MT, Stamp := Sh.Stamp, Evt := Evt);
 aSC[1] := FALSE;
 aCmd[1] := FILLER.Cmd;
-CAPPER(No := 2, F := taF[2], Coupled := NOT (xRig AND aLoose[2]), TstHold := xRig AND aHold[2], TstSC := xRig AND aSC[2], LineCmd := aLc[2], LineProd := SEL(xAlone, nP, 0), RunOut := nStep = 4, PrevDone := aDone[1], PD := PD, ClearOk := xOk, nHour := Sh.nHour, MT := MT, Stamp := Sh.Stamp, Evt := Evt);
+CAPPER(No := 2, F := taF[2], Coupled := NOT (xRig AND aLoose[2]), TstHold := xRig AND aHold[2], TstSC := xRig AND aSC[2], TstDeaf := xRig AND aDeaf[2], LineCmd := aLc[2], LineProd := SEL(xAlone, nP, 0), RunOut := nStep = 4, PrevDone := aDone[1], PD := PD, ClearOk := xOk, nHour := Sh.nHour, MT := MT, Stamp := Sh.Stamp, Evt := Evt);
 aSC[2] := FALSE;
 aCmd[2] := CAPPER.Cmd;
-LABELLER(No := 3, F := taF[3], Coupled := NOT (xRig AND aLoose[3]), TstHold := xRig AND aHold[3], TstSC := xRig AND aSC[3], LineCmd := aLc[3], LineProd := SEL(xAlone, nP, 0), RunOut := nStep = 4, PrevDone := aDone[2], PD := PD, ClearOk := xOk, nHour := Sh.nHour, MT := MT, Stamp := Sh.Stamp, Evt := Evt);
+LABELLER(No := 3, F := taF[3], Coupled := NOT (xRig AND aLoose[3]), TstHold := xRig AND aHold[3], TstSC := xRig AND aSC[3], TstDeaf := xRig AND aDeaf[3], LineCmd := aLc[3], LineProd := SEL(xAlone, nP, 0), RunOut := nStep = 4, PrevDone := aDone[2], PD := PD, ClearOk := xOk, nHour := Sh.nHour, MT := MT, Stamp := Sh.Stamp, Evt := Evt);
 aSC[3] := FALSE;
 aCmd[3] := LABELLER.Cmd;
-PACKER(No := 4, F := taF[4], Coupled := NOT (xRig AND aLoose[4]), TstHold := xRig AND aHold[4], TstSC := xRig AND aSC[4], LineCmd := aLc[4], LineProd := SEL(xAlone, nP, 0), RunOut := nStep = 4, PrevDone := aDone[3], PD := PD, ClearOk := xOk, nHour := Sh.nHour, MT := MT, Stamp := Sh.Stamp, Evt := Evt);
+PACKER(No := 4, F := taF[4], Coupled := NOT (xRig AND aLoose[4]), TstHold := xRig AND aHold[4], TstSC := xRig AND aSC[4], TstDeaf := xRig AND aDeaf[4], LineCmd := aLc[4], LineProd := SEL(xAlone, nP, 0), RunOut := nStep = 4, PrevDone := aDone[3], PD := PD, ClearOk := xOk, nHour := Sh.nHour, MT := MT, Stamp := Sh.Stamp, Evt := Evt);
 aSC[4] := FALSE;
 aCmd[4] := PACKER.Cmd;
 

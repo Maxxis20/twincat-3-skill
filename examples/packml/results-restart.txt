@@ -1,5 +1,5 @@
-# TwinCAT System 3.1.4026, 2026-12-27 16:43
-   program: packml 7d5fc4078b32, DevLib 04394edad94d
+# TwinCAT System 3.1.4026, 2026-12-27 18:47
+   program: packml 5de568ba800f, DevLib 04394edad94d
    before: [2, 2, 2, 2], step 6
    before: [9, 9, 9, 9], step 0
    before: [6, 6, 11, 6], step 3
@@ -8,7 +8,7 @@
 test_0_program                       0.0 s  PASS
 1 of 1 passed
 --- R1
-test_R1_run                          1.7 s  PASS
+test_R1_run                          1.6 s  PASS
 1 of 1 passed
 --- R2
 test_R2_abort                        1.1 s  PASS
@@ -20,9 +20,9 @@ test_R3_change                       0.4 s  PASS
 test_R4_shift                        1.6 s  PASS
 1 of 1 passed
 5 of 5 passed, 5 lanes
-# TwinCAT System 3.1.4026, 2026-12-27 16:43
+# TwinCAT System 3.1.4026, 2026-12-27 18:47
+   program: packml 5de568ba800f, DevLib 04394edad94d
    second run
-   program: packml 7d5fc4078b32, DevLib 04394edad94d
    second run
    second run
    second run
@@ -38,8 +38,8 @@ test_R4_shift                        1.6 s  PASS
    ok  a Held machine is Stopped: [2, 2, 2, 2]
    ok  Start without Clear: [9, 9, 9, 9]
    ok  outputs after the restart: []
-   ok  Clear: [2, 2, 2, 2]
    ok  a machine that produced is Stopped, with the reason power loss: [[2, 2, 2, 2], 17]
+   ok  Clear: [2, 2, 2, 2]
    ok  limit of the operator: [200.0, 200.0]
    ok  nothing starts by itself: [[2, 2, 2, 2], 0]
    ok  the operator starts it: [6, 6, 6, 6]
@@ -52,10 +52,10 @@ test_0_program                       0.0 s  PASS
 test_R1_run                          1.5 s  PASS
 1 of 1 passed
 --- R2
-test_R2_abort                        0.3 s  PASS
+test_R2_abort                        0.4 s  PASS
 1 of 1 passed
 --- R3
-test_R3_change                      23.3 s  PASS
+test_R3_change                      23.2 s  PASS
 1 of 1 passed
 --- R4
 test_R4_shift                        1.2 s  PASS

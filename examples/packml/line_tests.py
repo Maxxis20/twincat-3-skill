@@ -120,11 +120,11 @@ class Rig:
         self.run(0.2)
 
     def pin(self, kind, m, on):
-        """the three test pins of a machine: loose (it does not look at its conveyors), hold (its acting states do not end), sc (state complete, once).
+        """the test pins of a machine: loose (it does not look at its conveyors), hold (its acting states do not end), sc (state complete, once), deaf (its chart takes no command).
         They are rows of the line and count on a rig only; on the blocks before that the pins of the machine itself were open"""
         import pyads
         try:
-            self.w({"loose": "Lin.aLoose", "hold": "Lin.aHold", "sc": "Lin.aSC"}[kind] + f"[{M.index(m) + 1}]", on)
+            self.w({"loose": "Lin.aLoose", "hold": "Lin.aHold", "sc": "Lin.aSC", "deaf": "Lin.aDeaf"}[kind] + f"[{M.index(m) + 1}]", on)
         except pyads.ADSError:
             self.w(f"Lin.{m}." + {"loose": "Coupled", "hold": "TstHold", "sc": "TstSC"}[kind], not on if kind == "loose" else on)
 
@@ -789,9 +789,49 @@ def test_R4_X15(p):
     code = {"jam": 14, "torque": 11, "reel": 12, "vision": 13, "overload": 15, "emergency stop": 16, "none": 18}
     for m, state, al, was, s, run, more, st, why, ids, st2, ids2 in rows:
         end, to = (ABORTING, ABORTED) if al == "emergency stop" else (STOPPING, STOPPED)
-        ok = was and s is not None and s <= limit.get(al, 0.2) and not run and more == 0 and st == end and (why == code[al] or al == "emergency stop") and code[al] in ids and st2 == to and code[al] in ids2
+        ok = was and s is not None and s <= limit.get(al, 0.2) and not run and more == 0 and st == end and why == code[al] and code[al] in ids and st2 == to and code[al] in ids2
         r.check(f"{m}, state {state} held, {al}: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone",
                 f"off within {limit.get(al, 0.2)} s and for good; {end}, held there too, alarm {code[al]}; then {to}, the alarm still there", [was, s, run, more, st, why, ids, st2, ids2], ok)
+    r.done()
+
+
+def test_R3_X20(p):
+    """the emergency stop acts at the drive: the chart takes no command (test pin), the button is pressed for 1 s only"""
+    rows = []
+    for state in (STARTING, EXECUTE, UNHOLDING, UNSUSPENDING, COMPLETING, STOPPED):
+        r = alone(p, "R3", "X20", "the emergency stop pressed for 1 s while the chart of the machine takes no command: the motor stands and does not start again by itself", "CAPPER")
+        if state == STOPPED:
+            r.cmd("CAPPER", STOP); r.run(5); r.w("Lin.CAPPER.Pg.OpMode", 3); r.run(1)
+        elif state != EXECUTE:
+            c = into(r, "CAPPER", state); r.pin("hold", "CAPPER", True)
+            r.cmd("CAPPER", c) if c else (r.pin("sc", "CAPPER", True), r.run(0.1))
+        r.pin("deaf", "CAPPER", True)
+        if state == STOPPED:
+            r.w("Lin.CAPPER.Pg.Jog", True)
+        r.run(0.5); was = r.st("CAPPER") == state and r.g("Lin.aCmd[2].Run")
+        r.w("Lin.EStopOk", False)
+        s = r.until(lambda: not r.g("Lin.aCmd[2].Run"), 1, 0.1); r.run(1); r.w("Lin.EStopOk", True)
+        n = r.g("Lin.CAPPER.Drv.M.Starts"); st = r.st("CAPPER"); r.run(4)
+        al = [r.g(f"Lin.CAPPER.PT.Admin.Alarm[{i}].ID") for i in range(3)]
+        r.pin("deaf", "CAPPER", False); r.pin("hold", "CAPPER", False); r.run(15)
+        rows.append((state, was, s, st, r.g("Lin.aCmd[2].Run"), r.g("Lin.CAPPER.Drv.M.Starts") - n, al))
+    for state, was, s, st, run, more, al in rows:
+        r.check(f"state {state}{', jog' if state == STOPPED else ''}: was there with the motor on; s until it is off; state then; on 20 s later, starts; alarms", "off within 0.2 s, the state is still the same, no start" + ("" if state == STOPPED else ", alarm 16"),
+                [was, s, st, run, more, al], was and s is not None and s <= 0.2 and st == state and not run and more == 0 and (state == STOPPED or 16 in al))
+    r.done()
+
+
+def test_R3_X21(p):
+    """whatever a machine stood for: after an Abort its stop reason is the emergency stop"""
+    out = []
+    for how, cmds in (("Held by the operator", (HOLD,)), ("Suspended", (SUSPEND,)), ("Stopped", (STOP,)), ("Unholding after an operator's Hold", (HOLD, UNHOLD))):
+        r = alone(p, "R3", "X21", "the emergency stop at a machine that stands for another reason already", "CAPPER")
+        for i, c in enumerate(cmds):
+            r.cmd("CAPPER", c); r.run(5 if i < len(cmds) - 1 or len(cmds) == 1 else 0.5)
+        a = r.reason("CAPPER"); r.w("Lin.EStopOk", False); r.run(5)
+        out.append((how, a, r.st("CAPPER"), r.reason("CAPPER"), r.g("Lin.CAPPER.PT.Admin.Alarm[0].ID")))
+    for how, a, st, why, al in out:
+        r.check(f"{how}: reason before; then state, reason, alarm", "another one; Aborted, 16, 16", [a, st, why, al], a != 16 and [st, why, al] == [ABORTED, 16, 16])
     r.done()
 
 

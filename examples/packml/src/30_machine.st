@@ -70,8 +70,9 @@ VAR_INPUT
     MT : DINT;
     Stamp : STRING(19);
     Coupled : BOOL := TRUE; // it suspends and trims its speed by the conveyors; FALSE only on a test rig
-    TstHold : BOOL; // test rig: an acting state does not end. The line sets these three in every call
+    TstHold : BOOL; // test rig: an acting state does not end. The line sets these four in every call
     TstSC : BOOL; // test rig: state complete, for this pass
+    TstDeaf : BOOL; // test rig: the chart takes no command
     PT : ST_PackTags; // written and read from outside, so inputs
     Pg : ST_MPage;
 END_VAR
@@ -185,6 +186,7 @@ VAR_TEMP // no client reaches these: indexes, and the numbers of this pass
     xRo : BOOL;
     xCo : BOOL;
     xJog : BOOL;
+    xEs : BOOL; // no emergency stop is pressed
     xRunS : BOOL; // a state in which the drive has its run command
     xLate : BOOL; // the acting state lasts too long
     nMax : INT; // bottles that can pass in a pass
@@ -202,6 +204,7 @@ nPd := PD;
 xRo := RunOut;
 xCo := Coupled;
 xJog := Pg.Jog;
+xEs := ClearOk;
 Quiet(); // the state is what the chart says, not what stands in an output that a client can write
 nS := LIMIT(1, Seq.nState, 17);
 nState := nS;
@@ -397,7 +400,9 @@ END_IF
 iImb := iNow;
 
 // ---- which command goes to the chart in this pass
-IF Drv.Fault THEN // a stopped drive stops first of all
+IF NOT xEs THEN // the emergency stop is first in rank and kept like the others: a button let go again starts no motor
+    nStop := 16;
+ELSIF Drv.Fault THEN // then a drive that stopped
     nStop := 15;
 ELSIF nStop = 0 AND Jammed THEN
     nStop := 14;
@@ -481,7 +486,7 @@ IF nCmd = 5 AND nState = 11 AND ((nReason = 15 AND NOT tF.OvlOk) OR (nKind = 3 A
     nWhy := 2;
 ELSIF nCmd = 1 AND Mode = 3 THEN
     nWhy := 3;
-ELSIF nCmd = 9 AND NOT ClearOk THEN
+ELSIF nCmd = 9 AND NOT xEs THEN
     nWhy := 4;
 END_IF
 IF nWhy > 0 THEN
@@ -506,6 +511,9 @@ IF nS <> 6 AND nS >= 1 AND nS <= 17 THEN
     xSC := xSC AND nAge >= CFG.aAct[nS];
 END_IF
 xSC := (xSC AND NOT TstHold) OR TstSC;
+IF TstDeaf THEN
+    nCmd := 0;
+END_IF
 
 // ---- the chart: once with the command, once without, so that a new step is entered in this pass; state complete only if the command did nothing
 IF nCmd > 0 THEN
@@ -544,7 +552,7 @@ IF nState <> nOld THEN
         nReason := 0;
     ELSIF nState = 7 AND nOwn = 3 AND nOld <> 10 AND nOld <> 13 THEN // those keep what they were stopped for
         nReason := nWant;
-    ELSIF nState = 8 AND nReason = 0 THEN
+    ELSIF nState = 8 THEN // also over the reason of a machine that stood already
         nReason := 16;
     END_IF
     IF nState <> 2 THEN
@@ -588,7 +596,7 @@ END_IF
 
 // ---- the drive and the plant
 fbJog(X := xJog AND Mode = 3 AND nState = 2, N := 100); // a page that dies with the button down does not jog for ever
-IF xJog AND (fbJog.Q OR Mode <> 3 OR nState <> 2) THEN
+IF xJog AND (fbJog.Q OR Mode <> 3 OR nState <> 2 OR NOT xEs) THEN // the emergency stop ends it for good, a button still held does not start it again
     xJog := FALSE;
     Pg.Jog := FALSE;
 END_IF

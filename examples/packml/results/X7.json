@@ -2,8 +2,8 @@
  "test": "X7",
  "what": "a refusal stays on the page until a command is taken, whatever the machine does by itself",
  "bench": "TwinCAT 4026.29, user-mode runtime",
- "when": "2026-12-27 16:55",
- "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "when": "2026-12-27 18:41",
+ "program": "packml 5de568ba800f, DevLib 04394edad94d",
  "pass": true,
  "line_s": 161,
  "checks": [

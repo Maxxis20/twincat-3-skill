@@ -2,8 +2,8 @@
  "test": "X15",
  "what": "an acting state that never ends (held by a test pin) and each alarm in it: the motor stands",
  "bench": "TwinCAT 4026.29, user-mode runtime",
- "when": "2026-12-27 16:55",
- "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "when": "2026-12-27 18:42",
+ "program": "packml 5de568ba800f, DevLib 04394edad94d",
  "pass": true,
  "line_s": 39,
  "checks": [
@@ -88,7 +88,7 @@
     false,
     0,
     8,
-    22,
+    16,
     [
      16,
      18,
@@ -208,7 +208,7 @@
     false,
     0,
     8,
-    20,
+    16,
     [
      16,
      18,
@@ -328,7 +328,7 @@
     false,
     0,
     8,
-    21,
+    16,
     [
      16,
      18,
