@@ -10,6 +10,11 @@ full cycles (`results-slow.txt`; the first one only names the program), a TwinCA
 (`results-restart.txt`), and the pages operated with the mouse by script (`results-page.txt`). No I/O modules, no real plant, no telemetry over a
 real network.
 
+**Known fault, not repaired yet: one missing running feedback of a converter pump.** The station takes "a converter pump runs" from the running feedback alone (`aRun` in `src/30_station.st`). When it is missing for a single call while
+the level controller is at work, `Phase` goes to 0, the controller tracks the lowest speed and loses its integral, and the return of the feedback counts as a start: full speed for 60 s. Measured in the PLC beside a second station
+alike, 28 l/s into Station 1, one pump running at 89.6 %: missing for 0.1 s or for 2 s, speed 10.4 % off, more than 1 % off for 470 to 480 s, level 0.09 m off. (Lab run, no record shipped.) Before you copy this: let the
+feedback be missing for as long as the motor block allows (`FbLoss`, 1 s) before the station believes it.
+
 ![Station 1](img/station1.png)
 
 | Network, Station 1 without data | Pump faceplate, one for all nine |

@@ -8,6 +8,10 @@ by all devices of that type, and two styles.
 filled with 10 000 calls of each block (`results-long.txt`), a TwinCAT restart (`results-restart.txt`), and the page operated with the mouse by
 script in both styles (`results-page.txt`). Every result names the runtime, the date and the library with a checksum of its sources. No I/O
 modules, no real plant.
+**Known fault of the demo plant, not of the library, not repaired yet:** the level controller `LIC01` tracks to 0 while the open limit switch of the outlet valve is missing (`TrkOn := NOT XV01.Opened`, from `devices.json`). One
+wrong reading of that switch throws the integral away. Measured in the PLC beside a second loop alike without it: switch missing for one call of 0.1 s, output 70.7 % off, more than 1 % off for 530 s, level 18.9 % of the range off. With
+the valve's command instead, `TrkOn := NOT XV01.OpenCmd`, the difference is 0.0 % for one call and for 2 s. If the switch stays away, the valve block trips by itself and its command goes to closed. (Lab run, no record shipped.) Write it
+like that in your own plant.
 **Not a safety function**: `SafIlk` inputs are the image of a safety system that must exist elsewhere.
 
 Prompt to reproduce: [PROMPT.md](PROMPT.md). Pins as built, with defaults: [PINS.md](PINS.md).
