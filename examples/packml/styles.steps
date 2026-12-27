@@ -1,0 +1,21 @@
+# the three looks with machines at work beside a held one. Before it: tc.sh ads <id> write MAIN.Cold=True
+until 8 TcHmi.Controls.get('LineState')?.getText()=='Stopped'
+click Warp10OfDesktop
+click Line1
+until 20 ['FILLER','CAPPER','LABELLER','PACKER'].every(m => TcHmi.Controls.get('State'+m)?.getText()=='Execute')
+click GoPACKER
+until 8 TcHmi.Controls.get('Pop.vState')?.getText()=='Execute'
+click Pop.bCmd4
+until 5 TcHmi.Controls.get('Pop.vState')?.getText()=='Held'
+click Warp1OfDesktop
+click Pop.bClose
+click ToStylesOfDesktop
+until 9 TcHmi.Controls.get('StatePACKERL3')?.getText()=='Held'
+wait 1
+shot styles.png
+click LookStyles
+until 9 TcHmi.Controls.get('StatePACKERL3')?.getText()=='Held'
+wait 1
+shot styles-light.png
+click LookStyles
+until 9 TcHmi.Controls.get('StateFILLERL3')?.getText()=='Execute'

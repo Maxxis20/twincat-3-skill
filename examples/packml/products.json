@@ -1,0 +1,10 @@
+{
+  "comment": "The formats. fill_s: fill time of a valve; rate: line rate in bottles per minute, = 24 valves x 60 / (fill_s + 2.0 s); case: bottles in a case.",
+  "valves": 24,
+  "handling_s": 2.0,
+  "products": [
+    {"id": 1, "name": "A", "volume": 0.33, "fill_s": 2.8, "rate": 300, "case": 24},
+    {"id": 2, "name": "B", "volume": 0.5,  "fill_s": 4.0, "rate": 240, "case": 24},
+    {"id": 3, "name": "C", "volume": 1.0,  "fill_s": 7.6, "rate": 150, "case": 12}
+  ]
+}

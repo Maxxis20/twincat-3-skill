@@ -1,0 +1,119 @@
+{
+ "test": "X2",
+ "what": "emergency stop, refused commands of the line, planned downtime",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:54",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 391,
+ "checks": [
+  {
+   "check": "commands that make no sense now",
+   "expected": "refused with 6, 7, 12, 11, 8, 4; no order is planned downtime",
+   "got": [
+    31,
+    [
+     6,
+     7,
+     12,
+     11,
+     8,
+     4
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "emergency stop pressed",
+   "expected": "Abort to all at once, Aborted, line off",
+   "got": [
+    [
+     8,
+     8,
+     8,
+     8
+    ],
+    [
+     9,
+     9,
+     9,
+     9
+    ],
+    0,
+    9
+   ],
+   "ok": true
+  },
+  {
+   "check": "Start, Clear while it is pressed; let go; Start",
+   "expected": "refused, stays Aborted, refused",
+   "got": [
+    [
+     1,
+     1,
+     5
+    ],
+    9,
+    [
+     9,
+     9,
+     9,
+     9
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "Clear, Start",
+   "expected": "Stopped, then the line runs with the bottles it had",
+   "got": [
+    [
+     2,
+     2,
+     2,
+     2
+    ],
+    3,
+    [
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "Stop now",
+   "expected": "Stopped, reason 22, a loss; no order: planned",
+   "got": [
+    [
+     [
+      2,
+      2,
+      2,
+      2
+     ],
+     0,
+     0,
+     22,
+     2
+    ],
+    600,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "break: a machine that produces, then one that is Held",
+   "expected": "counts as run time; planned downtime 32",
+   "got": [
+    [
+     32,
+     0
+    ],
+    0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

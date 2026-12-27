@@ -1,0 +1,45 @@
+{
+ "test": "X9p",
+ "what": "run-out: the FILLER is held, the CAPPER behind it is empty and stopped by hand",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:56",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 183,
+ "checks": [
+  {
+   "check": "half a minute later",
+   "expected": "the CAPPER is not through: bottles are still to come",
+   "got": [
+    14.0,
+    [
+     2,
+     111,
+     false,
+     4
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "both go on",
+   "expected": "the run-out ends, no bottle on the line",
+   "got": [
+    44.0,
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    false,
+    [
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

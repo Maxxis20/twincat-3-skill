@@ -1,0 +1,33 @@
+{
+ "test": "X10",
+ "what": "a client writes the unit mode first and its request some passes later",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:54",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 1,
+ "checks": [
+  {
+   "check": "5 passes between them",
+   "expected": "mode 1 before the request, 2 after it",
+   "got": [
+    1,
+    [
+     2,
+     false
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "no such mode",
+   "expected": "refused, the tag shows 2 again",
+   "got": [
+    2,
+    2
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

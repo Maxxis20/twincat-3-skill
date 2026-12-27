@@ -1,0 +1,18 @@
+{
+ "test": "L30",
+ "what": "an input of the motor block that a machine does not use, written once by a client: back in the next pass",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:54",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 5,
+ "checks": [
+  {
+   "check": "23 inputs, those that kept it",
+   "expected": [],
+   "got": [],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

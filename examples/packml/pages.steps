@@ -1,0 +1,25 @@
+# the other pages. Before it: tc.sh test <id> prep_pages.py: two shifts with random faults, the CAPPER Held and the line standing around it
+until 8 TcHmi.Controls.get('LineProd')?.getText()=='A'
+wait 1
+shot faults.png
+click ToOeeOfDesktop
+until 8 parseFloat(TcHmi.Controls.get('OOee0')?.getText())>30
+click Unit4OfOee
+until 4 TcHmi.Controls.get('Bar1')?.getText().length>3
+click Unit0OfOee
+wait 2
+shot oee.png
+click LookOee
+until 8 parseFloat(TcHmi.Controls.get('OOee0')?.getText())>30
+wait 2
+shot oee-light.png
+click LookOee
+until 8 parseFloat(TcHmi.Controls.get('OOee0')?.getText())>30
+click ToShiftOfOee
+until 8 TcHmi.Controls.get('R2Name')?.getText().indexOf('shift 1')>0
+wait 1
+shot shift.png
+click ToEventsOfShift
+until 8 TcHmi.Controls.get('Ev1')?.getText().indexOf('day')==0
+wait 1
+shot events.png

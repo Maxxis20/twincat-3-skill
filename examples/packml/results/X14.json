@@ -1,0 +1,45 @@
+{
+ "test": "X14",
+ "what": "a jam that is there before the CAPPER starts, is unheld or goes on after a Suspend: how long the motor runs against it",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:55",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 31,
+ "checks": [
+  {
+   "check": "through state 3: s with the motor on; then",
+   "expected": "at most 4.5 s; Held, reason and alarm 14",
+   "got": [
+    4.0,
+    11,
+    14,
+    14
+   ],
+   "ok": true
+  },
+  {
+   "check": "through state 12: s with the motor on; then",
+   "expected": "at most 4.5 s; Held, reason and alarm 14",
+   "got": [
+    3.1,
+    11,
+    14,
+    14
+   ],
+   "ok": true
+  },
+  {
+   "check": "through state 14: s with the motor on; then",
+   "expected": "at most 4.5 s; Held, reason and alarm 14",
+   "got": [
+    3.1,
+    11,
+    14,
+    14
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

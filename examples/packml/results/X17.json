@@ -1,0 +1,202 @@
+{
+ "test": "X17",
+ "what": "the count of bottles into the machine reads wrong for one pass: LABELLER (labels left) and FILLER (fills)",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:54",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 78,
+ "checks": [
+  {
+   "check": "LABELLER, 3000 for one pass: counted in that second; state; warnings; 11 s later",
+   "expected": "4 to 6 bottles; Execute; 103; none",
+   "got": [
+    4,
+    6,
+    [
+     103,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "LABELLER, 32767 for one pass: counted in that second; state; warnings; 11 s later",
+   "expected": "4 to 6 bottles; Execute; 103; none",
+   "got": [
+    4,
+    6,
+    [
+     103,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "LABELLER, 100 for one pass: counted in that second; state; warnings; 11 s later",
+   "expected": "4 to 6 bottles; Execute; 103; none",
+   "got": [
+    4,
+    6,
+    [
+     103,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "LABELLER, 5 for one pass: counted in that second; state; warnings; 11 s later",
+   "expected": "4 to 6 bottles; Execute; 103; none",
+   "got": [
+    4,
+    6,
+    [
+     103,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "LABELLER, -500 for one pass: counted in that second; state; warnings; 11 s later",
+   "expected": "4 to 6 bottles; Execute; 103; none",
+   "got": [
+    4,
+    6,
+    [
+     103,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "FILLER, 3000 for one pass: counted in that second; state; warnings; 11 s later",
+   "expected": "4 to 6 bottles; Execute; 103; none",
+   "got": [
+    5,
+    6,
+    [
+     103,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "FILLER, 32767 for one pass: counted in that second; state; warnings; 11 s later",
+   "expected": "4 to 6 bottles; Execute; 103; none",
+   "got": [
+    5,
+    6,
+    [
+     103,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "FILLER, 100 for one pass: counted in that second; state; warnings; 11 s later",
+   "expected": "4 to 6 bottles; Execute; 103; none",
+   "got": [
+    5,
+    6,
+    [
+     103,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "FILLER, 5 for one pass: counted in that second; state; warnings; 11 s later",
+   "expected": "4 to 6 bottles; Execute; 103; none",
+   "got": [
+    5,
+    6,
+    [
+     103,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "FILLER, -500 for one pass: counted in that second; state; warnings; 11 s later",
+   "expected": "4 to 6 bottles; Execute; 103; none",
+   "got": [
+    5,
+    6,
+    [
+     103,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

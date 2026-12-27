@@ -1,0 +1,65 @@
+{
+ "test": "T4",
+ "what": "PACKER Held: the line blocks from its end; Unhold",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:54",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 375,
+ "checks": [
+  {
+   "check": "Suspended-blocked from the end to the front, the source stops",
+   "expected": "LABELLER, CAPPER, FILLER; reason 2",
+   "got": [
+    123.0,
+    [
+     133.0,
+     157.5,
+     205.2
+    ],
+    [
+     2,
+     2,
+     2,
+     20
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "it stands",
+   "expected": "nothing moves",
+   "got": [
+    [
+     191,
+     294,
+     150,
+     295
+    ],
+    1063
+   ],
+   "ok": true
+  },
+  {
+   "check": "Unhold",
+   "expected": "all back in Execute within 120 s",
+   "got": [
+    48.3,
+    30.0,
+    19.2,
+    2.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "no bottle lost",
+   "expected": "balance 0 in every pass",
+   "got": [
+    0,
+    0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

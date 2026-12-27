@@ -1,0 +1,15 @@
+{
+  "comment": "buffers: conveyors in the order of the line, capacity in bottles; each is the infeed of the machine after it. count_at: the machine whose output is the output of the line. source_factor x line rate = speed of the source. acting_s: how long each acting state lasts at least; acting_more_s: how much longer it may last before the machine stops itself. format_min: change of format in the plant model.",
+  "buffers": [
+    {"id": "C0", "cap": 200},
+    {"id": "C1", "cap": 300},
+    {"id": "C2", "cap": 150},
+    {"id": "C3", "cap": 300}
+  ],
+  "count_at": "LABELLER",
+  "source_factor": 1.20,
+  "reel": 3000,
+  "format_min": 10,
+  "acting_more_s": 5,
+  "acting_s": {"Clearing": 2, "Starting": 3, "Stopping": 3, "Aborting": 1, "Holding": 2, "Unholding": 2, "Suspending": 1, "Unsuspending": 2, "Resetting": 2, "Completing": 2}
+}

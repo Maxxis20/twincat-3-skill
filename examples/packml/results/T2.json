@@ -1,0 +1,101 @@
+{
+ "test": "T2",
+ "what": "unit modes: change only in Stopped or Aborted, Maintenance at 30 %, Manual jog",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:54",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 119,
+ "checks": [
+  {
+   "check": "change in Idle and in Execute",
+   "expected": "refused: mode 1",
+   "got": [
+    [
+     4,
+     1
+    ],
+    [
+     6,
+     1
+    ],
+    2
+   ],
+   "ok": true
+  },
+  {
+   "check": "no such mode, in Stopped",
+   "expected": "refused",
+   "got": [
+    1,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "Maintenance in Stopped",
+   "expected": "2",
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "speed in Maintenance",
+   "expected": "at most 30 % of 300: 90 bottles/min",
+   "got": [
+    90.0,
+    90.0,
+    85
+   ],
+   "ok": true
+  },
+  {
+   "check": "starved in Maintenance",
+   "expected": "no Suspend",
+   "got": 6,
+   "ok": true
+  },
+  {
+   "check": "nothing to the OEE",
+   "expected": "count and planned time stand",
+   "got": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "Manual in Aborted",
+   "expected": "3",
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "Manual: Reset refused, jog turns at 20 % while held down",
+   "expected": "Stopped throughout, still when let go, at most 10 s",
+   "got": [
+    2,
+    [
+     true,
+     20.0,
+     2
+    ],
+    [
+     false,
+     0.0
+    ],
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "bottles do not move in the jog",
+   "expected": "as before",
+   "got": [
+    24,
+    100
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

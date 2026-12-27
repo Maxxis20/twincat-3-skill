@@ -1,0 +1,81 @@
+{
+ "test": "T3",
+ "what": "source cut: Suspended, no fills; source back; Abort, Clear, Reset, Start",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:55",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 152,
+ "checks": [
+  {
+   "check": "starved",
+   "expected": "Suspended within 5 s, reason 1",
+   "got": [
+    2.9,
+    3.9,
+    1,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "no bottle, no fill",
+   "expected": "fill count stands",
+   "got": [
+    250,
+    250
+   ],
+   "ok": true
+  },
+  {
+   "check": "source back",
+   "expected": "Execute, no bottle lost: balance 0",
+   "got": [
+    3.0,
+    [
+     0,
+     0
+    ],
+    100
+   ],
+   "ok": true
+  },
+  {
+   "check": "Abort, Clear, Reset, Start",
+   "expected": "Aborted, Stopped, Idle, Execute; reason 16 until Execute",
+   "got": [
+    [
+     9,
+     1.0,
+     16
+    ],
+    [
+     2,
+     2.0,
+     16
+    ],
+    [
+     4,
+     2.0,
+     16
+    ],
+    [
+     6,
+     3.0,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "bottles",
+   "expected": "balance 0",
+   "got": [
+    0,
+    0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

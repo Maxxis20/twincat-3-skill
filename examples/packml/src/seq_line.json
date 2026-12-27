@@ -1,0 +1,36 @@
+{
+  "comment": "The sequence of the line. FB_LINE works out the conditions before the call, each with the number of its step, for a condition is one pass old when a step changes. xStart, xEmpty, xStop, xEStop and xFormat are pulses of accepted commands.",
+  "pou": "SEQ_Line",
+  "type": "functionBlock",
+  "vars": "VAR_INPUT\n    xStart : BOOL;\n    xEmpty : BOOL; // run-out\n    xStop : BOOL;\n    xEStop : BOOL;\n    xFormat : BOOL; // changeover\n    xReady : BOOL; // every machine is Idle, or already at work\n    xUp : BOOL; // the first machine is up too\n    xDone : BOOL; // every machine is Complete\n    xDown : BOOL; // every machine is Stopped or Aborted\n    xSet : BOOL; // every machine is set up for the product and Stopped\n    xAuto : BOOL; // go on to the start behind the changeover\nEND_VAR\nVAR_OUTPUT\n    nStep : INT;\nEND_VAR",
+  "steps": [
+    {"name": "Off", "initial": true, "main": "nStep := 0;"},
+    {"name": "Prepare", "main": "nStep := 1;"},
+    {"name": "StartUp", "main": "nStep := 2;"},
+    {"name": "Running", "main": "nStep := 3;"},
+    {"name": "RunOut", "main": "nStep := 4;"},
+    {"name": "StopAll", "main": "nStep := 5;"},
+    {"name": "Changeover", "main": "nStep := 6;"}
+  ],
+  "body": [
+    {"step": "Off"},
+    {"alternative": [
+      [{"transition": "xStop"}, {"jump": "StopAll"}],
+      [{"transition": "xFormat"},
+        {"step": "Changeover"},
+        {"alternative": [[{"transition": "xSet AND NOT xAuto"}, {"jump": "Off"}], [{"transition": "xSet AND xAuto"}, {"jump": "Prepare"}]]}],
+      [{"transition": "xStart"}]
+    ]},
+    {"step": "Prepare"},
+    {"alternative": [[{"transition": "xEStop"}, {"jump": "Off"}], [{"transition": "xStop"}, {"jump": "StopAll"}], [{"transition": "xReady"}]]},
+    {"step": "StartUp"},
+    {"alternative": [[{"transition": "xEStop"}, {"jump": "Off"}], [{"transition": "xStop"}, {"jump": "StopAll"}], [{"transition": "xUp"}]]},
+    {"step": "Running"},
+    {"alternative": [[{"transition": "xEStop"}, {"jump": "Off"}], [{"transition": "xStop"}, {"jump": "StopAll"}], [{"transition": "xEmpty"}]]},
+    {"step": "RunOut"},
+    {"alternative": [[{"transition": "xEStop"}, {"jump": "Off"}], [{"transition": "xStop OR xDone"}]]},
+    {"step": "StopAll"},
+    {"transition": "xEStop OR xDown"},
+    {"jump": "Off"}
+  ]
+}

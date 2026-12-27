@@ -1,0 +1,54 @@
+{
+ "test": "X18",
+ "what": "the test pins of a machine written by a client; those of the line in MAIN",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:56",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 47,
+ "checks": [
+  {
+   "check": "CAPPER.Coupled written False",
+   "expected": "True again in the next pass, no change of state",
+   "got": [
+    true,
+    6,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "CAPPER.TstHold written True",
+   "expected": "False again in the next pass, no change of state",
+   "got": [
+    false,
+    6,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "CAPPER.TstSC written True",
+   "expected": "False again in the next pass, no change of state",
+   "got": [
+    false,
+    6,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "MAIN.Lin.Rig written TRUE",
+   "expected": "FALSE again in the next pass",
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "MAIN.Lin.Alone written TRUE",
+   "expected": "FALSE again in the next pass",
+   "got": false,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

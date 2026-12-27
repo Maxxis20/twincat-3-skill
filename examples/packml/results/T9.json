@@ -1,0 +1,94 @@
+{
+ "test": "T9",
+ "what": "start from the last machine to the first, run-out",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:53",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 284,
+ "checks": [
+  {
+   "check": "PACKER, LABELLER, CAPPER, FILLER, source",
+   "expected": "each 2 s behind the Execute of the one after it",
+   "got": [
+    [
+     2.7,
+     7.8,
+     12.9,
+     18.0,
+     23.1
+    ],
+    [
+     5.7,
+     10.8,
+     15.9,
+     21.0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "run-out",
+   "expected": "Complete front to back, then all Stopped",
+   "got": [
+    80.0,
+    [
+     247.2,
+     261.1,
+     268.2,
+     280.4
+    ],
+    [
+     2,
+     2,
+     2,
+     2
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "conveyors and machines",
+   "expected": "empty",
+   "got": [
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "cases x 24 and the open one",
+   "expected": "the packed bottles; source minus the rejected one",
+   "got": [
+    1044,
+    1044,
+    1045
+   ],
+   "ok": true
+  },
+  {
+   "check": "the order is done",
+   "expected": "no order: planned downtime 31",
+   "got": [
+    false,
+    31
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

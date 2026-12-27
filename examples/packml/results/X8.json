@@ -1,0 +1,42 @@
+{
+ "test": "X8",
+ "what": "Stop of the line in a changeover while a machine in Maintenance runs",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:55",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 50,
+ "checks": [
+  {
+   "check": "before",
+   "expected": "it runs, the line is in the changeover and leaves it alone",
+   "got": [
+    6,
+    6
+   ],
+   "ok": true
+  },
+  {
+   "check": "Stop of the line",
+   "expected": "Stopping at once, then Stopped",
+   "got": [
+    7,
+    [
+     2,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "Reset by hand afterwards, the CAPPER is still being set up",
+   "expected": "it is left alone again",
+   "got": [
+    4,
+    6
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

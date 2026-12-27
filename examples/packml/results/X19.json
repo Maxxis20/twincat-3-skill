@@ -1,0 +1,108 @@
+{
+ "test": "X19",
+ "what": "a client writes into outputs that the blocks read again: the state of a machine, the shift; the clock of the calendar stopped",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:56",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 106,
+ "checks": [
+  {
+   "check": "nState := 6 in Held",
+   "expected": "Held, reason 20 still there, nothing in the log",
+   "got": [
+    11,
+    20,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "nState := 5 in Held",
+   "expected": "Held, reason 20 still there, nothing in the log",
+   "got": [
+    11,
+    20,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "nState := 2 in Held",
+   "expected": "Held, reason 20 still there, nothing in the log",
+   "got": [
+    11,
+    20,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "nState := 99 in Held",
+   "expected": "Held, reason 20 still there, nothing in the log",
+   "got": [
+    11,
+    20,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "nState := -1 in Held",
+   "expected": "Held, reason 20 still there, nothing in the log",
+   "got": [
+    11,
+    20,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "nShift := 2",
+   "expected": "shift 1 again, no shift closed, the counters go on",
+   "got": [
+    1,
+    0,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "nShift := 3",
+   "expected": "shift 1 again, no shift closed, the counters go on",
+   "got": [
+    1,
+    0,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "nShift := 7",
+   "expected": "shift 1 again, no shift closed, the counters go on",
+   "got": [
+    1,
+    0,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "nShift := 0",
+   "expected": "shift 1 again, no shift closed, the counters go on",
+   "got": [
+    1,
+    0,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "Sh.Tick written FALSE",
+   "expected": "the clock goes on: 100 passes in 10 s",
+   "got": 100,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

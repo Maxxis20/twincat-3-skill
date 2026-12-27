@@ -1,0 +1,63 @@
+{
+ "test": "T5",
+ "what": "source cut: the line starves from its front",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:54",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 289,
+ "checks": [
+  {
+   "check": "Suspended-starved front to back",
+   "expected": "in the order of the line, reason 1",
+   "got": [
+    53.0,
+    [
+     [
+      104.6
+     ],
+     [
+      117.4
+     ],
+     [
+      122.8
+     ],
+     [
+      135.2
+     ]
+    ],
+    [
+     1,
+     1,
+     1,
+     1
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "Suspends",
+   "expected": "one for each machine",
+   "got": [
+    1,
+    1,
+    1,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "source back",
+   "expected": "all in Execute, balance 0",
+   "got": [
+    32.0,
+    [
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

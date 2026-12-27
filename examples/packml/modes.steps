@@ -1,0 +1,33 @@
+# modes, jog and label reel in the pop-up; changeover. Before it: tc.sh ads <id> write MAIN.Cold=True
+until 8 TcHmi.Controls.get('LineState')?.getText()=='Stopped'
+click Warp1OfDesktop
+click GoLABELLER
+until 8 TcHmi.Controls.get('Pop.vTag')?.getText()=='LABELLER' && TcHmi.Controls.get('Pop.vK1')?.getText()=='3000'
+click Pop.bMode3
+until 4 TcHmi.Controls.get('Pop.bJog')?.getVisibility()=='Visible'
+click Pop.bJog
+wait 1
+until 4 TcHmi.Controls.get('Pop.bJog')?.getText()=='JOG, hold down'
+click Pop.bMode1
+until 4 TcHmi.Controls.get('Pop.bJog')?.getVisibility()=='Collapsed'
+click Pop.bReel
+wait 1
+click Pop.bCmd1
+until 6 TcHmi.Controls.get('Pop.vState')?.getText()=='Idle'
+shot popup-labeller-idle.png
+click Pop.bCmd3
+until 8 TcHmi.Controls.get('Pop.vState')?.getText()=='Stopped'
+click Pop.bClose
+click ProdC
+click Line6
+until 4 TcHmi.Controls.get('LineStep')?.getText().indexOf('Changeover')==0
+until 3 TcHmi.Controls.get('LineProd')?.getText()=='C'
+click Warp50OfDesktop
+until 30 TcHmi.Controls.get('LineStep')?.getText()=='Running'
+until 20 TcHmi.Controls.get('SpeedFILLER')?.getText()=='150'
+click LookDesktop
+until 8 TcHmi.Controls.get('LineStep')?.getText()=='Running'
+wait 2
+shot overview-light.png
+click LookDesktop
+wait 1

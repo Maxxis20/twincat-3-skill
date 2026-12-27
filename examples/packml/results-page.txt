@@ -1,0 +1,112 @@
+# page.steps, 2026-12-27 16:59
+MAIN.Source = packml 7d5fc4078b32, DevLib 04394edad94d
+ok after 0,0 s: TcHmi.Controls.get('LineState')?.getText()=='Stopped'
+clicked Warp10OfDesktop
+clicked Line2
+ok after 0,5 s: TcHmi.Controls.get('LineWhy')?.getText()=='Refused: the line does not run'
+clicked Line1
+ok after 2,6 s: TcHmi.Controls.get('LineStep')?.getText()=='Running'
+ok after 0,0 s: TcHmi.Controls.get('LineWhy')?.getText()==''
+ok after 4,0 s: ['FILLER','CAPPER','LABELLER','PACKER'].every(m => TcHmi.Controls.get('State'+m)?.getText()=='Execute')
+ok after 0,0 s: parseInt(TcHmi.Controls.get('SpeedFILLER')?.getText())>=270
+shot overview.png
+clicked GoFILLER
+ok after 0,0 s: TcHmi.Controls.get('Pop.vState')?.getText()=='Execute'
+ok after 0,0 s: TcHmi.Controls.get('Pop.Lit6')?.getVisibility()=='Visible' && TcHmi.Controls.get('Pop.bCmd1')?.getVisibility()=='Collapsed'
+clicked Pop.bCmd4
+ok after 0,7 s: TcHmi.Controls.get('Pop.vState')?.getText()=='Held'
+ok after 0,0 s: TcHmi.Controls.get('Pop.vReason')?.getText()=='Operator Hold'
+shot popup-filler-held.png
+clicked Pop.bCmd5
+ok after 0,5 s: TcHmi.Controls.get('Pop.vState')?.getText()=='Execute'
+clicked Pop.InMax
+typed 200
+ok after 0,6 s: TcHmi.Controls.get('Pop.vSpeed')?.getText()=='200 / 200 per min'
+clicked Pop.InMax
+typed 0
+clicked Pop.bClose
+ok after 0,0 s: TcHmi.Controls.get('Pop')?.getVisibility()=='Collapsed'
+clicked LineE
+clicked LineSure
+ok after 0,3 s: ['FILLER','CAPPER','LABELLER','PACKER'].every(m => TcHmi.Controls.get('State'+m)?.getText()=='Aborted')
+ok after 0,0 s: TcHmi.Controls.get('A1PACKER')?.getText().indexOf('Emergency stop')>=0
+shot emergency-stop.png
+clicked Line5
+ok after 0,6 s: TcHmi.Controls.get('LineState')?.getText()=='Stopped'
+clicked Line1
+ok after 2,6 s: TcHmi.Controls.get('LineStep')?.getText()=='Running'
+PAGE OK
+# modes.steps, 2026-12-27 16:48
+MAIN.Source = packml 7d5fc4078b32, DevLib 04394edad94d
+ok after 0,0 s: TcHmi.Controls.get('LineState')?.getText()=='Stopped'
+clicked Warp1OfDesktop
+clicked GoLABELLER
+ok after 0,0 s: TcHmi.Controls.get('Pop.vTag')?.getText()=='LABELLER' && TcHmi.Controls.get('Pop.vK1')?.getText()=='3000'
+clicked Pop.bMode3
+ok after 0,2 s: TcHmi.Controls.get('Pop.bJog')?.getVisibility()=='Visible'
+clicked Pop.bJog
+ok after 0,0 s: TcHmi.Controls.get('Pop.bJog')?.getText()=='JOG, hold down'
+clicked Pop.bMode1
+ok after 0,2 s: TcHmi.Controls.get('Pop.bJog')?.getVisibility()=='Collapsed'
+clicked Pop.bReel
+clicked Pop.bCmd1
+ok after 2,4 s: TcHmi.Controls.get('Pop.vState')?.getText()=='Idle'
+shot popup-labeller-idle.png
+clicked Pop.bCmd3
+ok after 3,5 s: TcHmi.Controls.get('Pop.vState')?.getText()=='Stopped'
+clicked Pop.bClose
+clicked ProdC
+clicked Line6
+ok after 0,3 s: TcHmi.Controls.get('LineStep')?.getText().indexOf('Changeover')==0
+ok after 0,0 s: TcHmi.Controls.get('LineProd')?.getText()=='C'
+clicked Warp50OfDesktop
+ok after 13,2 s: TcHmi.Controls.get('LineStep')?.getText()=='Running'
+ok after 0,0 s: TcHmi.Controls.get('SpeedFILLER')?.getText()=='150'
+clicked LookDesktop
+ok after 0,4 s: TcHmi.Controls.get('LineStep')?.getText()=='Running'
+shot overview-light.png
+clicked LookDesktop
+PAGE OK
+# styles.steps, 2026-12-27 16:49
+MAIN.Source = packml 7d5fc4078b32, DevLib 04394edad94d
+ok after 0,0 s: TcHmi.Controls.get('LineState')?.getText()=='Stopped'
+clicked Warp10OfDesktop
+clicked Line1
+ok after 6,5 s: ['FILLER','CAPPER','LABELLER','PACKER'].every(m => TcHmi.Controls.get('State'+m)?.getText()=='Execute')
+clicked GoPACKER
+ok after 0,2 s: TcHmi.Controls.get('Pop.vState')?.getText()=='Execute'
+clicked Pop.bCmd4
+ok after 0,5 s: TcHmi.Controls.get('Pop.vState')?.getText()=='Held'
+clicked Warp1OfDesktop
+clicked Pop.bClose
+clicked ToStylesOfDesktop
+ok after 0,6 s: TcHmi.Controls.get('StatePACKERL3')?.getText()=='Held'
+shot styles.png
+clicked LookStyles
+ok after 0,5 s: TcHmi.Controls.get('StatePACKERL3')?.getText()=='Held'
+shot styles-light.png
+clicked LookStyles
+ok after 0,5 s: TcHmi.Controls.get('StateFILLERL3')?.getText()=='Execute'
+PAGE OK
+# pages.steps, 2026-12-27 17:04
+MAIN.Source = packml 7d5fc4078b32, DevLib 04394edad94d
+ok after 0,0 s: TcHmi.Controls.get('LineProd')?.getText()=='A'
+shot faults.png
+clicked ToOeeOfDesktop
+ok after 0,3 s: parseFloat(TcHmi.Controls.get('OOee0')?.getText())>30
+clicked Unit4OfOee
+ok after 0,0 s: TcHmi.Controls.get('Bar1')?.getText().length>3
+clicked Unit0OfOee
+shot oee.png
+clicked LookOee
+ok after 0,2 s: parseFloat(TcHmi.Controls.get('OOee0')?.getText())>30
+shot oee-light.png
+clicked LookOee
+ok after 0,3 s: parseFloat(TcHmi.Controls.get('OOee0')?.getText())>30
+clicked ToShiftOfOee
+ok after 0,2 s: TcHmi.Controls.get('R2Name')?.getText().indexOf('shift 1')>0
+shot shift.png
+clicked ToEventsOfShift
+ok after 0,0 s: TcHmi.Controls.get('Ev1')?.getText().indexOf('day')==0
+shot events.png
+PAGE OK

@@ -1,0 +1,33 @@
+{
+ "test": "X9s",
+ "what": "run-out: Stop by hand on the empty FILLER before it has gone to Completing",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:55",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 148,
+ "checks": [
+  {
+   "check": "the run-out",
+   "expected": "the FILLER was empty in Execute; the run-out ends, the order is done, no bottle lost",
+   "got": [
+    23.2,
+    6,
+    41.0,
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    false,
+    [
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

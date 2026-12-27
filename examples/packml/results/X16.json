@@ -1,0 +1,60 @@
+{
+ "test": "X16",
+ "what": "the CAPPER is suspended, starved; the level of its infeed reads wrong for one pass",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:54",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 199,
+ "checks": [
+  {
+   "check": "31 bottles for one pass",
+   "expected": "still Suspended, no change of state in the log, no stop and no start of the motor counted",
+   "got": [
+    5,
+    5,
+    [],
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "300 bottles for one pass",
+   "expected": "still Suspended, no change of state in the log, no stop and no start of the motor counted",
+   "got": [
+    5,
+    5,
+    [],
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "100000 bottles for one pass",
+   "expected": "still Suspended, no change of state in the log, no stop and no start of the motor counted",
+   "got": [
+    5,
+    5,
+    [],
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "-5 bottles for one pass",
+   "expected": "still Suspended, no change of state in the log, no stop and no start of the motor counted",
+   "got": [
+    5,
+    5,
+    [],
+    0,
+    0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,44 @@
+{
+ "test": "X4",
+ "what": "two commands in one pass; a refusal that is over is no longer shown",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:54",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 121,
+ "checks": [
+  {
+   "check": "Stop from the MES and Hold on the page in the same pass",
+   "expected": "Stopping; the Hold is refused behind it",
+   "got": [
+    7,
+    7,
+    [
+     [
+      83.8,
+      1,
+      2,
+      40701
+     ]
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "a refusal is no longer shown once a command is taken",
+   "expected": "empty",
+   "got": "",
+   "ok": true
+  },
+  {
+   "check": "the same for the line",
+   "expected": "2, then 0",
+   "got": [
+    2,
+    0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

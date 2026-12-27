@@ -1,0 +1,189 @@
+{
+ "test": "X3",
+ "what": "speed bands with their hysteresis, one machine stopped by hand in the running line",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:54",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 508,
+ "checks": [
+  {
+   "check": "CAPPER and PACKER by the infeed",
+   "expected": "[270, 270, 300, 300, 270, 300, 300, 330, 330, 300, 270, 270, 300, 300, 270, 300, 300, 360, 360, 300]",
+   "got": [
+    [
+     "CAPPER",
+     10,
+     270
+    ],
+    [
+     "CAPPER",
+     19,
+     270
+    ],
+    [
+     "CAPPER",
+     21,
+     300
+    ],
+    [
+     "CAPPER",
+     16,
+     300
+    ],
+    [
+     "CAPPER",
+     14,
+     270
+    ],
+    [
+     "CAPPER",
+     30,
+     300
+    ],
+    [
+     "CAPPER",
+     49,
+     300
+    ],
+    [
+     "CAPPER",
+     52,
+     330
+    ],
+    [
+     "CAPPER",
+     46,
+     330
+    ],
+    [
+     "CAPPER",
+     44,
+     300
+    ],
+    [
+     "PACKER",
+     10,
+     270
+    ],
+    [
+     "PACKER",
+     19,
+     270
+    ],
+    [
+     "PACKER",
+     21,
+     300
+    ],
+    [
+     "PACKER",
+     16,
+     300
+    ],
+    [
+     "PACKER",
+     14,
+     270
+    ],
+    [
+     "PACKER",
+     30,
+     300
+    ],
+    [
+     "PACKER",
+     49,
+     300
+    ],
+    [
+     "PACKER",
+     52,
+     360
+    ],
+    [
+     "PACKER",
+     46,
+     360
+    ],
+    [
+     "PACKER",
+     44,
+     300
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "FILLER by its outfeed at 50, 79, 81, 76, 74 %",
+   "expected": "300, 300, 270, 270, 300",
+   "got": [
+    300,
+    300,
+    270,
+    270,
+    300
+   ],
+   "ok": true
+  },
+  {
+   "check": "operator limit 200, 10, 1000, 0, -5",
+   "expected": "200, 150, 300, 300, 300",
+   "got": [
+    200,
+    150,
+    300,
+    300,
+    300
+   ],
+   "ok": true
+  },
+  {
+   "check": "CAPPER stopped and started by hand",
+   "expected": "the line stays on, all in Execute again",
+   "got": [
+    [
+     2,
+     3,
+     6
+    ],
+    [
+     6,
+     6,
+     6,
+     6
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "run-out with CAPPER Held, then Unhold",
+   "expected": "waits for it; then empty",
+   "got": [
+    [
+     4,
+     5,
+     11,
+     11
+    ],
+    91.0,
+    [
+     0,
+     0,
+     0,
+     0
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

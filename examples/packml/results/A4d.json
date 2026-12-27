@@ -1,0 +1,33 @@
+{
+ "test": "A4d",
+ "what": "a client writes no number, or a wild one, into the memory of the blocks while the line runs",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:57",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 54,
+ "checks": [
+  {
+   "check": "NaN, infinity, 3E38 into 63 REAL and LREAL",
+   "expected": "the line runs on, every one is a number again",
+   "got": [
+    [],
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "30 wild whole numbers",
+   "expected": "the controller runs on",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "a wrong number in the memory of the chart",
+   "expected": "the chart says again what it is",
+   "got": 6,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

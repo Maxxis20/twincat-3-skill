@@ -1,0 +1,43 @@
+# the line page by mouse. Before it: tc.sh ads <id> write MAIN.Cold=True
+until 8 TcHmi.Controls.get('LineState')?.getText()=='Stopped'
+click Warp10OfDesktop
+# commands that make no sense are refused with the reason
+click Line2
+until 4 TcHmi.Controls.get('LineWhy')?.getText()=='Refused: the line does not run'
+click Line1
+until 20 TcHmi.Controls.get('LineStep')?.getText()=='Running'
+until 2 TcHmi.Controls.get('LineWhy')?.getText()==''
+until 20 ['FILLER','CAPPER','LABELLER','PACKER'].every(m => TcHmi.Controls.get('State'+m)?.getText()=='Execute')
+until 9 parseInt(TcHmi.Controls.get('SpeedFILLER')?.getText())>=270
+wait 2
+shot overview.png
+# hold a machine from its pop-up
+click GoFILLER
+until 8 TcHmi.Controls.get('Pop.vState')?.getText()=='Execute'
+until 3 TcHmi.Controls.get('Pop.Lit6')?.getVisibility()=='Visible' && TcHmi.Controls.get('Pop.bCmd1')?.getVisibility()=='Collapsed'
+click Pop.bCmd4
+until 5 TcHmi.Controls.get('Pop.vState')?.getText()=='Held'
+until 3 TcHmi.Controls.get('Pop.vReason')?.getText()=='Operator Hold'
+wait 1
+shot popup-filler-held.png
+click Pop.bCmd5
+until 6 TcHmi.Controls.get('Pop.vState')?.getText()=='Execute'
+# limit of the operator
+click Pop.InMax
+type 200
+until 5 TcHmi.Controls.get('Pop.vSpeed')?.getText()=='200 / 200 per min'
+click Pop.InMax
+type 0
+click Pop.bClose
+until 3 TcHmi.Controls.get('Pop')?.getVisibility()=='Collapsed'
+# emergency stop asks once more
+click LineE
+click LineSure
+until 5 ['FILLER','CAPPER','LABELLER','PACKER'].every(m => TcHmi.Controls.get('State'+m)?.getText()=='Aborted')
+until 3 TcHmi.Controls.get('A1PACKER')?.getText().indexOf('Emergency stop')>=0
+wait 1
+shot emergency-stop.png
+click Line5
+until 6 TcHmi.Controls.get('LineState')?.getText()=='Stopped'
+click Line1
+until 20 TcHmi.Controls.get('LineStep')?.getText()=='Running'

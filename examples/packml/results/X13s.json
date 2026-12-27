@@ -1,0 +1,22 @@
+{
+ "test": "X13s",
+ "what": "the CAPPER is suspended, starved; its signals read 0 for one pass",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:54",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 154,
+ "checks": [
+  {
+   "check": "15 s after it",
+   "expected": "still Suspended, nothing in the log",
+   "got": [
+    5,
+    5,
+    []
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

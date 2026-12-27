@@ -1,0 +1,36 @@
+{
+ "test": "A4c",
+ "what": "no number in the parameters: MachSpeed over the PackTags and from the page, speeds and limits of the line",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:57",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 92,
+ "checks": [
+  {
+   "check": "written 10 times",
+   "expected": "the line runs on, 250 stays",
+   "got": [
+    [],
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "200 from the page, 0 over the PackTags",
+   "expected": "both places follow",
+   "got": [
+    [
+     200.0,
+     200.0
+    ],
+    [
+     0.0,
+     300.0
+    ]
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

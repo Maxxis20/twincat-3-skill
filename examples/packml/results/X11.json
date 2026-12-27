@@ -1,0 +1,38 @@
+{
+ "test": "X11",
+ "what": "the signals of a machine and its conveyors read 0 for one pass, each machine in turn, the line at work",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:55",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 204,
+ "checks": [
+  {
+   "check": "15 s after each",
+   "expected": "all in Execute",
+   "got": [
+    6,
+    6,
+    6,
+    6
+   ],
+   "ok": true
+  },
+  {
+   "check": "in the log",
+   "expected": "no change of state, no refusal, no alarm, no warning",
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "bottles",
+   "expected": "none lost",
+   "got": [
+    0,
+    0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

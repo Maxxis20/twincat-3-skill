@@ -1,0 +1,21 @@
+{
+ "test": "X9c",
+ "what": "run-out: Stop by hand on the FILLER with bottles in front of it",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:56",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 205,
+ "checks": [
+  {
+   "check": "two minutes later",
+   "expected": "the run-out waits: there are still bottles",
+   "got": [
+    4,
+    87
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

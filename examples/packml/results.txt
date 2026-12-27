@@ -1,0 +1,49 @@
+program: packml 7d5fc4078b32, DevLib 04394edad94d
+# TwinCAT System 3.1.4026, 2026-12-27 16:53
+--- R1
+test_R1_T1                          56.9 s  PASS
+test_R1_T2                           2.4 s  PASS
+test_R1_T3                          14.6 s  PASS
+test_R1_T10                          5.5 s  PASS
+test_R1_X1                           3.6 s  PASS
+test_R1_X11                          1.2 s  PASS
+test_R1_X12                          2.4 s  PASS
+test_R1_X14                          8.3 s  PASS
+test_R1_F22a                       106.4 s  PASS
+9 of 9 passed
+--- R2
+test_R2_T4                          11.3 s  PASS
+test_R2_T5                           4.9 s  PASS
+test_R2_T7                           2.3 s  PASS
+test_R2_T8                           3.1 s  PASS
+test_R2_L30                          1.0 s  PASS
+test_R2_X10                          0.3 s  PASS
+test_R2_X13                          4.5 s  PASS
+test_R2_X16                          2.7 s  PASS
+test_R2_X17                          3.6 s  PASS
+test_R2_F22b                       103.1 s  PASS
+10 of 10 passed
+--- R3
+test_R3_T6                          12.8 s  PASS
+test_R3_X3                           7.2 s  PASS
+test_R3_X4                           1.5 s  PASS
+test_R3_X5                          23.6 s  PASS
+test_R3_X6                          17.0 s  PASS
+test_R3_X7                           4.0 s  PASS
+test_R3_X8                          11.7 s  PASS
+test_R3_X9                          49.0 s  PASS
+test_R3_X18                          1.8 s  PASS
+test_R3_X19                          1.7 s  PASS
+test_R3_F22c                       106.4 s  PASS
+11 of 11 passed
+--- R4
+test_R4_T9                           4.3 s  PASS
+test_R4_T11                          2.5 s  PASS
+test_R4_T12                         24.1 s  PASS
+test_R4_X2                           4.2 s  PASS
+test_R4_X15                         60.0 s  PASS
+test_R4_F22d                       103.7 s  PASS
+test_R4_A4c                          1.8 s  PASS
+test_R4_A4d                          8.3 s  PASS
+8 of 8 passed
+38 of 38 passed, 4 lanes

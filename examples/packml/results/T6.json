@@ -1,0 +1,70 @@
+{
+ "test": "T6",
+ "what": "2 h with random faults: the balance of the bottles",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:54",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 7224,
+ "checks": [
+  {
+   "check": "balance worked out by the test at each minute",
+   "expected": "120 times 0",
+   "got": [
+    120,
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "balance in every pass",
+   "expected": "0 passes off",
+   "got": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "random faults",
+   "expected": "at least one at each machine",
+   "got": [
+    4,
+    2,
+    3,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "check": "defects",
+   "expected": "about p of the bottles",
+   "got": [
+    [
+     39,
+     51,
+     100,
+     0
+    ],
+    29084
+   ],
+   "ok": true
+  },
+  {
+   "check": "the line's OEE",
+   "expected": "between 0.5 and 1, equals good / (planned time x line rate)",
+   "got": [
+    0.7654,
+    1.0342,
+    0.9965,
+    0.7889
+   ],
+   "ok": true
+  }
+ ],
+ "notes": [
+  "last minute: source, conveyors, inside, rejects, packed, balance = [29084, [164, 135, 66, 136], [24, 6, 8, 0], [39, 51, 100, 0], 28355, 0]",
+  "line A, P, Q, OEE = [0.7654, 1.0342, 0.9965, 0.7889]",
+  "faults by machine [4, 2, 3, 3], labels left 1401"
+ ]
+}

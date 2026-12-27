@@ -1,0 +1,165 @@
+PART 1
+The tests X11 to X19 and M4 on the blocks BEFORE the repairs of the fifth reading. The program is packml 98356d23a23e with two more test inputs in the plant model (aLevel, aCount: X16 and X17 need them),
+so its checksum is another one; machine, line, calendar, OEE and types are those of 98356d23a23e. Every test here passes on the blocks of today: results.txt, results/.
+
+program: packml 0c3a2a193d4e, DevLib 04394edad94d
+
+X11 passes, 2026-12-27 17:12: the signals of a machine and its conveyors read 0 for one pass, each machine in turn, the line at work
+  ok   15 s after each | expected: all in Execute | got: [6, 6, 6, 6]
+  ok   in the log | expected: no change of state, no refusal, no alarm, no warning | got: []
+  ok   bottles | expected: none lost | got: [0, 0]
+
+X18 FAILS, 2026-12-27 17:12: the test pins of a machine written by a client; those of the line in MAIN
+  FAIL CAPPER.Coupled written False | expected: True again in the next pass, no change of state | got: [false, 6, []]
+  FAIL CAPPER.TstHold written True | expected: False again in the next pass, no change of state | got: [true, 6, []]
+  FAIL CAPPER.TstSC written True | expected: False again in the next pass, no change of state | got: [false, 16, [[45.7, 2, 1, 16]]]
+  FAIL MAIN.Lin.Rig written TRUE | expected: FALSE again in the next pass | got: "no such input"
+  FAIL MAIN.Lin.Alone written TRUE | expected: FALSE again in the next pass | got: true
+
+X13b passes, 2026-12-27 17:12: the CAPPER is suspended, blocked; its signals read 0 for one pass
+  ok   15 s after it | expected: still Suspended, nothing in the log | got: [5, 5, []]
+
+X12a passes, 2026-12-27 17:12: jam in front of the CAPPER
+  ok   Holding with the jam alarm | expected: within 5 s, reason 14 | got: [2.9, 14]
+
+X19 FAILS, 2026-12-27 17:12: a client writes into outputs that the blocks read again: the state of a machine, the shift; the clock of the calendar stopped
+  FAIL nState := 6 in Held | expected: Held, reason 20 still there, nothing in the log | got: [11, 0, [[88.8, 2, 1, 11]]]
+  FAIL nState := 5 in Held | expected: Held, reason 20 still there, nothing in the log | got: [11, 20, [[89.8, 2, 1, 11]]]
+  FAIL nState := 2 in Held | expected: Held, reason 20 still there, nothing in the log | got: [11, 20, [[90.8, 2, 1, 11]]]
+  FAIL nState := 99 in Held | expected: Held, reason 20 still there, nothing in the log | got: [11, 20, [[91.8, 2, 1, 11]]]
+  FAIL nState := -1 in Held | expected: Held, reason 20 still there, nothing in the log | got: [11, 20, [[92.8, 2, 1, 11]]]
+  FAIL nShift := 2 | expected: shift 1 again, no shift closed, the counters go on | got: [1, 2, false]
+  FAIL nShift := 3 | expected: shift 1 again, no shift closed, the counters go on | got: [1, 3, true]
+  FAIL nShift := 7 | expected: shift 1 again, no shift closed, the counters go on | got: [1, 7, true]
+  ok   nShift := 0 | expected: shift 1 again, no shift closed, the counters go on | got: [1, 0, true]
+  FAIL Sh.Tick written FALSE | expected: the clock goes on: 100 passes in 10 s | got: 0
+
+X12b passes, 2026-12-27 17:12: jam in front of the CAPPER, its signals read 0 for one pass every 2 s
+  ok   Holding with the jam alarm | expected: within 5 s, reason 14 | got: [3.0, 14]
+
+X13s passes, 2026-12-27 17:12: the CAPPER is suspended, starved; its signals read 0 for one pass
+  ok   15 s after it | expected: still Suspended, nothing in the log | got: [5, 5, []]
+
+X16 FAILS, 2026-12-27 17:12: the CAPPER is suspended, starved; the level of its infeed reads wrong for one pass
+  FAIL 31 bottles for one pass | expected: still Suspended, no change of state in the log, no stop and no start of the motor counted | got: [5, 5, [[137.7, 2, 1, 14], [139.7, 2, 1, 6], [140.7, 2, 1, 13], [141.7, 2, 1, 5]], 1, 1]
+  FAIL 300 bottles for one pass | expected: still Suspended, no change of state in the log, no stop and no start of the motor counted | got: [5, 5, [[152.7, 2, 1, 14], [154.7, 2, 1, 6], [155.7, 2, 1, 13], [156.7, 2, 1, 5]], 1, 1]
+  FAIL 100000 bottles for one pass | expected: still Suspended, no change of state in the log, no stop and no start of the motor counted | got: [5, 5, [[167.7, 2, 1, 14], [169.7, 2, 1, 6], [170.7, 2, 1, 13], [171.7, 2, 1, 5]], 1, 1]
+  ok   -5 bottles for one pass | expected: still Suspended, no change of state in the log, no stop and no start of the motor counted | got: [5, 5, [], 0, 0]
+
+X17 FAILS, 2026-12-27 17:12: the count of bottles into the machine reads wrong for one pass: LABELLER (labels left) and FILLER (fills)
+  FAIL LABELLER, 3000 for one pass: counted in that second; state; warnings; 11 s later | expected: 4 to 6 bottles; Execute; 103; none | got: [2950, 10, [101, 0, 0], [101, 0, 0]]
+  FAIL LABELLER, 32767 for one pass: counted in that second; state; warnings; 11 s later | expected: 4 to 6 bottles; Execute; 103; none | got: [2986, 10, [101, 0, 0], [101, 0, 0]]
+  FAIL LABELLER, 100 for one pass: counted in that second; state; warnings; 11 s later | expected: 4 to 6 bottles; Execute; 103; none | got: [104, 6, [0, 0, 0], [0, 0, 0]]
+  FAIL LABELLER, 5 for one pass: counted in that second; state; warnings; 11 s later | expected: 4 to 6 bottles; Execute; 103; none | got: [9, 6, [0, 0, 0], [0, 0, 0]]
+  FAIL LABELLER, -500 for one pass: counted in that second; state; warnings; 11 s later | expected: 4 to 6 bottles; Execute; 103; none | got: [-233, 6, [0, 0, 0], [0, 0, 0]]
+  FAIL FILLER, 3000 for one pass: counted in that second; state; warnings; 11 s later | expected: 4 to 6 bottles; Execute; 103; none | got: [3005, 6, [0, 0, 0], [0, 0, 0]]
+  FAIL FILLER, 32767 for one pass: counted in that second; state; warnings; 11 s later | expected: 4 to 6 bottles; Execute; 103; none | got: [32772, 6, [0, 0, 0], [0, 0, 0]]
+  FAIL FILLER, 100 for one pass: counted in that second; state; warnings; 11 s later | expected: 4 to 6 bottles; Execute; 103; none | got: [105, 6, [0, 0, 0], [0, 0, 0]]
+  FAIL FILLER, 5 for one pass: counted in that second; state; warnings; 11 s later | expected: 4 to 6 bottles; Execute; 103; none | got: [10, 6, [0, 0, 0], [0, 0, 0]]
+  FAIL FILLER, -500 for one pass: counted in that second; state; warnings; 11 s later | expected: 4 to 6 bottles; Execute; 103; none | got: [-495, 6, [0, 0, 0], [0, 0, 0]]
+
+X14 FAILS, 2026-12-27 17:12: a jam that is there before the CAPPER starts, is unheld or goes on after a Suspend: how long the motor runs against it
+  FAIL through state 3: s with the motor on; then | expected: at most 4.5 s; Held, reason and alarm 14 | got: [6.0, 11, 14, 14]
+  FAIL through state 12: s with the motor on; then | expected: at most 4.5 s; Held, reason and alarm 14 | got: [5.0, 11, 14, 14]
+  FAIL through state 14: s with the motor on; then | expected: at most 4.5 s; Held, reason and alarm 14 | got: [5.0, 11, 14, 14]
+
+X15 FAILS, 2026-12-27 17:15: an acting state that never ends (held by a test pin) and each alarm in it: the motor stands
+  FAIL CAPPER, state 3 held, jam: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 6.0 s and for good; 7, held there too, alarm 14; then 2, the alarm still there | got: [true, null, true, 0, 3, 22, [0, 0, 0], 10, [14, 0, 0]]
+  FAIL CAPPER, state 3 held, torque: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 0.2 s and for good; 7, held there too, alarm 11; then 2, the alarm still there | got: [true, null, true, 0, 3, 22, [0, 0, 0], 6, [0, 0, 0]]
+  FAIL CAPPER, state 3 held, overload: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 0.2 s and for good; 7, held there too, alarm 15; then 2, the alarm still there | got: [true, 0.1, false, 0, 3, 22, [15, 0, 0], 11, [15, 0, 0]]
+  ok   CAPPER, state 3 held, emergency stop: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 0.2 s and for good; 8, held there too, alarm 16; then 9, the alarm still there | got: [true, 0.1, false, 0, 8, 22, [16, 0, 0], 9, [16, 0, 0]]
+  FAIL CAPPER, state 3 held, none: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 8.0 s and for good; 7, held there too, alarm 18; then 2, the alarm still there | got: [true, null, true, 0, 3, 22, [0, 0, 0], 5, [0, 0, 0]]
+  FAIL CAPPER, state 12 held, jam: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 6.0 s and for good; 7, held there too, alarm 14; then 2, the alarm still there | got: [true, null, true, 0, 12, 20, [0, 0, 0], 10, [14, 0, 0]]
+  FAIL CAPPER, state 12 held, torque: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 0.2 s and for good; 7, held there too, alarm 11; then 2, the alarm still there | got: [true, null, true, 0, 12, 20, [0, 0, 0], 6, [0, 0, 0]]
+  FAIL CAPPER, state 12 held, overload: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 0.2 s and for good; 7, held there too, alarm 15; then 2, the alarm still there | got: [true, 0.1, false, 0, 12, 20, [15, 0, 0], 11, [15, 0, 0]]
+  ok   CAPPER, state 12 held, emergency stop: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 0.2 s and for good; 8, held there too, alarm 16; then 9, the alarm still there | got: [true, 0.1, false, 0, 8, 20, [16, 0, 0], 9, [16, 0, 0]]
+  FAIL CAPPER, state 12 held, none: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 8.0 s and for good; 7, held there too, alarm 18; then 2, the alarm still there | got: [true, null, true, 0, 12, 20, [0, 0, 0], 5, [0, 0, 0]]
+  FAIL CAPPER, state 14 held, jam: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 6.0 s and for good; 7, held there too, alarm 14; then 2, the alarm still there | got: [true, null, true, 0, 14, 21, [0, 0, 0], 10, [14, 0, 0]]
+  FAIL CAPPER, state 14 held, torque: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 0.2 s and for good; 7, held there too, alarm 11; then 2, the alarm still there | got: [true, null, true, 0, 14, 21, [0, 0, 0], 6, [0, 0, 0]]
+  FAIL CAPPER, state 14 held, overload: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 0.2 s and for good; 7, held there too, alarm 15; then 2, the alarm still there | got: [true, 0.1, false, 0, 14, 21, [15, 0, 0], 11, [15, 0, 0]]
+  ok   CAPPER, state 14 held, emergency stop: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 0.2 s and for good; 8, held there too, alarm 16; then 9, the alarm still there | got: [true, 0.1, false, 0, 8, 21, [16, 0, 0], 9, [16, 0, 0]]
+  FAIL CAPPER, state 14 held, none: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 8.0 s and for good; 7, held there too, alarm 18; then 2, the alarm still there | got: [true, null, true, 0, 14, 21, [0, 0, 0], 5, [0, 0, 0]]
+  FAIL CAPPER, state 16 held, torque: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 0.2 s and for good; 7, held there too, alarm 11; then 2, the alarm still there | got: [true, null, true, 0, 16, 0, [0, 0, 0], 17, [0, 0, 0]]
+  FAIL CAPPER, state 16 held, overload: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 0.2 s and for good; 7, held there too, alarm 15; then 2, the alarm still there | got: [true, 0.1, false, 0, 16, 0, [15, 0, 0], 17, [15, 0, 0]]
+  ok   CAPPER, state 16 held, emergency stop: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 0.2 s and for good; 8, held there too, alarm 16; then 9, the alarm still there | got: [true, 0.1, false, 0, 8, 16, [16, 0, 0], 9, [16, 0, 0]]
+  FAIL CAPPER, state 16 held, none: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 8.0 s and for good; 7, held there too, alarm 18; then 2, the alarm still there | got: [true, null, true, 0, 16, 0, [0, 0, 0], 17, [0, 0, 0]]
+  FAIL LABELLER, state 3 held, reel: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 0.2 s and for good; 7, held there too, alarm 12; then 2, the alarm still there | got: [true, null, true, 0, 3, 22, [0, 0, 0], 11, [12, 0, 0]]
+  FAIL LABELLER, state 3 held, vision: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 0.2 s and for good; 7, held there too, alarm 13; then 2, the alarm still there | got: [true, null, true, 0, 3, 22, [0, 0, 0], 11, [13, 0, 0]]
+  FAIL LABELLER, state 12 held, reel: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 0.2 s and for good; 7, held there too, alarm 12; then 2, the alarm still there | got: [true, null, true, 0, 12, 20, [0, 0, 0], 11, [12, 0, 0]]
+  FAIL LABELLER, state 12 held, vision: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 0.2 s and for good; 7, held there too, alarm 13; then 2, the alarm still there | got: [true, null, true, 0, 12, 20, [0, 0, 0], 6, [0, 0, 0]]
+  FAIL LABELLER, state 14 held, reel: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 0.2 s and for good; 7, held there too, alarm 12; then 2, the alarm still there | got: [true, null, true, 0, 14, 21, [0, 0, 0], 11, [12, 0, 0]]
+  FAIL LABELLER, state 14 held, vision: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 0.2 s and for good; 7, held there too, alarm 13; then 2, the alarm still there | got: [true, null, true, 0, 14, 21, [0, 0, 0], 11, [13, 0, 0]]
+  FAIL LABELLER, state 16 held, reel: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 0.2 s and for good; 7, held there too, alarm 12; then 2, the alarm still there | got: [true, null, true, 0, 16, 0, [0, 0, 0], 17, [0, 0, 0]]
+  FAIL LABELLER, state 16 held, vision: was there with the motor on; s until it is off; on again, starts; state, reason, alarms 15 s later; state and alarms with the pin gone | expected: off within 0.2 s and for good; 7, held there too, alarm 13; then 2, the alarm still there | got: [true, null, true, 0, 16, 0, [0, 0, 0], 17, [0, 0, 0]]
+
+   9550 writes in 425200 passes, starts of the motor: 0
+test_M4_jog                         46.0 s  PASS
+1 of 1 passed
+
+
+PART 2
+The tests X11 to X13 on the blocks one step older, packml 7239dc7594ee, before the repair for signals that are gone for one pass. X13 ends at its first half when that fails: the "starved" half (X13s) did not run here.
+Its sources: those of packml 98356d23a23e with the repair for these signals taken out again, two files, the changes below (< 98356d23a23e, > 7239dc7594ee); then gen.py gives this checksum. The sources of both are older than the ones in this folder and are not shipped.
+
+--- src/10_basics.st
+171d170
+<     nNow : DINT;
+173,175c172,173
+< nNow := N; // read once: a client can write at any moment, and it becomes an index
+< IF nNow < 0 OR nNow > 2000000000 THEN
+<     nNow := 0;
+---
+> IF N < 0 OR N > 2000000000 THEN
+>     N := 0;
+177c175
+< k := nNow MOD 200;
+---
+> k := N MOD 200;
+182c180
+< N := nNow + 1;
+---
+> N := N + 1;
+
+--- src/30_machine.st
+114,116d113
+<     fbFree : FB_DLY;
+<     fbNoJam : FB_DLY;
+<     fbMis : FB_DLY;
+176d172
+<     xJam : BOOL; // the signs of a jam in this pass
+276,277c272
+< fbFree(X := tOut < 70.0, N := 10); // for 1 s: a signal that is gone for one pass does not wake a machine that waits for room
+< Blocked := fbBlock.Q OR (Blocked AND NOT fbFree.Q);
+---
+> Blocked := fbBlock.Q OR (Blocked AND tOut >= 70.0);
+310,314c305,307
+< // Signals that are gone for less than 1 s stop the time, they do not set it back: else a loose wire would hide a jam for ever. A bottle that passes sets it back at once.
+< xJam := F.BufIn > 0 AND tCur > 0.05 * tDes AND (F.CapOut = 0 OR F.BufOut < F.CapOut);
+< fbNoJam(X := NOT xJam, N := 10);
+< IF xJam OR fbNoJam.Q OR F.nIn > 0 OR nState <> 6 THEN
+<     fbJam(X := xJam AND nState = 6 AND F.nIn = 0, N := MAX(30, REAL_TO_DINT(1500.0 / MAX(tCur, 5.0))));
+---
+> fbJam(X := nState = 6 AND F.nIn = 0 AND F.BufIn > 0 AND tCur > 0.05 * tDes AND (F.CapOut = 0 OR F.BufOut < F.CapOut), N := MAX(30, REAL_TO_DINT(1500.0 / MAX(tCur, 5.0))));
+> IF F.nIn > 0 THEN
+>     fbJam(X := FALSE);
+328,329c321
+< fbMis(X := ABS(nSum) > 3, N := 20); // for 2 s: a count that reads wrong once is gone from the sum by then, bottles that are missing are not
+< Mismatch := fbMis.Q;
+---
+> Mismatch := ABS(nSum) > 3;
+
+program: packml 7239dc7594ee, DevLib 04394edad94d
+
+X11 FAILS, 2026-12-27 17:32: the signals of a machine and its conveyors read 0 for one pass, each machine in turn, the line at work
+  ok   15 s after each | expected: all in Execute | got: [6, 6, 6, 6]
+  FAIL in the log | expected: no change of state, no refusal, no alarm, no warning | got: [[143.7, 1, 9, 102], [158.7, 2, 9, 102], [173.7, 3, 9, 102], [188.7, 4, 9, 102]]
+  ok   bottles | expected: none lost | got: [0, 0]
+
+X13b FAILS, 2026-12-27 17:32: the CAPPER is suspended, blocked; its signals read 0 for one pass
+  FAIL 15 s after it | expected: still Suspended, nothing in the log | got: [5, 5, [[130.8, 2, 1, 14], [130.8, 2, 9, 102], [132.8, 2, 1, 6], [132.9, 2, 1, 13], [133.9, 2, 1, 5]]]
+
+X12a passes, 2026-12-27 17:32: jam in front of the CAPPER
+  ok   Holding with the jam alarm | expected: within 5 s, reason 14 | got: [2.9, 14]
+
+X12b FAILS, 2026-12-27 17:32: jam in front of the CAPPER, its signals read 0 for one pass every 2 s
+  FAIL Holding with the jam alarm | expected: within 5 s, reason 14 | got: [null, 0]

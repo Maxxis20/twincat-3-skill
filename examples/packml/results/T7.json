@@ -1,0 +1,53 @@
+{
+ "test": "T7",
+ "what": "vision rejects in a row at the LABELLER; the reel",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:54",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 158,
+ "checks": [
+  {
+   "check": "4, then 5 in a row",
+   "expected": "nothing; Held, reason 13",
+   "got": [
+    [
+     6,
+     0
+    ],
+    11,
+    13
+   ],
+   "ok": true
+  },
+  {
+   "check": "5 % of the reel left; empty",
+   "expected": "warning 101; Held, reason 12, no label below 0",
+   "got": [
+    6,
+    [
+     110,
+     101
+    ],
+    [
+     11,
+     12,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "Unhold with the empty reel; new reel",
+   "expected": "refused; goes on by itself",
+   "got": [
+    11,
+    6,
+    2989,
+    0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

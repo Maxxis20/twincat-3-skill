@@ -1,0 +1,65 @@
+{
+ "test": "T10",
+ "what": "OEE by hand: 60 min planned, 270 bottles/min, a 6 min fault, every 90th bottle short filled",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:55",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 3607,
+ "checks": [
+  {
+   "check": "the fault",
+   "expected": "Held, reason 15",
+   "got": [
+    11,
+    15
+   ],
+   "ok": true
+  },
+  {
+   "check": "A",
+   "expected": "0.9 +- 0.005",
+   "got": 0.8979,
+   "ok": true
+  },
+  {
+   "check": "P",
+   "expected": "0.9 +- 0.005",
+   "got": 0.8985,
+   "ok": true
+  },
+  {
+   "check": "Q",
+   "expected": "0.9889 +- 0.005",
+   "got": 0.9889,
+   "ok": true
+  },
+  {
+   "check": "OEE",
+   "expected": "0.801 +- 0.005",
+   "got": 0.7978,
+   "ok": true
+  },
+  {
+   "check": "planned, run, total, defective",
+   "expected": "60 min, 54 min, 14 580, 162",
+   "got": [
+    60.1067,
+    53.9683,
+    14547,
+    161
+   ],
+   "ok": true
+  },
+  {
+   "check": "time by reason",
+   "expected": "6 min under 15, one stop",
+   "got": [
+    6.0333,
+    1
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

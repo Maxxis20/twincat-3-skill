@@ -1,0 +1,10 @@
+# TwinCAT System 3.1.4026, 2026-12-27 16:40
+   program: packml 7d5fc4078b32, DevLib 04394edad94d
+test_M0_program                      0.0 s  PASS
+   9570 writes in 46 s, 429800 passes, the PLC runs; after a cold start the line comes up, balance (0, 0); unit of the page 0
+test_M1_inside_the_pass             47.1 s  PASS
+   9600 writes in 423600 passes, starts of the motor: 0
+test_M4_jog                         45.9 s  PASS
+   695 presses of 5 buttons, without effect: {}
+test_M3_buttons                     46.2 s  PASS
+4 of 4 passed

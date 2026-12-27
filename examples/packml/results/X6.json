@@ -1,0 +1,125 @@
+{
+ "test": "X6",
+ "what": "Reset by hand on a machine in the changeover, in Production and in Maintenance",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:54",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 53,
+ "checks": [
+  {
+   "check": "stop reason in the start behind the changeover: Starting, then waiting for bottles",
+   "expected": "30, as in the account",
+   "got": [
+    [
+     3,
+     30
+    ],
+    [
+     4,
+     30
+    ],
+    [
+     5,
+     30
+    ],
+    [
+     13,
+     30
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "Reset on the CAPPER",
+   "expected": "it is stopped again, the line runs",
+   "got": [
+    15,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "Reset on the LABELLER in Maintenance",
+   "expected": "the line leaves it alone and waits",
+   "got": [
+    15,
+    6
+   ],
+   "ok": true
+  },
+  {
+   "check": "stop reason while the line stops the CAPPER",
+   "expected": "30 in every pass",
+   "got": [
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30,
+    30
+   ],
+   "ok": true
+  },
+  {
+   "check": "stop reason in the PackTags and in the pop-up, and in Resetting after it",
+   "expected": "30, Changeover",
+   "got": [
+    [
+     30,
+     "Changeover"
+    ],
+    [
+     15,
+     30
+    ]
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

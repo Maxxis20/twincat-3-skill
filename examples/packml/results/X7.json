@@ -1,0 +1,39 @@
+{
+ "test": "X7",
+ "what": "a refusal stays on the page until a command is taken, whatever the machine does by itself",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:55",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 161,
+ "checks": [
+  {
+   "check": "Hold in Suspended, then it goes on by itself",
+   "expected": "Hold refused in Suspended",
+   "got": [
+    6,
+    "Hold refused in Suspended"
+   ],
+   "ok": true
+  },
+  {
+   "check": "Start in Execute, then Stop of the line",
+   "expected": "nothing left",
+   "got": [
+    2,
+    ""
+   ],
+   "ok": true
+  },
+  {
+   "check": "Start in Stopped, Reset one pass later",
+   "expected": "Reset is taken, nothing left",
+   "got": [
+    15,
+    ""
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

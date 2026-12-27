@@ -1,0 +1,54 @@
+{
+ "test": "T8",
+ "what": "jam at the exit of C2; bottles that fall off a conveyor",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:54",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 149,
+ "checks": [
+  {
+   "check": "jam",
+   "expected": "LABELLER Holding within 5 s, Held, reason 14",
+   "got": [
+    2.9,
+    11,
+    14,
+    14
+   ],
+   "ok": true
+  },
+  {
+   "check": "bottles",
+   "expected": "none left C2, balance 0",
+   "got": [
+    30,
+    54,
+    [
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "cleared, Unhold",
+   "expected": "Execute",
+   "got": 6,
+   "ok": true
+  },
+  {
+   "check": "3, then 4 bottles fall off C1",
+   "expected": "nothing; warning 102 for 10 s",
+   "got": [
+    0,
+    0,
+    102,
+    0,
+    7
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,21 @@
+{
+ "test": "X12b",
+ "what": "jam in front of the CAPPER, its signals read 0 for one pass every 2 s",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:55",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 148,
+ "checks": [
+  {
+   "check": "Holding with the jam alarm",
+   "expected": "within 5 s, reason 14",
+   "got": [
+    3.1,
+    14
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

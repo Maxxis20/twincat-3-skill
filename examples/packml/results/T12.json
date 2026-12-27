@@ -1,0 +1,114 @@
+{
+ "test": "T12",
+ "what": "changeover from A to C",
+ "bench": "TwinCAT 4026.29, user-mode runtime",
+ "when": "2026-12-27 16:54",
+ "program": "packml 7d5fc4078b32, DevLib 04394edad94d",
+ "pass": true,
+ "line_s": 2143,
+ "checks": [
+  {
+   "check": "while the line runs; behind Stop now, bottles still on the line",
+   "expected": "refused 9; refused 10",
+   "got": [
+    [
+     1,
+     9,
+     1
+    ],
+    [
+     2,
+     10,
+     true,
+     1
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "changeover",
+   "expected": "Stopped, reason 30; line runs again after 10 to 11 min",
+   "got": [
+    [
+     6,
+     30,
+     [
+      2,
+      2,
+      2,
+      2
+     ]
+    ],
+    623.1
+   ],
+   "ok": true
+  },
+  {
+   "check": "speeds of C",
+   "expected": "150, 165, 172.5, 180, source 180; product 3",
+   "got": [
+    150.0,
+    165.0,
+    172.5,
+    180.0,
+    180.0,
+    3,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "check": "time of the changeover",
+   "expected": "about 10 min under reason 30, not in the planned time",
+   "got": [
+    [
+     6224,
+     7
+    ],
+    [
+     6224,
+     7
+    ],
+    [
+     6224,
+     7
+    ],
+    [
+     6224,
+     7
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "cases of C",
+   "expected": "12 bottles",
+   "got": [
+    45,
+    540,
+    [
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "without the start behind it",
+   "expected": "off, Stopped, product 2, no order",
+   "got": [
+    0,
+    [
+     2,
+     2,
+     2,
+     2
+    ],
+    2,
+    31
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}
