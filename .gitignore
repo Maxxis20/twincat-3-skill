@@ -17,3 +17,17 @@ __pycache__/
 !examples/devlib/img/style1-trip-interlocks.png
 !examples/devlib/img/style2-trip-interlocks.png
 !examples/devlib/img/pid-trend.png
+!examples/pumpstn/img/alarms.png
+!examples/pumpstn/img/faceplate-light.png
+!examples/pumpstn/img/faceplate-s1-pump02.png
+!examples/pumpstn/img/faceplate-s2-pump03.png
+!examples/pumpstn/img/kpi.png
+!examples/pumpstn/img/network-alarm.png
+!examples/pumpstn/img/network-light.png
+!examples/pumpstn/img/network.png
+!examples/pumpstn/img/station1-light.png
+!examples/pumpstn/img/station1-trip.png
+!examples/pumpstn/img/station1.png
+!examples/pumpstn/img/styles.png
+!examples/pumpstn/img/trends-light.png
+!examples/pumpstn/img/trends.png

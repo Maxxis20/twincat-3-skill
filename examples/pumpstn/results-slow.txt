@@ -1,0 +1,10 @@
+# TwinCAT System 3.1.4026, 2026-12-27 01:53
+   program: pumpstn 06e00a31f9fc, DevLib 04394edad94d
+test_M0_program                      0.0 s  PASS
+   8601 writes in 48 s, 394801 passes in 2044 cycles, the PLC runs, set values not back: []; pumps available 3
+test_M1_inside_the_pass             51.1 s  PASS
+   1 event; duration 299999.9 s, right 299999.9; volume 6172.78 m3, right 6172.78
+test_M2_long_overflow               12.9 s  PASS
+   1932 presses of 6 buttons, without effect: {}; 233 times Stop in Man, the pump ran on: 0
+test_M3_buttons                     70.6 s  PASS
+4 of 4 passed

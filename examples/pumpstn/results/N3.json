@@ -1,0 +1,76 @@
+{
+ "test": "N3",
+ "pass": true,
+ "model_s": 86399,
+ "when": "2026-12-27 01:49",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "station 1: metered + logged overflow + change in the well",
+   "expected": "1150.2 m3 +- 5 %",
+   "got": 1150.175,
+   "ok": true
+  },
+  {
+   "check": "station 2: no overflow",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "station 2: metered + logged overflow + change in the well",
+   "expected": "1851.9 m3 +- 5 %",
+   "got": 1851.87,
+   "ok": true
+  },
+  {
+   "check": "station 3: no overflow",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "station 3: metered + logged overflow + change in the well",
+   "expected": "2380.0 m3 +- 5 %",
+   "got": 2379.948,
+   "ok": true
+  },
+  {
+   "check": "station 1: false transmitter faults and dry runs in the storm",
+   "expected": [
+    0,
+    0
+   ],
+   "got": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "station 2: false transmitter faults and dry runs in the storm",
+   "expected": [
+    0,
+    0
+   ],
+   "got": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "station 3: false transmitter faults and dry runs in the storm",
+   "expected": [
+    0,
+    0
+   ],
+   "got": [
+    0,
+    0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

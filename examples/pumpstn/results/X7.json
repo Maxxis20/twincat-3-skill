@@ -1,0 +1,24 @@
+{
+ "test": "X7",
+ "pass": true,
+ "model_s": 248,
+ "when": "2026-12-27 01:49",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "pump 1 in Man at 100 %, pump 2 on level control: no dry run",
+   "expected": [
+    true,
+    true,
+    []
+   ],
+   "got": [
+    true,
+    true,
+    []
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

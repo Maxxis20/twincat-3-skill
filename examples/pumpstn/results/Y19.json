@@ -1,0 +1,95 @@
+{
+ "test": "Y19",
+ "pass": true,
+ "model_s": 86460,
+ "when": "2026-12-27 01:52",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "main shut for an hour, the high float lifted: dry runs that count, pumps locked",
+   "expected": "none",
+   "got": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     false,
+     false,
+     false
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "the valve is open again: the well is emptied without a reset",
+   "expected": "<= 7200 s",
+   "got": 540.0,
+   "ok": true
+  },
+  {
+   "check": "generator with one place, full well, the impeller of the running pump comes off: overflow, level after an hour",
+   "expected": "< 1 m3, < 2 m",
+   "got": [
+    0.0,
+    1.194,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "transmitter dead, low float hangs lifted, 8 l/s for 3 h, then 8 l/s, a day in all: overflow, pumps locked",
+   "expected": "< 1 m3, none",
+   "got": [
+    0.0,
+    [
+     false,
+     false,
+     false
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "transmitter dead, low float hangs lifted, 40 l/s for 3 h, then 8 l/s, a day in all: overflow, pumps locked",
+   "expected": "< 1 m3, none",
+   "got": [
+    0.0,
+    [
+     false,
+     false,
+     false
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "transmitter frozen, low float hangs lifted, 8 l/s for 3 h, then 8 l/s, a day in all: overflow, pumps locked",
+   "expected": "< 1 m3, none",
+   "got": [
+    0.0,
+    [
+     false,
+     false,
+     false
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "transmitter frozen, low float hangs lifted, 40 l/s for 3 h, then 8 l/s, a day in all: overflow, pumps locked",
+   "expected": "< 1 m3, none",
+   "got": [
+    0.0,
+    [
+     false,
+     false,
+     false
+    ]
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

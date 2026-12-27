@@ -1,0 +1,26 @@
+{
+  "comment": "The daily pump-down against fat and scum: one pump at full speed to the snore level. The station works out why it must end.",
+  "pou": "SEQ_PumpDown",
+  "type": "functionBlock",
+  "vars": "VAR_INPUT\n    xGo : BOOL; // due, and nothing speaks against it\n    xFull : BOOL; // the pump runs at full speed\n    nWhy : INT; // reason to end: 0 none, 1 level, 2 current, 3 time, 4 broken off\n    xStopped : BOOL; // no pump runs\n    TS : REAL; // s of model time in this call\nEND_VAR\nVAR_OUTPUT\n    nStep : INT; // 0 idle, 1 start, 2 down, 3 stop\n    rTime : REAL; // s in the step\n    rTotal : REAL; // s since the start of this pump-down\n    nEnd : INT; // how the last one ended, as nWhy\n    nCount : DINT; // pump-downs that were not broken off\nEND_VAR",
+  "steps": [
+    {"name": "Idle", "initial": true, "entry": "nStep := 0; rTime := 0.0;", "main": "nStep := 0;"},
+    {"name": "Start", "entry": "nStep := 1; rTime := 0.0; rTotal := 0.0;", "main": "nStep := 1;\nrTime := rTime + TS;\nrTotal := rTotal + TS;"},
+    {"name": "Down", "entry": "nStep := 2; rTime := 0.0;", "main": "nStep := 2;\nrTime := rTime + TS;\nrTotal := rTotal + TS;"},
+    {"name": "Halt", "entry": "nStep := 3; rTime := 0.0; nEnd := SEL(nWhy > 0, 4, nWhy);\nIF nEnd < 4 THEN\n    nCount := nCount + 1;\nEND_IF", "main": "nStep := 3;\nrTime := rTime + TS;"}
+  ],
+  "body": [
+    {"step": "Idle"},
+    {"transition": "xGo"},
+    {"step": "Start"},
+    {"alternative": [
+      [{"transition": "nWhy > 0 OR rTime >= 30.0"}, {"jump": "Halt"}],
+      [{"transition": "xFull"}]
+    ]},
+    {"step": "Down"},
+    {"transition": "nWhy > 0"},
+    {"step": "Halt"},
+    {"transition": "xStopped OR rTime >= 10.0"},
+    {"jump": "Idle"}
+  ]
+}

@@ -1,0 +1,40 @@
+{
+ "test": "S11",
+ "pass": true,
+ "model_s": 3720,
+ "when": "2026-12-27 01:49",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "the float backup starts a pump",
+   "expected": "<= 5 s",
+   "got": 2.0,
+   "ok": true
+  },
+  {
+   "check": "contradiction found",
+   "expected": "code 3, alarm 6",
+   "got": [
+    3,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "the low float wins over the hanging high float",
+   "expected": ">= 0.28 m",
+   "got": 0.298,
+   "ok": true
+  },
+  {
+   "check": "starts in that hour, shortest time between two",
+   "expected": ">= 180 s",
+   "got": [
+    16,
+    217.0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,26 @@
+{
+ "test": "X8",
+ "pass": true,
+ "model_s": 141,
+ "when": "2026-12-27 01:49",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "hold while the fixed pump still runs: no dry run",
+   "expected": [
+    true,
+    true,
+    true,
+    []
+   ],
+   "got": [
+    true,
+    true,
+    true,
+    []
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

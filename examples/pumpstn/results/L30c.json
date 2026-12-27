@@ -1,0 +1,40 @@
+{
+ "test": "L30c",
+ "pass": true,
+ "model_s": 257,
+ "when": "2026-12-27 01:50",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "pumps on the generator, a station downstream of the last one, nominal current",
+   "expected": "1, False, 22.9",
+   "got": [
+    1,
+    false,
+    22.9
+   ],
+   "ok": true
+  },
+  {
+   "check": "pumps the generator gets",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "the overview knows the levels in force: stop, start, high",
+   "expected": [
+    0.6,
+    1.2,
+    1.95
+   ],
+   "got": [
+    0.6,
+    1.2,
+    1.95
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

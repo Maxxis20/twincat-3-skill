@@ -1,0 +1,16 @@
+{
+ "test": "Y14",
+ "pass": true,
+ "model_s": 2409,
+ "when": "2026-12-27 01:51",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "six low floats: a request that stayed, a pump that ran, a start within 150 s",
+   "expected": [],
+   "got": [],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

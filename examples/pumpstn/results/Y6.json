@@ -1,0 +1,22 @@
+{
+ "test": "Y6",
+ "pass": true,
+ "model_s": 11103,
+ "when": "2026-12-27 01:50",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "back on the mains",
+   "expected": "<= 1800 s",
+   "got": 125.0,
+   "ok": true
+  },
+  {
+   "check": "overflow in 3 h",
+   "expected": "0 m3",
+   "got": 0.0,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

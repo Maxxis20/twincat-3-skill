@@ -1,0 +1,14 @@
+# the other pages; best after a model day with a storm
+# the plant's clock must move: after `MAIN.Cold` it waits for a test until MAIN.Clock.STEP is 0
+until 8 TcHmi.Controls.get('ClockText')?.getText().length>4
+js window.t0=TcHmi.Controls.get('ClockText').getText()
+until 5 TcHmi.Controls.get('ClockText').getText()!=window.t0
+click ToKpiOfDesktop
+wait 3
+shot kpi.png
+click ToTrendsOfKpi
+wait 14
+shot trends.png
+click ToStylesOfTrends
+wait 4
+shot styles.png

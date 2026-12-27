@@ -1,0 +1,79 @@
+{
+ "test": "S2",
+ "pass": true,
+ "model_s": 12445,
+ "when": "2026-12-27 01:50",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "duty pumps of 12 cycles",
+   "expected": "1 2 3 1 2 3 ..",
+   "got": [
+    1,
+    2,
+    3,
+    1,
+    2,
+    3,
+    1,
+    2,
+    3,
+    1,
+    2,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "check": "by hours: the pump with the fewest hours starts",
+   "expected": "4 of 4",
+   "got": [
+    [
+     [
+      0.428,
+      0.428,
+      0.248
+     ],
+     3
+    ],
+    [
+     [
+      0.428,
+      0.428,
+      0.31
+     ],
+     3
+    ],
+    [
+     [
+      0.428,
+      0.428,
+      0.372
+     ],
+     3
+    ],
+    [
+     [
+      0.428,
+      0.428,
+      0.434
+     ],
+     1
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "a pump with a fault is skipped",
+   "expected": "2 and 3 in turn",
+   "got": [
+    2,
+    3,
+    2,
+    3
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

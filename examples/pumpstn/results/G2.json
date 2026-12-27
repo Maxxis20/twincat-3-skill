@@ -1,0 +1,298 @@
+{
+ "test": "G2",
+ "pass": true,
+ "model_s": 4033,
+ "when": "2026-12-27 01:51",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "nan in P1.rRef",
+   "expected": 88.146,
+   "got": 88.146,
+   "ok": true
+  },
+  {
+   "check": "nan in TotM3.Total",
+   "expected": 99.455,
+   "got": 99.482,
+   "ok": true
+  },
+  {
+   "check": "nan in TotM3.Today",
+   "expected": 99.482,
+   "got": 99.509,
+   "ok": true
+  },
+  {
+   "check": "nan in TotM3.Prev",
+   "expected": 777.0,
+   "got": 777.0,
+   "ok": true
+  },
+  {
+   "check": "nan in P1.fbM3.Total",
+   "expected": 5000.162,
+   "got": 5000.189,
+   "ok": true
+  },
+  {
+   "check": "nan in P1.fbCap.Base",
+   "expected": 33.0,
+   "got": 33.0,
+   "ok": true
+  },
+  {
+   "check": "nan in LIC.Out",
+   "expected": 88.146,
+   "got": 88.146,
+   "ok": true
+  },
+  {
+   "check": "inf in P1.rRef",
+   "expected": 88.146,
+   "got": 88.146,
+   "ok": true
+  },
+  {
+   "check": "inf in TotM3.Total",
+   "expected": 99.644,
+   "got": 99.671,
+   "ok": true
+  },
+  {
+   "check": "inf in TotM3.Today",
+   "expected": 99.671,
+   "got": 99.698,
+   "ok": true
+  },
+  {
+   "check": "inf in TotM3.Prev",
+   "expected": 777.0,
+   "got": 777.0,
+   "ok": true
+  },
+  {
+   "check": "inf in P1.fbM3.Total",
+   "expected": 5000.351,
+   "got": 5000.378,
+   "ok": true
+  },
+  {
+   "check": "inf in P1.fbCap.Base",
+   "expected": 33.0,
+   "got": 33.0,
+   "ok": true
+  },
+  {
+   "check": "inf in LIC.Out",
+   "expected": 88.146,
+   "got": 88.146,
+   "ok": true
+  },
+  {
+   "check": "3e+38 in P1.rRef",
+   "expected": 88.146,
+   "got": 88.146,
+   "ok": true
+  },
+  {
+   "check": "3e+38 in TotM3.Total",
+   "expected": 99.834,
+   "got": 99.861,
+   "ok": true
+  },
+  {
+   "check": "3e+38 in TotM3.Today",
+   "expected": 99.861,
+   "got": 99.888,
+   "ok": true
+  },
+  {
+   "check": "3e+38 in TotM3.Prev",
+   "expected": 777.0,
+   "got": 777.0,
+   "ok": true
+  },
+  {
+   "check": "3e+38 in P1.fbM3.Total",
+   "expected": 5000.541,
+   "got": 5000.568,
+   "ok": true
+  },
+  {
+   "check": "3e+38 in P1.fbCap.Base",
+   "expected": 33.0,
+   "got": 33.0,
+   "ok": true
+  },
+  {
+   "check": "3e+38 in LIC.Out",
+   "expected": 88.146,
+   "got": 88.146,
+   "ok": true
+  },
+  {
+   "check": "NaN in the hours since the flush: due with the next start",
+   "expected": 6.0,
+   "got": 6.0,
+   "ok": true
+  },
+  {
+   "check": "nan in the operator's level set value: his own stays, alarm 37",
+   "expected": [
+    1.05,
+    true
+   ],
+   "got": [
+    1.05,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "nan in its copy for the tariff",
+   "expected": 1.05,
+   "got": 1.05,
+   "ok": true
+  },
+  {
+   "check": "inf in the operator's level set value: his own stays, alarm 37",
+   "expected": [
+    1.05,
+    true
+   ],
+   "got": [
+    1.05,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "inf in its copy for the tariff",
+   "expected": 1.05,
+   "got": 1.05,
+   "ok": true
+  },
+  {
+   "check": "3e+38 in the operator's level set value: his own stays, alarm 37",
+   "expected": [
+    1.05,
+    true
+   ],
+   "got": [
+    1.05,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "3e+38 in its copy for the tariff",
+   "expected": 1.05,
+   "got": 1.05,
+   "ok": true
+  },
+  {
+   "check": "start limit reached",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "NaN in start 2 of the history: still reached",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "NaN in start 1 of the history: still reached",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "nan in the volume of the overflow",
+   "expected": 16.993,
+   "got": 17.051,
+   "ok": true
+  },
+  {
+   "check": "nan in its start",
+   "expected": 46835.0,
+   "got": 46835.0,
+   "ok": true
+  },
+  {
+   "check": "inf in the volume of the overflow",
+   "expected": 17.109,
+   "got": 17.167,
+   "ok": true
+  },
+  {
+   "check": "inf in its start",
+   "expected": 46835.0,
+   "got": 46835.0,
+   "ok": true
+  },
+  {
+   "check": "3e+38 in the volume of the overflow",
+   "expected": 17.226,
+   "got": 17.284,
+   "ok": true
+  },
+  {
+   "check": "3e+38 in its start",
+   "expected": 46835.0,
+   "got": 46835.0,
+   "ok": true
+  },
+  {
+   "check": "nan in the four numbers of the logged overflow",
+   "expected": [
+    46835.0,
+    47160.0,
+    325.0,
+    17.722
+   ],
+   "got": [
+    46835.0,
+    47160.0,
+    325.0,
+    17.722
+   ],
+   "ok": true
+  },
+  {
+   "check": "inf in the four numbers of the logged overflow",
+   "expected": [
+    46835.0,
+    47160.0,
+    325.0,
+    17.722
+   ],
+   "got": [
+    46835.0,
+    47160.0,
+    325.0,
+    17.722
+   ],
+   "ok": true
+  },
+  {
+   "check": "3e+38 in the four numbers of the logged overflow",
+   "expected": [
+    46835.0,
+    47160.0,
+    325.0,
+    17.722
+   ],
+   "got": [
+    46835.0,
+    47160.0,
+    325.0,
+    17.722
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

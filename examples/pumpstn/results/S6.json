@@ -1,0 +1,30 @@
+{
+ "test": "S6",
+ "pass": true,
+ "model_s": 14401,
+ "when": "2026-12-27 01:49",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "daily total at midnight",
+   "expected": "55.2 m3 +- 1 %",
+   "got": 55.239,
+   "ok": true
+  },
+  {
+   "check": "the new day starts at 0",
+   "expected": "< 0.1 m3",
+   "got": 0.069,
+   "ok": true
+  },
+  {
+   "check": "inflow estimate, errors beyond 10 % and 0.5 l/s in 4 h",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  }
+ ],
+ "notes": [
+  "pumped before midnight 55.24 m3"
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "test": "X6",
+ "pass": true,
+ "model_s": 16205,
+ "when": "2026-12-27 01:50",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "meter reads 0 for 4 h: blocked, cleaning cycles, its alarm",
+   "expected": [
+    [
+     false,
+     false,
+     false
+    ],
+    0,
+    [
+     36
+    ]
+   ],
+   "got": [
+    [
+     false,
+     false,
+     false
+    ],
+    0,
+    [
+     36
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "highest level",
+   "expected": "< 1.60 m",
+   "got": 1.213,
+   "ok": true
+  },
+  {
+   "check": "the meter is back: alarm gone",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "the meter reports a fault: alarm",
+   "expected": true,
+   "got": true,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,46 @@
+{
+ "test": "P1",
+ "pass": true,
+ "model_s": 14400,
+ "when": "2026-12-27 01:49",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "starts, one pump at a time",
+   "expected": ">= 8",
+   "got": 21,
+   "ok": true
+  },
+  {
+   "check": "true level at every start",
+   "expected": "1.20 +- 0.02 m",
+   "got": [
+    1.204,
+    1.206
+   ],
+   "ok": true
+  },
+  {
+   "check": "true level at every stop",
+   "expected": "0.60 +- 0.02 m",
+   "got": [
+    0.594,
+    0.599
+   ],
+   "ok": true
+  },
+  {
+   "check": "lowest speed worked out",
+   "expected": "80 to 86 %",
+   "got": 83.997,
+   "ok": true
+  },
+  {
+   "check": "speed set value never below it",
+   "expected": ">= 84.00 %",
+   "got": 83.997,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

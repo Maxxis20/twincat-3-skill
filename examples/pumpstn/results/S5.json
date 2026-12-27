@@ -1,0 +1,46 @@
+{
+ "test": "S5",
+ "pass": true,
+ "model_s": 14400,
+ "when": "2026-12-27 01:49",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "storm mode",
+   "expected": "comes once and ends",
+   "got": [
+    1,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "overflow events logged",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "start and end against the sensor",
+   "expected": "+- 60 s",
+   "got": [
+    0.0,
+    -1.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "logged volume",
+   "expected": "40.9 m3 +- 20 %",
+   "got": 40.94,
+   "ok": true
+  },
+  {
+   "check": "alarm list bits: overflow is over",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

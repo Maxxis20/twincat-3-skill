@@ -1,0 +1,130 @@
+ok after 0,0 s: TcHmi.Controls.get('ClockText')?.getText().length>4
+05:19:49
+ok after 0,2 s: TcHmi.Controls.get('ClockText').getText()!=window.t0
+ok after 0,0 s: TcHmi.Controls.get('Lvl1').getText().indexOf('m')>0
+shot network.png
+clicked Open1
+ok after 0,9 s: TcHmi.Controls.get('Level').getText().indexOf('m')>0
+clicked Warp10OfStation1
+clicked GoP3
+clicked Fp3.Mode1
+clicked Fp3.bStart
+ok after 0,5 s: TcHmi.Controls.get('Fp3.FpState').getText()=='Running'
+clicked Fp3.bStop
+ok after 0,0 s: TcHmi.Controls.get('Fp3.FpState').getText()=='Off / Man'
+clicked Fp3.Mode2
+clicked Fp3.bClose
+clicked GoP2
+clicked Fp2.Mode1
+clicked Fp2.bStart
+ok after 1,3 s: TcHmi.Controls.get('Fp2.FpState').getText()=='Running' && TcHmi.Controls.get('Fp2.FpSpd').getText()=='100.0 %'
+shot faceplate-s1-pump02.png
+clicked Fp2.bStop
+clicked Fp2.Mode2
+clicked Fp2.bClose
+clicked Warp60OfStation1
+ok after 10,3 s: TcHmi.Controls.get('State').getText()=='Pumping'
+shot station1.png
+clicked ToStation2OfStation1
+clicked GoP3
+ok after 0,0 s: TcHmi.Controls.get('Fp3.ManSpd').getVisibility()!='Visible'
+shot faceplate-s2-pump03.png
+PAGE OK
+ok after 0,0 s: TcHmi.Controls.get('ClockText')?.getText().length>4
+06:45:36
+ok after 0,2 s: TcHmi.Controls.get('ClockText').getText()!=window.t0
+clicked ToStation1OfDesktop
+ok after 1,0 s: TcHmi.Controls.get('Level').getText().indexOf('m')>0
+clicked HkTrip1
+clicked HkSeal2
+ok after 0,0 s: TcHmi.Controls.get('StP1').getText()=='Waiting'
+clicked GoP1
+ok after 0,0 s: TcHmi.Controls.get('Fp1.FpWait').getText().indexOf('Thermal reset')==0
+shot station1-trip.png
+clicked Fp1.bClose
+clicked HkTrip1
+clicked HkMainsFail
+ok after 0,0 s: TcHmi.Controls.get('State').getText()=='No supply'
+clicked HkLink
+clicked ToDesktopOfStation1
+ok after 0,4 s: TcHmi.Controls.get('Stale1').getText().indexOf('NO DATA')==0
+ok after 0,0 s: Math.abs(TcHmi.Controls.get('MarkHigh1').getTop()-(546-2.1*400/3))<1
+ok after 0,0 s: TcHmi.Controls.get('MoreAlarms').getVisibility()=='Visible'
+shot network-alarm.png
+clicked ToAlarmsOfDesktop
+ok after 0,2 s: TcHmi.Controls.get('AlText1').getText()!=''
+shot alarms.png
+clicked AckAll
+ok after 0,0 s: TcHmi.Controls.get('Unack').getText()=='0 not acknowledged'
+clicked ToStation1OfAlarms
+clicked HkLink
+clicked HkMainsFail
+clicked HkSeal2
+ok after 0,0 s: TcHmi.Controls.get('State').getText()!='No supply'
+PAGE OK
+contact lost or time up (exit 121): no judgement about the target
+the first run has ended; repeating once
+ok after 0,0 s: TcHmi.Controls.get('ClockText')?.getText().length>4
+06:28:28
+ok after 0,2 s: TcHmi.Controls.get('ClockText').getText()!=window.t0
+clicked ToKpiOfDesktop
+shot kpi.png
+clicked ToTrendsOfKpi
+shot trends.png
+clicked ToStylesOfTrends
+shot styles.png
+PAGE OK
+ok after 0,0 s: TcHmi.Controls.get('ClockText')?.getText().length>4
+04:14:50
+ok after 0,2 s: TcHmi.Controls.get('ClockText').getText()!=window.t0
+ok after 0,0 s: TcHmi.Controls.get('Lvl1')?.getText().indexOf('m')>0
+clicked Open1
+ok after 1,2 s: TcHmi.Controls.get('Level')?.getText().indexOf('m')>0
+clicked LookStation1
+ok after 1,0 s: TcHmi.Controls.get('LookStation1')?.getText()=='Dark mode' && TcHmi.Controls.get('Level')?.getText().indexOf('m')>0
+shot station1-light.png
+clicked GoP2
+ok after 0,0 s: TcHmi.Controls.get('Fp2.FpState')?.getText().length>0
+shot faceplate-light.png
+clicked Fp2.bClose
+clicked ToDesktopOfStation1
+ok after 0,3 s: TcHmi.Controls.get('LookDesktop')?.getText()=='Dark mode' && TcHmi.Controls.get('Lvl1')?.getText().indexOf('m')>0
+shot network-light.png
+clicked ToTrendsOfDesktop
+ok after 0,0 s: TcHmi.Controls.get('LookTrends')?.getText()=='Dark mode'
+shot trends-light.png
+ok after 0,0 s: TcHmi.Controls.get('LookDesktop')?.getText()=='Dark mode'
+clicked LookDesktop
+ok after 0,2 s: TcHmi.Controls.get('LookDesktop')?.getText()=='Light mode' && localStorage.getItem('pumpstn.look')=='dark'
+PAGE OK
+ok after 0,0 s: TcHmi.Controls.get('Lvl1')?.getText().indexOf('m')>0
+clicked Open1
+ok after 1,0 s: TcHmi.Controls.get('Level')?.getText().indexOf('m')>0
+clicked InOpSp
+typed 0.95
+clicked InLStop
+typed 0.55
+clicked InLStart1
+typed 1.05
+clicked InLStart2
+typed 1.25
+clicked InLStart3
+typed 1.45
+clicked InLHigh
+typed 1.85
+clicked InPdHour
+typed 4.5
+ok after 0,0 s: ['InOpSp','InLStop','InLStart1','InLStart2','InLStart3','InLHigh','InPdHour'].map(i=>TcHmi.Controls.get(i).getElement().find('input').val()).join(' ')=='0.95 0.55 1.05 1.25 1.45 1.85 4.5'
+0.95 0.55 1.05 1.25 1.45 1.85 4.5
+shot numbers.png
+clicked GoP1
+clicked Fp1.InOpSpd
+typed 85
+clicked Fp1.InMaxStarts
+typed 9
+ok after 0,0 s: TcHmi.Controls.get('Fp1.FpStartsHr').getText().indexOf('of 9')>0
+clicked Fp1.bClose
+clicked InOpSp
+typed 7
+ok after 0,0 s: Math.abs(TcHmi.Controls.get('InOpSp').getValue()-0.95)<0.001
+PAGE OK

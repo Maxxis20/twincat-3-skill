@@ -1,0 +1,41 @@
+# normal running and the operator's hand. Before it: tc.sh ads <id> write MAIN.Clock.Warp=60
+# the plant's clock must move: after `MAIN.Cold` it waits for a test until MAIN.Clock.STEP is 0
+until 8 TcHmi.Controls.get('ClockText')?.getText().length>4
+js window.t0=TcHmi.Controls.get('ClockText').getText()
+until 5 TcHmi.Controls.get('ClockText').getText()!=window.t0
+until 5 TcHmi.Controls.get('Lvl1').getText().indexOf('m')>0
+wait 1
+shot network.png
+click Open1
+until 10 TcHmi.Controls.get('Level').getText().indexOf('m')>0
+click Warp10OfStation1
+click GoP3
+wait 1
+click Fp3.Mode1
+click Fp3.bStart
+until 5 TcHmi.Controls.get('Fp3.FpState').getText()=='Running'
+click Fp3.bStop
+until 8 TcHmi.Controls.get('Fp3.FpState').getText()=='Off / Man'
+click Fp3.Mode2
+click Fp3.bClose
+click GoP2
+wait 1
+click Fp2.Mode1
+click Fp2.bStart
+until 8 TcHmi.Controls.get('Fp2.FpState').getText()=='Running' && TcHmi.Controls.get('Fp2.FpSpd').getText()=='100.0 %'
+wait 1
+shot faceplate-s1-pump02.png
+click Fp2.bStop
+click Fp2.Mode2
+click Fp2.bClose
+click Warp60OfStation1
+until 25 TcHmi.Controls.get('State').getText()=='Pumping'
+wait 2
+shot station1.png
+click ToStation2OfStation1
+wait 1
+click GoP3
+wait 1
+# a fixed-speed pump has no box for a speed by hand
+until 3 TcHmi.Controls.get('Fp3.ManSpd').getVisibility()!='Visible'
+shot faceplate-s2-pump03.png

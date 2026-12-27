@@ -1,0 +1,48 @@
+{
+ "test": "Y10",
+ "pass": true,
+ "model_s": 21600,
+ "when": "2026-12-27 01:49",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "after a high float: lowest level, dry runs, their alarms",
+   "expected": ">= 0.50 m, none, none",
+   "got": [
+    0.547,
+    [
+     0,
+     0,
+     0
+    ],
+    []
+   ],
+   "ok": true
+  },
+  {
+   "check": "the same with a dead transmitter, one emptying: it pumped, pumps that ran dry",
+   "expected": "True, at most 2 (those that ran together)",
+   "got": [
+    true,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead transmitter and broken wire of the low float: call-out, before the high float",
+   "expected": "<= 35 min, float False",
+   "got": [
+    1830.0,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead transmitter, good floats, 6 h at 2 l/s: alarm 4",
+   "expected": [],
+   "got": [],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

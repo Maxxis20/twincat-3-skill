@@ -1,0 +1,40 @@
+{
+ "test": "A4d",
+ "pass": true,
+ "model_s": 6016,
+ "when": "2026-12-27 01:50",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "before: one pump on level control, between its lowest speed and 100 %",
+   "expected": "2, 1, 84 to 99",
+   "got": [
+    2,
+    1,
+    88.146
+   ],
+   "ok": true
+  },
+  {
+   "check": "wrong: number that stayed, speed that jumped, pump that stopped or started",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "half an hour later: pumps available, alarms",
+   "expected": [
+    3,
+    []
+   ],
+   "got": [
+    3,
+    []
+   ],
+   "ok": true
+  }
+ ],
+ "notes": [
+  "144 variables, 4 kinds each"
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "test": "Y17",
+ "pass": true,
+ "model_s": 923,
+ "when": "2026-12-27 01:50",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "the level is up again: running at most, fault code of the welded one",
+   "expected": [
+    1,
+    2
+   ],
+   "got": [
+    1,
+    2
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

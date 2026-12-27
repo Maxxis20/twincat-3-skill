@@ -1,0 +1,41 @@
+{
+ "test": "Y2",
+ "pass": true,
+ "model_s": 404,
+ "when": "2026-12-27 01:50",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "4 h: highest level, overflow",
+   "expected": "< 2.60 m, 0 m3",
+   "got": [
+    0.815,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "starts in the last hour",
+   "expected": "<= 10 each",
+   "got": [
+    6,
+    6,
+    6
+   ],
+   "ok": true
+  },
+  {
+   "check": "the transmitter dies 3 h later: highest level",
+   "expected": "< 2.60 m",
+   "got": 0.792,
+   "ok": true
+  },
+  {
+   "check": "storm, dead transmitter, the wire of the low float flickers twice: a pump runs again",
+   "expected": "<= 360 s",
+   "got": 82.0,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

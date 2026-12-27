@@ -1,0 +1,45 @@
+{
+ "test": "X2",
+ "pass": true,
+ "model_s": 939,
+ "when": "2026-12-27 01:49",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "Man: runs at its own speed, not counted as available",
+   "expected": [
+    true,
+    90.0,
+    false
+   ],
+   "got": [
+    true,
+    90.0,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "Man: stops at once, no minimum run",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Off: skipped",
+   "expected": "2, 3",
+   "got": [
+    2,
+    3
+   ],
+   "ok": true
+  },
+  {
+   "check": "stop level of 0.10 m is refused",
+   "expected": 0.45,
+   "got": 0.45,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

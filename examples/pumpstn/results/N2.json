@@ -1,0 +1,43 @@
+{
+ "test": "N2",
+ "pass": true,
+ "model_s": 1810,
+ "when": "2026-12-27 01:49",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "station 1 holds after station 2 is full",
+   "expected": "30 s alarm delay + 60 s",
+   "got": 37.0,
+   "ok": true
+  },
+  {
+   "check": "its duty pump starts at the higher level",
+   "expected": "1.80 +- 0.02 m",
+   "got": 1.806,
+   "ok": true
+  },
+  {
+   "check": "at the lowest speed, one pump",
+   "expected": [
+    84.0,
+    1
+   ],
+   "got": [
+    83.997,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "above its own 2.10 m it pumps as usual",
+   "expected": "no hold, >= 2 pumps",
+   "got": [
+    false,
+    3
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

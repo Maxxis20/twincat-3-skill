@@ -1,0 +1,74 @@
+{
+ "test": "Y18",
+ "pass": true,
+ "model_s": 3263,
+ "when": "2026-12-27 01:51",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "6 h at 40 l/s, the supply signal does not show it: overflow, fault codes, alarm 20, starts",
+   "expected": "< 10 m3, [0, 14, 0], True, < 60",
+   "got": [
+    0.0,
+    [
+     0,
+     14,
+     0
+    ],
+    true,
+    17
+   ],
+   "ok": true
+  },
+  {
+   "check": "6 h at 40 l/s, the supply signal shows it: overflow, fault codes, alarm 20, starts",
+   "expected": "< 10 m3, [0, 14, 0], True, < 60",
+   "got": [
+    0.0,
+    [
+     0,
+     14,
+     0
+    ],
+    true,
+    17
+   ],
+   "ok": true
+  },
+  {
+   "check": "a thermal trip and its automatic reset leave it out",
+   "expected": 14,
+   "got": 14,
+   "ok": true
+  },
+  {
+   "check": "after a reset it runs again",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "six dips a minute after the last start: all three run again, none kept out",
+   "expected": "<= 900 s, 0",
+   "got": [
+    145.0,
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "a dip after the second start, eight times: pumps kept out, pumps that run",
+   "expected": "at most 1, at least 2",
+   "got": [
+    1,
+    2
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

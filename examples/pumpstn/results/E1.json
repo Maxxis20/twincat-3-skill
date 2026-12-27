@@ -1,0 +1,63 @@
+{
+ "test": "E1",
+ "pass": true,
+ "model_s": 86398,
+ "when": "2026-12-27 01:50",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "07:20, dear hour with the tariff: start 1.40, set value 1.20",
+   "expected": [
+    1,
+    1.4,
+    1.2
+   ],
+   "got": [
+    1,
+    1.4,
+    1.2
+   ],
+   "ok": true
+  },
+  {
+   "check": "after it: the operator's own values again",
+   "expected": [
+    0,
+    1.2,
+    0.9,
+    0.9
+   ],
+   "got": [
+    0,
+    1.2,
+    0.9,
+    0.9
+   ],
+   "ok": true
+  },
+  {
+   "check": "same volume in a day",
+   "expected": "878 m3 +- 1 %",
+   "got": 880.427,
+   "ok": true
+  },
+  {
+   "check": "cost per m3, without and with",
+   "expected": "lower with it",
+   "got": [
+    8.718,
+    8.664
+   ],
+   "ok": true
+  },
+  {
+   "check": "highest level",
+   "expected": "< 1.60 m",
+   "got": 1.414,
+   "ok": true
+  }
+ ],
+ "notes": [
+  "without: [877.925, 84.533, 29.889, 7.654], with: [880.427, 84.427, 30.394, 7.628] (m3, kWh, kWh in dear hours, EUR)"
+ ]
+}

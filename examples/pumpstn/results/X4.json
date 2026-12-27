@@ -1,0 +1,25 @@
+{
+ "test": "X4",
+ "pass": true,
+ "model_s": 8250,
+ "when": "2026-12-27 01:50",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "true flow of pump 1 and pump 3 together",
+   "expected": "each > 10 l/s",
+   "got": [
+    21.344,
+    21.344
+   ],
+   "ok": true
+  },
+  {
+   "check": "no dry run",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

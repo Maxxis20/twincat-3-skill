@@ -1,0 +1,24 @@
+{
+ "test": "Y15",
+ "pass": true,
+ "model_s": 7320,
+ "when": "2026-12-27 01:51",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "pumps ran meanwhile; half an hour later: code of the transmitter, alarms",
+   "expected": [
+    true,
+    0,
+    []
+   ],
+   "got": [
+    true,
+    0,
+    []
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

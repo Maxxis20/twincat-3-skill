@@ -1,0 +1,48 @@
+{
+ "test": "X12",
+ "pass": true,
+ "model_s": 3694,
+ "when": "2026-12-27 01:50",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "set values keep the last number",
+   "expected": [
+    0.6,
+    1.2,
+    1.5,
+    1.8,
+    2.1,
+    3.0,
+    100.0,
+    0.9
+   ],
+   "got": [
+    0.6,
+    1.2,
+    1.5,
+    1.8,
+    2.1,
+    3.0,
+    100.0,
+    0.9
+   ],
+   "ok": true
+  },
+  {
+   "check": "an hour later: totals and signals are numbers, all pumps available",
+   "expected": 3,
+   "got": [
+    64.011,
+    5.899,
+    64.497,
+    0.0,
+    17.0,
+    1.002,
+    3
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

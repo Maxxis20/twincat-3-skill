@@ -1,0 +1,46 @@
+{
+ "test": "S8",
+ "pass": true,
+ "model_s": 2175,
+ "when": "2026-12-27 01:49",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "pumps stop at the failure",
+   "expected": "<= 2 s",
+   "got": 1.0,
+   "ok": true
+  },
+  {
+   "check": "first start on the generator",
+   "expected": "120 s (60 ready + 60 stable) + 15 s",
+   "got": 123.0,
+   "ok": true
+  },
+  {
+   "check": "pumps on the generator, at most",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "alarm: mains failure",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "first start after the mains are back",
+   "expected": "60 to 75 s",
+   "got": 65.0,
+   "ok": true
+  },
+  {
+   "check": "the next pump follows",
+   "expected": ">= 30 s later",
+   "got": 30.0,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

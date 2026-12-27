@@ -1,0 +1,22 @@
+{
+ "test": "Y9",
+ "pass": true,
+ "model_s": 3700,
+ "when": "2026-12-27 01:52",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "one hour more at 30 000 h, 4 000 000 m3, 600 000 kWh: hours, m3, kWh, m3 of the station, today",
+   "expected": "1.00, > 60, > 8, the same m3 twice",
+   "got": [
+    1.0,
+    124.724,
+    13.375,
+    124.724,
+    124.724
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

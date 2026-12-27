@@ -1,0 +1,86 @@
+{
+ "test": "Y4",
+ "pass": true,
+ "model_s": 18900,
+ "when": "2026-12-27 01:50",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "meter no number, 30 min, level within 0.0 mm before: code of the transmitter, its faults, alarm of the meter",
+   "expected": [
+    0,
+    0,
+    true
+   ],
+   "got": [
+    0,
+    0,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "meter no number: cleaning cycles, a blocked pump",
+   "expected": [
+    0,
+    false
+   ],
+   "got": [
+    0,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "the meter is back, half an hour later: code of the transmitter, alarm of the meter",
+   "expected": [
+    0,
+    false
+   ],
+   "got": [
+    0,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "meter reads 0, 30 min, level within 0.0 mm before: code of the transmitter, its faults, alarm of the meter",
+   "expected": [
+    0,
+    0,
+    true
+   ],
+   "got": [
+    0,
+    0,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "meter reads 0: cleaning cycles, a blocked pump",
+   "expected": [
+    0,
+    false
+   ],
+   "got": [
+    0,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "the meter is back, half an hour later: code of the transmitter, alarm of the meter",
+   "expected": [
+    0,
+    false
+   ],
+   "got": [
+    0,
+    false
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

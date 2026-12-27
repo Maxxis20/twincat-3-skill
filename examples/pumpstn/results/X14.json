@@ -1,0 +1,16 @@
+{
+ "test": "X14",
+ "pass": true,
+ "model_s": 68,
+ "when": "2026-12-27 01:49",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "alarm: no pump available",
+   "expected": "<= 10 s",
+   "got": 8.0,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

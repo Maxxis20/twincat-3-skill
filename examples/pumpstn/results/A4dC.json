@@ -1,0 +1,22 @@
+{
+ "test": "A4dC",
+ "pass": true,
+ "model_s": 4292,
+ "when": "2026-12-27 01:50",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "did not go on from where they were",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "telemetry of station 2 is fresh",
+   "expected": "< 61 s",
+   "got": 1.0,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

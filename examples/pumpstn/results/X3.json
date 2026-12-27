@@ -1,0 +1,49 @@
+{
+ "test": "X3",
+ "pass": true,
+ "model_s": 18781,
+ "when": "2026-12-27 01:50",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "inflow = pumped flow: level in one hour at full speed",
+   "expected": "< 10 mm, > 99 %",
+   "got": [
+    0.007,
+    100.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "no fault then",
+   "expected": 0,
+   "got": [
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "stopped",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "started again",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "frozen at the start of a pump",
+   "expected": "code 2 after 600 to 640 s",
+   "got": [
+    2,
+    610.0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

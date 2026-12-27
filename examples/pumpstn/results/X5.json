@@ -1,0 +1,42 @@
+{
+ "test": "X5",
+ "pass": true,
+ "model_s": 308,
+ "when": "2026-12-27 01:50",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "pump 1 runs in reverse",
+   "expected": "within 1200 s",
+   "got": 78.0,
+   "ok": true
+  },
+  {
+   "check": "Man in the reverse run: it stops",
+   "expected": [
+    false,
+    false
+   ],
+   "got": [
+    false,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "the operator's start: forwards",
+   "expected": [
+    true,
+    false,
+    100.0
+   ],
+   "got": [
+    true,
+    false,
+    100.0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

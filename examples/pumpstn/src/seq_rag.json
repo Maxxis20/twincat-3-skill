@@ -1,0 +1,42 @@
+{
+  "comment": "Anti-ragging: stop, rest, reverse, stop, flush. Times are model seconds (TS), not the step's own clock.",
+  "pou": "SEQ_Rag",
+  "type": "functionBlock",
+  "vars": "VAR_INPUT\n    xStart : BOOL; // a blockage was found\n    xAbort : BOOL; // no request, no supply, a fault, not in Auto\n    xStopped : BOOL; // no feedback and at standstill\n    xVsd : BOOL; // only a converter can reverse\n    TS : REAL; // s of model time in this call\nEND_VAR\nVAR_OUTPUT\n    nStep : INT; // 0 idle, 1 stop, 2 rest, 3 reverse, 5 stop, 4 flush\n    rTime : REAL; // s in the step\n    xBusy : BOOL;\nEND_VAR",
+  "steps": [
+    {"name": "Idle", "initial": true, "entry": "nStep := 0; rTime := 0.0; xBusy := FALSE;", "main": "nStep := 0;\nxBusy := FALSE;"},
+    {"name": "StopFwd", "entry": "nStep := 1; rTime := 0.0; xBusy := TRUE;", "main": "nStep := 1;\nxBusy := TRUE;\nrTime := rTime + TS;"},
+    {"name": "Rest", "entry": "nStep := 2; rTime := 0.0;", "main": "nStep := 2;\nxBusy := TRUE;\nrTime := rTime + TS;"},
+    {"name": "Reverse", "entry": "nStep := 3; rTime := 0.0;", "main": "nStep := 3;\nxBusy := TRUE;\nrTime := rTime + TS;"},
+    {"name": "StopRev", "entry": "nStep := 5; rTime := 0.0;", "main": "nStep := 5;\nxBusy := TRUE;\nrTime := rTime + TS;"},
+    {"name": "Flush", "entry": "nStep := 4; rTime := 0.0;", "main": "nStep := 4;\nxBusy := TRUE;\nrTime := rTime + TS;"}
+  ],
+  "body": [
+    {"step": "Idle"},
+    {"transition": "xStart AND NOT xAbort"},
+    {"step": "StopFwd"},
+    {"alternative": [
+      [{"transition": "xAbort"}, {"jump": "Idle"}],
+      [{"transition": "xStopped"}]
+    ]},
+    {"step": "Rest"},
+    {"alternative": [
+      [{"transition": "xAbort"}, {"jump": "Idle"}],
+      [{"transition": "NOT xVsd AND rTime >= C.rag_rest"}, {"jump": "Flush"}],
+      [{"transition": "xVsd AND rTime >= C.rag_rest"}]
+    ]},
+    {"step": "Reverse"},
+    {"alternative": [
+      [{"transition": "xAbort"}, {"jump": "Idle"}],
+      [{"transition": "rTime >= C.rag_rev_time"}]
+    ]},
+    {"step": "StopRev"},
+    {"alternative": [
+      [{"transition": "xAbort"}, {"jump": "Idle"}],
+      [{"transition": "xStopped"}]
+    ]},
+    {"step": "Flush"},
+    {"transition": "xAbort OR rTime >= C.rag_flush_time"},
+    {"jump": "Idle"}
+  ]
+}

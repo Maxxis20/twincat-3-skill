@@ -1,0 +1,19 @@
+{
+ "test": "X15",
+ "pass": true,
+ "model_s": 245,
+ "when": "2026-12-27 01:49",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "it ends at its level",
+   "expected": "1, 0.35 +- 0.03 m",
+   "got": [
+    1,
+    0.344
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,50 @@
+{
+ "test": "P2",
+ "pass": true,
+ "model_s": 1805,
+ "when": "2026-12-27 01:49",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "the ragged pump started",
+   "expected": "pump 1",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "cleaning cycles before the fault",
+   "expected": "3 within 30 min",
+   "got": [
+    36.0,
+    160.0,
+    284.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "reverse runs",
+   "expected": 3,
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "fault: blocked",
+   "expected": "code 12",
+   "got": 12,
+   "ok": true
+  },
+  {
+   "check": "the next pump runs after the fault",
+   "expected": "pump 2 or 3, <= 30 s",
+   "got": 12.0,
+   "ok": true
+  },
+  {
+   "check": "available after the operator's reset",
+   "expected": true,
+   "got": true,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

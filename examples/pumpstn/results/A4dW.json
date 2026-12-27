@@ -1,0 +1,25 @@
+{
+ "test": "A4dW",
+ "pass": true,
+ "model_s": 7876,
+ "when": "2026-12-27 01:51",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "numbers that stayed",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "two hours later: level, pumps available",
+   "expected": "0.5 to 1.6 m, 3",
+   "got": [
+    0.9,
+    3
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

@@ -1,0 +1,49 @@
+{
+ "test": "S3",
+ "pass": true,
+ "model_s": 2580,
+ "when": "2026-12-27 01:50",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "starts within one hour",
+   "expected": "4, one pump each",
+   "got": [
+    [
+     0.0,
+     1
+    ],
+    [
+     810.0,
+     2
+    ],
+    [
+     1621.0,
+     3
+    ],
+    [
+     2548.0,
+     1
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "levels of the first three",
+   "expected": "1.20 +- 0.02 m",
+   "got": [
+    1.207,
+    1.206,
+    1.208
+   ],
+   "ok": true
+  },
+  {
+   "check": "the 4th waits for the high level",
+   "expected": ">= 2.10 m - 0.02",
+   "got": 2.106,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

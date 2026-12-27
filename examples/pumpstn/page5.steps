@@ -1,0 +1,36 @@
+# every number box of a station page and of the pump faceplate by typing. After it read the PLC, the values are in the README
+until 8 TcHmi.Controls.get('Lvl1')?.getText().indexOf('m')>0
+click Open1
+until 10 TcHmi.Controls.get('Level')?.getText().indexOf('m')>0
+click InOpSp
+type 0.95
+click InLStop
+type 0.55
+click InLStart1
+type 1.05
+click InLStart2
+type 1.25
+click InLStart3
+type 1.45
+click InLHigh
+type 1.85
+click InPdHour
+type 4.5
+wait 0.5
+# what the boxes show, after the values came back from the PLC
+until 3 ['InOpSp','InLStop','InLStart1','InLStart2','InLStart3','InLHigh','InPdHour'].map(i=>TcHmi.Controls.get(i).getElement().find('input').val()).join(' ')=='0.95 0.55 1.05 1.25 1.45 1.85 4.5'
+js ['InOpSp','InLStop','InLStart1','InLStart2','InLStart3','InLHigh','InPdHour'].map(i=>TcHmi.Controls.get(i).getElement().find('input').val()).join(' ')
+shot numbers.png
+click GoP1
+wait 1
+click Fp1.InOpSpd
+type 85
+click Fp1.InMaxStarts
+type 9
+until 3 TcHmi.Controls.get('Fp1.FpStartsHr').getText().indexOf('of 9')>0
+wait 0.5
+click Fp1.bClose
+# above its highest value: the box must not let it through
+click InOpSp
+type 7
+until 3 Math.abs(TcHmi.Controls.get('InOpSp').getValue()-0.95)<0.001

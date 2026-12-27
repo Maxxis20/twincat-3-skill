@@ -1,0 +1,81 @@
+# TwinCAT System 3.1.4026, 2026-12-27 01:49
+--- R1
+test_R1_P1                           2.6 s  PASS
+test_R1_P2                           0.6 s  PASS
+test_R1_P3                           2.6 s  PASS
+test_R1_X1                           0.6 s  PASS
+test_R1_X8                           4.9 s  PASS
+test_R1_X7                           0.4 s  PASS
+test_R1_X13                          0.3 s  PASS
+test_R1_X14                          0.6 s  PASS
+test_R1_X15                          0.3 s  PASS
+test_R1_Y10                          9.9 s  PASS
+test_R1_F22c                        82.2 s  PASS
+11 of 11 passed
+--- R2
+test_R2_S1                           2.0 s  PASS
+test_R2_S2                          27.9 s  PASS
+test_R2_S3                          11.6 s  PASS
+test_R2_X6                           3.2 s  PASS
+test_R2_X11                          1.5 s  PASS
+test_R2_X12                          1.8 s  PASS
+test_R2_Y13                          2.3 s  PASS
+test_R2_Y14                         59.1 s  PASS
+test_R2_F22d                        73.7 s  PASS
+test_R2_F22b                        42.1 s  PASS
+10 of 10 passed
+--- R3
+test_R3_S4                          10.8 s  PASS
+test_R3_S5                           2.9 s  PASS
+test_R3_S6                           2.9 s  PASS
+test_R3_X3                          16.3 s  PASS
+test_R3_X4                           9.3 s  PASS
+test_R3_A4d                         44.4 s  PASS
+test_R3_A4dW                         5.1 s  PASS
+test_R3_Y15                          1.4 s  PASS
+test_R3_Y16                          3.5 s  PASS
+test_R3_F22                         74.9 s  PASS
+10 of 10 passed
+--- R4
+test_R4_S7                          29.1 s  PASS
+test_R4_X5                           3.8 s  PASS
+test_R4_X9                           1.1 s  PASS
+test_R4_X10                          1.2 s  PASS
+test_R4_Y2                           8.5 s  PASS
+test_R4_Y4                           7.1 s  PASS
+test_R4_Y18                         69.9 s  PASS
+7 of 7 passed
+--- R5
+test_R5_S8                           1.0 s  PASS
+test_R5_S9                           0.5 s  PASS
+test_R5_S11                          0.8 s  PASS
+test_R5_X2                           4.1 s  PASS
+test_R5_E1                          27.1 s  PASS
+test_R5_Y5                          20.1 s  PASS
+test_R5_Y6                          10.2 s  PASS
+test_R5_Y17                          6.8 s  PASS
+test_R5_Y20                          1.9 s  PASS
+test_R5_Y12                         33.6 s  PASS
+test_R5_Y19                         47.0 s  PASS
+test_R5_F22e                        72.6 s  PASS
+12 of 12 passed
+--- R6
+test_R6_S10                         93.8 s  PASS
+test_R6_G2                           3.7 s  PASS
+test_R6_G4                           0.9 s  PASS
+test_R6_Y7                          12.3 s  PASS
+test_R6_Y8                          50.5 s  PASS
+test_R6_Y9                           0.7 s  PASS
+test_R6_F22f                        74.2 s  PASS
+test_R6_L30                          6.6 s  PASS
+test_R6_L30b                        10.3 s  PASS
+9 of 9 passed
+--- N
+test_N_N1                            3.2 s  PASS
+test_N_N2                            3.8 s  PASS
+test_N_N3                           16.1 s  PASS
+test_N_A4dC                         15.2 s  PASS
+test_N_L30c                          1.5 s  PASS
+test_N_N4                           68.4 s  PASS
+6 of 6 passed
+65 of 65 passed, 7 lanes

@@ -1,0 +1,25 @@
+{
+ "test": "F22b",
+ "pass": true,
+ "model_s": 7200,
+ "when": "2026-12-27 01:53",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "218 numbers, 1017 writes: the program runs, its clock goes on",
+   "expected": "more than 200 numbers",
+   "got": 218,
+   "ok": true
+  },
+  {
+   "check": "after a cold start, 2 h: highest level, pumps available",
+   "expected": "< 1.60 m, 3",
+   "got": [
+    1.216,
+    3
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

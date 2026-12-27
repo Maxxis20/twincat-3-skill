@@ -1,0 +1,26 @@
+{
+ "test": "X9",
+ "pass": true,
+ "model_s": 685,
+ "when": "2026-12-27 01:50",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "alarm",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "starts after it is back",
+   "expected": "from 60 s, 30 s apart",
+   "got": [
+    63.0,
+    93.0,
+    123.0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

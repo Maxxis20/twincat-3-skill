@@ -1,0 +1,32 @@
+# light mode and back: the same page with live values, and the browser keeps the choice
+# the plant's clock must move: after `MAIN.Cold` it waits for a test until MAIN.Clock.STEP is 0
+until 8 TcHmi.Controls.get('ClockText')?.getText().length>4
+js window.t0=TcHmi.Controls.get('ClockText').getText()
+until 5 TcHmi.Controls.get('ClockText').getText()!=window.t0
+until 8 TcHmi.Controls.get('Lvl1')?.getText().indexOf('m')>0
+click Open1
+until 10 TcHmi.Controls.get('Level')?.getText().indexOf('m')>0
+click LookStation1
+until 10 TcHmi.Controls.get('LookStation1')?.getText()=='Dark mode' && TcHmi.Controls.get('Level')?.getText().indexOf('m')>0
+wait 2
+shot station1-light.png
+click GoP2
+wait 1
+until 5 TcHmi.Controls.get('Fp2.FpState')?.getText().length>0
+shot faceplate-light.png
+click Fp2.bClose
+# the other pages stay light
+click ToDesktopOfStation1
+until 10 TcHmi.Controls.get('LookDesktop')?.getText()=='Dark mode' && TcHmi.Controls.get('Lvl1')?.getText().indexOf('m')>0
+wait 1
+shot network-light.png
+click ToTrendsOfDesktop
+until 10 TcHmi.Controls.get('LookTrends')?.getText()=='Dark mode'
+wait 5
+shot trends-light.png
+# started again, the page goes to the chosen look by itself
+js TcHmi.View.load('Desktop.view')
+wait 3
+until 10 TcHmi.Controls.get('LookDesktop')?.getText()=='Dark mode'
+click LookDesktop
+until 10 TcHmi.Controls.get('LookDesktop')?.getText()=='Light mode' && localStorage.getItem('pumpstn.look')=='dark'

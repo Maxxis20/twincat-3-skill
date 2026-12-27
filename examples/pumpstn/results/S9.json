@@ -1,0 +1,33 @@
+{
+ "test": "S9",
+ "pass": true,
+ "model_s": 1800,
+ "when": "2026-12-27 01:49",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "one pump-down, at 03:00",
+   "expected": "360 s +- 5 s",
+   "got": [
+    361.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "how it ended",
+   "expected": "level 0.35 +- 0.03 m, or current",
+   "got": [
+    1,
+    0.345
+   ],
+   "ok": true
+  },
+  {
+   "check": "duration",
+   "expected": "<= 180 s",
+   "got": 158.0,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

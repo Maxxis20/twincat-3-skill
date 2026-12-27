@@ -1,0 +1,78 @@
+{
+ "test": "L30b",
+ "pass": true,
+ "model_s": 5,
+ "when": "2026-12-27 01:53",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "generator written while the mains stabilise: step, time in it",
+   "expected": "2, > 30 s",
+   "got": [
+    2,
+    33.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "generator written in the release on the mains: step, pumps allowed",
+   "expected": [
+    3,
+    1
+   ],
+   "got": [
+    3,
+    1
+   ],
+   "ok": true
+  },
+  {
+   "check": "mains written in the release on the generator: step, pumps allowed, generator",
+   "expected": [
+    3,
+    1,
+    true
+   ],
+   "got": [
+    3,
+    1,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "a cleaning begins",
+   "expected": "<= 900 s",
+   "got": 58.0,
+   "ok": true
+  },
+  {
+   "check": "35 s written into its stop step: pump does not stop, fault",
+   "expected": [
+    false,
+    0
+   ],
+   "got": [
+    false,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "step 3 written into the pump-down while one is due and waits for water: it runs when there is water",
+   "expected": "step 1 or 2",
+   "got": [
+    2,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "1 ms written as the length of a pass: s of model time in a pass",
+   "expected": 0.1,
+   "got": 0.1,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

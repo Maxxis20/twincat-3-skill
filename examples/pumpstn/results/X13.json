@@ -1,0 +1,16 @@
+{
+ "test": "X13",
+ "pass": true,
+ "model_s": 229,
+ "when": "2026-12-27 01:49",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "pump 2, set to Auto after it, runs",
+   "expected": true,
+   "got": true,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

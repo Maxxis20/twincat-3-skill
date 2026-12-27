@@ -1,0 +1,52 @@
+{
+ "test": "S7",
+ "pass": true,
+ "model_s": 40500,
+ "when": "2026-12-27 01:50",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "baseline of pump 2",
+   "expected": "34.7 l/s +- 5 %",
+   "got": 34.934,
+   "ok": true
+  },
+  {
+   "check": "the same from the well, as a check of the meter",
+   "expected": "34.7 l/s +- 5 %",
+   "got": 34.943,
+   "ok": true
+  },
+  {
+   "check": "no warning before",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "capacity warning",
+   "expected": "within 10 starts",
+   "got": 8,
+   "ok": true
+  },
+  {
+   "check": "no anti-ragging",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "the other pumps",
+   "expected": [
+    false,
+    false
+   ],
+   "got": [
+    false,
+    false
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

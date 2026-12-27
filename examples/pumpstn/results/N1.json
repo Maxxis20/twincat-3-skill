@@ -1,0 +1,41 @@
+{
+ "test": "N1",
+ "pass": true,
+ "model_s": 7201,
+ "when": "2026-12-27 01:49",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "overview marks the data stale, with its alarm",
+   "expected": "120 to 185 s",
+   "got": 170.0,
+   "ok": true
+  },
+  {
+   "check": "station 1 went on, starts",
+   "expected": ">= 1, at 1.20 +- 0.02 m",
+   "got": [
+    1.205,
+    1.204,
+    1.205
+   ],
+   "ok": true
+  },
+  {
+   "check": "and stops",
+   "expected": ">= 1, at 0.60 +- 0.02 m",
+   "got": [
+    0.598,
+    0.596
+   ],
+   "ok": true
+  },
+  {
+   "check": "values are back",
+   "expected": "<= 60 s",
+   "got": 1.0,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

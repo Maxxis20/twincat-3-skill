@@ -1,0 +1,61 @@
+{
+ "test": "S4",
+ "pass": true,
+ "model_s": 16100,
+ "when": "2026-12-27 01:49",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "fault after 3.0 mA",
+   "expected": "10 s + 2 s",
+   "got": 12.0,
+   "ok": true
+  },
+  {
+   "check": "fault code",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "true level in 2 h on the float backup",
+   "expected": "0.28 to 2.40 m",
+   "got": [
+    0.299,
+    2.306
+   ],
+   "ok": true
+  },
+  {
+   "check": "the float backup ran",
+   "expected": ">= 1 start",
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "the fault goes 60 s after the signal is good",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "frozen at 1.0 m: found after the high float",
+   "expected": "code 3 within 5 s, or 2 or 4 within 900 s",
+   "got": [
+    3,
+    2.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "true level in 2 h, frozen",
+   "expected": "0.28 to 2.40 m",
+   "got": [
+    0.299,
+    2.306
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

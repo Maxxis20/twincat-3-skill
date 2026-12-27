@@ -1,0 +1,91 @@
+{
+ "test": "N4",
+ "pass": true,
+ "model_s": 432000,
+ "when": "2026-12-27 01:51",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "station 1: alarms at any time, dry runs, capacity",
+   "expected": "none, 95 to 105 %",
+   "got": [
+    [],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     99.898,
+     99.776,
+     99.867
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "station 1: level in five days",
+   "expected": "0.33 to 2.10 m",
+   "got": [
+    0.337,
+    1.214
+   ],
+   "ok": true
+  },
+  {
+   "check": "station 2: alarms at any time, dry runs, capacity",
+   "expected": "none, 95 to 105 %",
+   "got": [
+    [],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     99.856,
+     99.728,
+     99.885
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "station 2: level in five days",
+   "expected": "0.33 to 2.10 m",
+   "got": [
+    0.335,
+    1.222
+   ],
+   "ok": true
+  },
+  {
+   "check": "station 3: alarms at any time, dry runs, capacity",
+   "expected": "none, 95 to 105 %",
+   "got": [
+    [],
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     99.839,
+     99.707,
+     99.931
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "station 3: level in five days",
+   "expected": "0.33 to 2.10 m",
+   "got": [
+    0.588,
+    1.329
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

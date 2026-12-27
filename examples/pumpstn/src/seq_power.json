@@ -1,0 +1,162 @@
+{
+  "comment": "Supply: mains lost, generator or mains back, 60 s stable, staggered release, running on the generator. The step says which supply is in use; all outputs are set in every call from the active step. A client can write them; the chart reads only the time back.",
+  "pou": "SEQ_Power",
+  "type": "functionBlock",
+  "vars": "VAR_INPUT\n    xMains : BOOL;\n    xGenReady : BOOL;\n    nGenMax : INT; // pumps allowed on the generator\n    TS : REAL; // s of model time in this call\nEND_VAR\nVAR_OUTPUT\n    nStep : INT; // 0 normal, 1 no supply, 2 stabilising, 3 release, 4 on the generator\n    rTime : REAL; // s in the step\n    nAllow : INT := 3; // pumps the supply allows now\n    xGen : BOOL; // the supply in use is the generator\nEND_VAR",
+  "steps": [
+    {"name": "Normal", "initial": true, "entry": "rTime := 0.0;", "main": "nStep := 0;\nnAllow := 3;\nxGen := FALSE;"},
+    {"name": "NoSupply", "entry": "rTime := 0.0;", "main": "nStep := 1;\nnAllow := 0;\nxGen := FALSE;\nrTime := rTime + TS;"},
+    {"name": "Stabilise", "entry": "rTime := 0.0;", "main": "nStep := 2;\nnAllow := 0;\nxGen := FALSE;\nrTime := rTime + TS;"},
+    {"name": "Release", "entry": "rTime := 0.0;", "main": "nStep := 3;\nnAllow := MIN(1 + TRUNC_INT(MIN(rTime / C.power_stagger, 9.0)), 3);\nxGen := FALSE;\nrTime := rTime + TS;"},
+    {"name": "GenStabilise", "entry": "rTime := 0.0;", "main": "nStep := 2;\nnAllow := 0;\nxGen := TRUE;\nrTime := rTime + TS;"},
+    {"name": "GenRelease", "entry": "rTime := 0.0;", "main": "nStep := 3;\nnAllow := MIN(1 + TRUNC_INT(MIN(rTime / C.power_stagger, 9.0)), LIMIT(0, nGenMax, 3));\nxGen := TRUE;\nrTime := rTime + TS;"},
+    {"name": "Generator", "entry": "rTime := 0.0;", "main": "nStep := 4;\nnAllow := LIMIT(0, nGenMax, 3);\nxGen := TRUE;\nrTime := rTime + TS;"}
+  ],
+  "body": [
+    {
+      "step": "Normal"
+    },
+    {
+      "transition": "NOT xMains"
+    },
+    {
+      "step": "NoSupply"
+    },
+    {
+      "alternative": [
+        [
+          {
+            "transition": "xMains"
+          },
+          {
+            "step": "Stabilise"
+          },
+          {
+            "alternative": [
+              [
+                {
+                  "transition": "NOT xMains"
+                },
+                {
+                  "jump": "NoSupply"
+                }
+              ],
+              [
+                {
+                  "transition": "rTime >= C.power_stable"
+                }
+              ]
+            ]
+          },
+          {
+            "step": "Release"
+          },
+          {
+            "alternative": [
+              [
+                {
+                  "transition": "NOT xMains"
+                },
+                {
+                  "jump": "NoSupply"
+                }
+              ],
+              [
+                {
+                  "transition": "nAllow >= 3"
+                },
+                {
+                  "jump": "Normal"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "transition": "NOT xMains AND xGenReady"
+          },
+          {
+            "step": "GenStabilise"
+          },
+          {
+            "alternative": [
+              [
+                {
+                  "transition": "xMains"
+                },
+                {
+                  "jump": "Stabilise"
+                }
+              ],
+              [
+                {
+                  "transition": "NOT xMains AND NOT xGenReady"
+                },
+                {
+                  "jump": "NoSupply"
+                }
+              ],
+              [
+                {
+                  "transition": "rTime >= C.power_stable"
+                }
+              ]
+            ]
+          },
+          {
+            "step": "GenRelease"
+          },
+          {
+            "alternative": [
+              [
+                {
+                  "transition": "xMains"
+                },
+                {
+                  "jump": "Stabilise"
+                }
+              ],
+              [
+                {
+                  "transition": "NOT xMains AND NOT xGenReady"
+                },
+                {
+                  "jump": "NoSupply"
+                }
+              ],
+              [
+                {
+                  "transition": "nAllow >= LIMIT(0, nGenMax, 3)"
+                }
+              ]
+            ]
+          },
+          {
+            "step": "Generator"
+          },
+          {
+            "alternative": [
+              [
+                {
+                  "transition": "xMains"
+                },
+                {
+                  "jump": "Stabilise"
+                }
+              ],
+              [
+                {
+                  "transition": "NOT xMains AND NOT xGenReady"
+                },
+                {
+                  "jump": "NoSupply"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# TwinCAT System 3.1.4026, 2026-12-27 01:56
+   program: pumpstn 06e00a31f9fc, DevLib 04394edad94d
+test_0_program                       0.0 s  PASS
+test_a_block                         1.1 s  PASS
+   before: overflow since 50001 s of the day, 5.2 m3
+   before: starts of pump 1 2 , hours 0.086
+test_before                          5.6 s  PASS
+3 of 3 passed
+# TwinCAT System 3.1.4026, 2026-12-27 01:56
+   program: pumpstn 06e00a31f9fc, DevLib 04394edad94d
+test_0_program                       0.0 s  PASS
+   cycles since the restart 948
+   after: day 5 , clock 50116 , overflow since 50001 s of the day, 5.3 m3
+   after: starts of pump 1 2 , hours 0.086
+test_after                           0.2 s  PASS
+test_block                           0.9 s  PASS
+test_reset                           1.0 s  PASS
+4 of 4 passed

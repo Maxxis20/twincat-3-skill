@@ -1,0 +1,72 @@
+{
+ "test": "P3",
+ "pass": true,
+ "model_s": 6071,
+ "when": "2026-12-27 01:49",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "stop at the trip",
+   "expected": "<= 2 s",
+   "got": 1.0,
+   "ok": true
+  },
+  {
+   "check": "another pump took over",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "still waiting 880 s after the protection closed",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "reset by itself",
+   "expected": "900 s +- 5 s",
+   "got": 901.0,
+   "ok": true
+  },
+  {
+   "check": "lockout after trip 2",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "lockout after trip 3",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "alarm: thermal lockout",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "available after the operator's reset",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "seal leak: a warning, the pump stays available",
+   "expected": [
+    true,
+    true,
+    false
+   ],
+   "got": [
+    true,
+    true,
+    false
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}

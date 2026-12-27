@@ -1,0 +1,76 @@
+{
+ "test": "Y20",
+ "pass": true,
+ "model_s": 207,
+ "when": "2026-12-27 01:50",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "mains, no cleaning: 0 into Pwr.nAllow",
+   "expected": 3,
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "mains, no cleaning: 1 into Pwr.nStep",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "mains, no cleaning: True into Pwr.xGen",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "mains, no cleaning: True into P1.Seq.xBusy",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "mains, no cleaning: 1 into P1.Seq.nStep",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "mains, no cleaning: 3 into Pd.nStep",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "-31 s into the time without the ready contact",
+   "expected": 0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "on the generator, one place: 3 into Pwr.nAllow",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "on the generator, one place: 0 into Pwr.nAllow",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "on the generator, one place: 0 into Pwr.nStep",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "on the generator, one place: False into Pwr.xGen",
+   "expected": true,
+   "got": true,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

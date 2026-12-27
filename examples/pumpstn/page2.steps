@@ -1,0 +1,39 @@
+# faults, alarms, telemetry cut. Before it: tc.sh ads <id> write MAIN.Clock.Warp=60
+# the plant's clock must move: after `MAIN.Cold` it waits for a test until MAIN.Clock.STEP is 0
+until 8 TcHmi.Controls.get('ClockText')?.getText().length>4
+js window.t0=TcHmi.Controls.get('ClockText').getText()
+until 5 TcHmi.Controls.get('ClockText').getText()!=window.t0
+click ToStation1OfDesktop
+until 10 TcHmi.Controls.get('Level').getText().indexOf('m')>0
+click HkTrip1
+click HkSeal2
+until 8 TcHmi.Controls.get('StP1').getText()=='Waiting'
+click GoP1
+until 5 TcHmi.Controls.get('Fp1.FpWait').getText().indexOf('Thermal reset')==0
+wait 1
+shot station1-trip.png
+click Fp1.bClose
+click HkTrip1
+click HkMainsFail
+until 10 TcHmi.Controls.get('State').getText()=='No supply'
+click HkLink
+wait 5
+click ToDesktopOfStation1
+until 15 TcHmi.Controls.get('Stale1').getText().indexOf('NO DATA')==0
+wait 1
+# the marks beside the level are those in force; the strip says when it does not show everything
+until 5 Math.abs(TcHmi.Controls.get('MarkHigh1').getTop()-(546-2.1*400/3))<1
+until 5 TcHmi.Controls.get('MoreAlarms').getVisibility()=='Visible'
+shot network-alarm.png
+click ToAlarmsOfDesktop
+until 5 TcHmi.Controls.get('AlText1').getText()!=''
+wait 1
+shot alarms.png
+click AckAll
+until 5 TcHmi.Controls.get('Unack').getText()=='0 not acknowledged'
+click ToStation1OfAlarms
+wait 1
+click HkLink
+click HkMainsFail
+click HkSeal2
+until 15 TcHmi.Controls.get('State').getText()!='No supply'

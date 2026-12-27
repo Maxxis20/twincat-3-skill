@@ -1,0 +1,44 @@
+{
+ "test": "Y5",
+ "pass": true,
+ "model_s": 147,
+ "when": "2026-12-27 01:50",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "limit 1, 3 s glitch of the transmitter just after a start: running at most",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "limit 1, level down and up inside the minimum run: running at most",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "limit 2, one pump in Man, a second start by hand 0 to 3 s after the start level: running at most",
+   "expected": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "got": [
+    2,
+    2,
+    2,
+    2
+   ],
+   "ok": true
+  },
+  {
+   "check": "limit 1, three starts by hand in one moment: running at most",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  }
+ ],
+ "notes": []
+}

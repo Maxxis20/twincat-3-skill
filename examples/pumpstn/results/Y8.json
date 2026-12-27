@@ -1,0 +1,138 @@
+{
+ "test": "Y8",
+ "pass": true,
+ "model_s": 239,
+ "when": "2026-12-27 01:52",
+ "program": "pumpstn 06e00a31f9fc, DevLib 04394edad94d",
+ "checks": [
+  {
+   "check": "dip 1 s, ready 5 s later: a pump runs again, alarms 4, 12, 20, 28, fault codes",
+   "expected": "<= 900 s, none, 0",
+   "got": [
+    60.0,
+    [],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "dip 2 s, ready 10 s later: a pump runs again, alarms 4, 12, 20, 28, fault codes",
+   "expected": "<= 900 s, none, 0",
+   "got": [
+    55.0,
+    [],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "contacts gone 1 s before the voltage, 60 s without, ready 20 s later: a pump runs again, alarms 4, 12, 20, 28, fault codes",
+   "expected": "<= 900 s, none, 0",
+   "got": [
+    45.0,
+    [],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "300 s without, ready at once: a pump runs again, alarms 4, 12, 20, 28, fault codes",
+   "expected": "<= 900 s, none, 0",
+   "got": [
+    65.0,
+    [],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "5 s not ready: that pump available, its fault",
+   "expected": [
+    false,
+    false
+   ],
+   "got": [
+    false,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "a real fault of the drive: fault after, alarm, another pump after",
+   "expected": "<= 20 s, True, <= 120 s",
+   "got": [
+    15.0,
+    true,
+    13.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "the contact is back: the fault goes",
+   "expected": "<= 200 s",
+   "got": 150.0,
+   "ok": true
+  },
+  {
+   "check": "contact gone for 10 s in every minute, 30 min: reported",
+   "expected": [
+    12
+   ],
+   "got": [
+    12
+   ],
+   "ok": true
+  },
+  {
+   "check": "three pumps lose their feedback for 4 s and no signal tells of the voltage: 300 s later pumps, alarms, fault codes",
+   "expected": [
+    3,
+    [],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "got": [
+    3,
+    [],
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   "ok": true
+  },
+  {
+   "check": "one pump alone loses it: its own fault, another one runs",
+   "expected": [
+    3,
+    1
+   ],
+   "got": [
+    3,
+    1
+   ],
+   "ok": true
+  }
+ ],
+ "notes": []
+}
