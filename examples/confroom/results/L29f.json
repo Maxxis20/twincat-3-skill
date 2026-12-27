@@ -2,8 +2,8 @@
  "test": "L29f",
  "what": "heating after a sensor fault, the room truly beyond the set value when the sensor heals, beside a second room on plain PI controllers",
  "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
- "when": "2026-12-27 12:59",
- "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "when": "2026-12-27 17:48",
+ "program": "confroom 6b9e5e4a1d0c, DevLib 04394edad94d, 8 rooms",
  "pass": true,
  "checks": [
   {

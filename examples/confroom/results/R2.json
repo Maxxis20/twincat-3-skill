@@ -2,8 +2,8 @@
  "test": "R2",
  "what": "somebody comes in: occupied, set values, airflow at the occupied minimum",
  "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
- "when": "2026-12-27 12:58",
- "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "when": "2026-12-27 17:47",
+ "program": "confroom 6b9e5e4a1d0c, DevLib 04394edad94d, 8 rooms",
  "pass": true,
  "checks": [
   {

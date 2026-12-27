@@ -1,0 +1,76 @@
+{
+ "test": "F14",
+ "what": "the alarm of a unit that does not run: one missing answer now and then does not start its 120 s again; no answer at all is no stopped unit",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 17:47",
+ "program": "confroom 6b9e5e4a1d0c, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "RunReq",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "Run",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "Run, the fan stands",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "alarm after 111 s",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "alarm after 127 s, three answers missing on the way",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "it stands now",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "no answer for 4 s: it stands",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "no answer for 7 s: it is gone",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "no answer for 207 s: none",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "F.Sum.fbStart.Q 3 s before the end of 120 s",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "F.Sum.fbStart.Q 3 s after it",
+   "expected": true,
+   "got": true,
+   "ok": true
+  }
+ ]
+}

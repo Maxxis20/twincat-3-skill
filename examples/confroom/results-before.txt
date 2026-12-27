@@ -1,0 +1,63 @@
+The tests L29k, L29m, L29n, L29o and F14 on the blocks BEFORE two changes in src/30_room.st: the wait after a start looks at the movement of the temperature, and a late sensor does not cost the load of the heating valve.
+src/30_room.st is that of the version before. In src/40_floor.st one number was changed on purpose for F14: the 5 s before a unit counts as not answering were set to 0 (fbNoRun, DLY), for the alarm itself was not changed in this round.
+L29m and F14 fail. L29n passes there too: in cooling the old wait was good enough for these two cases (0.08 and 0.19 K, limit 0.2 K). L29o has an upper limit only for the restless temperature, so it passes there with 15.5 s. L29k measures and has wide limits.
+
+program: confroom d85bb252df30, DevLib 04394edad94d, 8 rooms
+
+F14 FAILS, 2026-12-27 18:12: the alarm of a unit that does not run: one missing answer now and then does not start its 120 s again; no answer at all is no stopped unit
+  ok   RunReq | expected: True | got: true
+  ok   Run | expected: True | got: true
+  ok   Run, the fan stands | expected: False | got: false
+  ok   alarm after 111 s | expected: 0 | got: 0
+  FAIL alarm after 127 s, three answers missing on the way | expected: 1 | got: 0
+  FAIL it stands now | expected: True | got: false
+  FAIL no answer for 4 s: it stands | expected: True | got: false
+  ok   no answer for 7 s: it is gone | expected: False | got: false
+  ok   no answer for 207 s: none | expected: False | got: false
+  ok   F.Sum.fbStart.Q 3 s before the end of 120 s | expected: False | got: false
+  ok   F.Sum.fbStart.Q 3 s after it | expected: True | got: true
+
+L29o passes, 2026-12-27 18:13: the wait after a start: 15 s with a quiet temperature, 120 s at most with one that never stands still
+  ok   quiet: the controllers decide after, s | expected: 14.0 to 18.0 | got: 15.5
+  ok   up and down by 2 K every 5 s: the controllers decide after, s | expected: 14.0 to 125.0 | got: 15.5
+
+L29n passes, 2026-12-27 18:13: what the start of the program covers, cooling: a sensor wrong for 10 s or wrong once after 14 s; beside a second room that did not restart
+  ok   reads 27 degC for the first 10 s: room short of its set value, more than with the plain PI, K | expected: -0.5 to 0.2 | got: 0.075422
+  ok   reads 27 degC for the first 10 s: room beyond its set value in the whole time, more than the plain PI, K | expected: -5.0 to 0.5 | got: -0.0013556
+  ok   reads 27 degC for the first 10 s: beyond it again after it first asked, K | expected: 0.0 to 0.50136 | got: 0.0
+  ok   reads 27 degC for the first 10 s: the room asked again, so that was counted | expected: True | got: true
+  ok   reads 27 degC once, 14 s after the start: room short of its set value, more than with the plain PI, K | expected: -0.5 to 0.2 | got: 0.18905
+  ok   reads 27 degC once, 14 s after the start: room beyond its set value in the whole time, more than the plain PI, K | expected: -5.0 to 0.5 | got: -0.0013392
+  ok   reads 27 degC once, 14 s after the start: beyond it again after it first asked, K | expected: 0.0 to 0.50134 | got: 0.0
+  ok   reads 27 degC once, 14 s after the start: the room asked again, so that was counted | expected: True | got: true
+  ok   both valves open, latched | expected: False | got: false
+
+L29k passes, 2026-12-27 18:13: what the wait after a start does not cover, heating: a sensor wrong for longer than the wait, wrong just before its end, or away for 90 s; beside a second room that did not restart
+  ok   reads 0 degC for the first 20 s: room short of its set value, K (a known weakness, not a target) | expected: 0.0 to 9.0 | got: 8.132
+  ok   reads 0 degC for the first 20 s: room beyond its set value in the whole time, more than the plain PI, K | expected: -5.0 to 0.5 | got: -0.0019853
+  ok   reads 0 degC for the first 20 s: beyond it again after it first asked, K | expected: 0.0 to 0.50199 | got: 0.0
+  ok   reads 0 degC for the first 20 s: the room asked again, so that was counted | expected: True | got: true
+  ok   reads 0 degC once, 14 s after the start: room short of its set value, K (a known weakness, not a target) | expected: 0.0 to 2.0 | got: 1.4274
+  ok   reads 0 degC once, 14 s after the start: room beyond its set value in the whole time, more than the plain PI, K | expected: -5.0 to 0.5 | got: -0.0019824
+  ok   reads 0 degC once, 14 s after the start: beyond it again after it first asked, K | expected: 0.0 to 0.50198 | got: 0.0
+  ok   reads 0 degC once, 14 s after the start: the room asked again, so that was counted | expected: True | got: true
+  ok   no signal for the first 90 s: room short of its set value, K (a known weakness, not a target) | expected: 0.0 to 1.5 | got: 1.1678
+  ok   no signal for the first 90 s: room beyond its set value in the whole time, more than the plain PI, K | expected: -5.0 to 0.5 | got: -0.0019818
+  ok   no signal for the first 90 s: beyond it again after it first asked, K | expected: 0.0 to 0.50198 | got: 0.0
+  ok   no signal for the first 90 s: the room asked again, so that was counted | expected: True | got: true
+  ok   both valves open, latched | expected: False | got: false
+
+L29m FAILS, 2026-12-27 18:14: what the start of the program covers, heating: a sensor wrong for 10 s or wrong once after 14 s; one that comes up after 90 s; beside a second room that did not restart
+  FAIL reads 0 degC for the first 10 s: room short of its set value, more than with the plain PI, K | expected: -0.5 to 0.2 | got: 0.69099
+  ok   reads 0 degC for the first 10 s: room beyond its set value in the whole time, more than the plain PI, K | expected: -5.0 to 0.5 | got: -0.0013667
+  ok   reads 0 degC for the first 10 s: beyond it again after it first asked, K | expected: 0.0 to 0.50198 | got: 0.0
+  ok   reads 0 degC for the first 10 s: the room asked again, so that was counted | expected: True | got: true
+  FAIL reads 0 degC once, 14 s after the start: room short of its set value, more than with the plain PI, K | expected: -0.5 to 0.2 | got: 1.4263
+  ok   reads 0 degC once, 14 s after the start: room beyond its set value in the whole time, more than the plain PI, K | expected: -5.0 to 0.5 | got: -0.0019824
+  ok   reads 0 degC once, 14 s after the start: beyond it again after it first asked, K | expected: 0.0 to 0.50198 | got: 0.0
+  ok   reads 0 degC once, 14 s after the start: the room asked again, so that was counted | expected: True | got: true
+  FAIL no signal for the first 90 s: room short of its set value, more than with the plain PI, K | expected: -0.5 to 0.2 | got: 0.87853
+  ok   no signal for the first 90 s: room beyond its set value in the whole time, more than the plain PI, K | expected: -5.0 to 0.5 | got: -0.022096
+  ok   no signal for the first 90 s: beyond it again after it first asked, K | expected: 0.0 to 0.5221 | got: 0.0
+  ok   no signal for the first 90 s: the room asked again, so that was counted | expected: True | got: true
+  ok   both valves open, latched | expected: False | got: false

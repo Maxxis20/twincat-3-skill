@@ -161,7 +161,7 @@ END_FUNCTION_BLOCK
 
 PROGRAM MAIN
 VAR
-    Source : STRING(80) := 'confroom d85bb252df30, DevLib 04394edad94d, 8 rooms'; // checksums of the sources: every test record names them
+    Source : STRING(80) := 'confroom 6b9e5e4a1d0c, DevLib 04394edad94d, 8 rooms'; // checksums of the sources: every test record names them
     Clock : FB_TIME;
     Svc : FB_TIMESVC;
     Clk : FB_CLOCK;

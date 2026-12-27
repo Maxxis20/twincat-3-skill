@@ -1,10 +1,10 @@
 == before the restart (restart_1.py)
-# TwinCAT System 3.1.4026, 2026-12-27 12:27
-   program: confroom d85bb252df30, DevLib 04394edad94d, 8 rooms
+# TwinCAT System 3.1.4026, 2026-12-27 17:52
+   program: confroom 6b9e5e4a1d0c, DevLib 04394edad94d, 8 rooms
 test_0_program                       0.0 s  PASS
-   points of the trend 7 , age of the forced mode of CR107 400 s
+   points of the trend 6 , age of the forced mode of CR107 486 s
    CR102 heats: 100.0 %
-   CR108 heats: 60.4 % at 20.8 degC
+   CR108 heats: 59.5 % at 19.6 degC
    stopped, MAIN.Floor.CR101.Op.HOcc = nan
    stopped, MAIN.Floor.CR103.Cfg.PirOff = inf
    stopped, MAIN.Floor.CR104.HvPid.Kp = nan
@@ -15,53 +15,55 @@ test_before                         13.4 s  PASS
 2 of 2 passed
 
 == after it (restart_2.py)
-# TwinCAT System 3.1.4026, 2026-12-27 12:28
-   program: confroom d85bb252df30, DevLib 04394edad94d, 8 rooms
+# TwinCAT System 3.1.4026, 2026-12-27 17:53
+   program: confroom 6b9e5e4a1d0c, DevLib 04394edad94d, 8 rooms
 test_0_program                       0.0 s  PASS
-   CR101 counts as occupied for 877 s more
-   pressure set value 80.0 , points of the trend 8 , age of the forced mode 455 s
+   CR101 counts as occupied for 876 s more
+   pressure set value 80.0 , points of the trend 8 , age of the forced mode 536 s
    CR101: heating 0.0 %, cooling 0.0 %
    CR102: heating 0.0 %, cooling 0.0 %
    CR103: heating 0.0 %, cooling 0.0 %
-   CR104: heating 100.0 %, cooling 0.0 %
+   CR104: heating 0.0 %, cooling 0.0 %
    CR105: heating 0.0 %, cooling 0.0 %
    CR106: heating 35.0 %, cooling 0.0 %
    CR107: heating 0.0 %, cooling 0.0 %
-   CR108: heating 60.8 %, cooling 0.0 %
-   CR108 heats after the start with 80.9 % at 20.5 degC, set value 22
+   CR108: heating 59.5 %, cooling 0.0 %
+   CR108 heats after the start with 78.1 % at 20.5 degC, set value 22
    CR102, 20.1 degC, between 19 and 26: valve 0.0 %, 200 s later 0.0 %
    CR103, 20.1 degC, between 19 and 26: valve 0.0 %, 200 s later 0.0 %
+   CR104, 20.1 degC, between 19 and 26: valve 0.0 %, 200 s later 0.0 %
+   CR105, 20.1 degC, between 20 and 27: valve 0.0 %, 200 s later 0.0 %
+   CR107, 20.1 degC, between 19 and 26: valve 0.0 %, 200 s later 0.0 %
+test_after                          22.6 s  PASS
+2 of 2 passed
+
+== with the ninth room (restart_2.py)
+# TwinCAT System 3.1.4026, 2026-12-27 18:00
+   program: confroom 6b9e5e4a1d0c, DevLib 04394edad94d, 9 rooms
+test_0_program                       0.0 s  PASS
+   CR101 counts as occupied for 317 s more
+   pressure set value 78.0 , points of the trend 12 , age of the forced mode 1096 s
+   CR101: heating 0.0 %, cooling 0.0 %
+   CR102: heating 0.0 %, cooling 0.0 %
+   CR103: heating 0.0 %, cooling 0.0 %
+   CR104: heating 0.0 %, cooling 0.0 %
+   CR105: heating 0.0 %, cooling 0.0 %
+   CR106: heating 35.0 %, cooling 0.0 %
+   CR107: heating 0.0 %, cooling 0.0 %
+   CR108: heating 92.6 %, cooling 0.0 %
+   CR108 heats after the start with 100.0 % at 20.7 degC, set value 22
+   CR102, 20.1 degC, between 19 and 26: valve 0.0 %, 200 s later 0.0 %
+   CR103, 20.1 degC, between 19 and 26: valve 0.0 %, 200 s later 0.0 %
+   CR104, 20.1 degC, between 19 and 26: valve 0.0 %, 200 s later 0.0 %
    CR105, 20.1 degC, between 20 and 27: valve 0.0 %, 200 s later 0.0 %
    CR107, 20.1 degC, between 19 and 26: valve 0.0 %, 200 s later 0.0 %
 test_after                          22.5 s  PASS
 2 of 2 passed
 
-== with the ninth room (restart_2.py)
-# TwinCAT System 3.1.4026, 2026-12-27 12:33
-   program: confroom d85bb252df30, DevLib 04394edad94d, 9 rooms
-test_0_program                       0.0 s  PASS
-   CR101 counts as occupied for 366 s more
-   pressure set value 78.0 , points of the trend 11 , age of the forced mode 966 s
-   CR101: heating 0.0 %, cooling 0.0 %
-   CR102: heating 0.0 %, cooling 0.0 %
-   CR103: heating 0.0 %, cooling 0.0 %
-   CR104: heating 100.0 %, cooling 0.0 %
-   CR105: heating 0.0 %, cooling 0.0 %
-   CR106: heating 35.0 %, cooling 0.0 %
-   CR107: heating 0.0 %, cooling 0.0 %
-   CR108: heating 94.0 %, cooling 0.0 %
-   CR108 heats after the start with 100.0 % at 20.7 degC, set value 22
-   CR102, 20.0 degC, between 19 and 26: valve 0.0 %, 200 s later 0.0 %
-   CR103, 20.0 degC, between 19 and 26: valve 0.0 %, 200 s later 0.0 %
-   CR105, 20.0 degC, between 20 and 27: valve 0.0 %, 200 s later 0.0 %
-   CR107, 20.0 degC, between 19 and 26: valve 0.0 %, 200 s later 0.0 %
-test_after                          22.5 s  PASS
-2 of 2 passed
-
 == the ninth room (ninth_test.py)
-# TwinCAT System 3.1.4026, 2026-12-27 12:34
-   program: confroom d85bb252df30, DevLib 04394edad94d, 9 rooms
+# TwinCAT System 3.1.4026, 2026-12-27 18:00
+   program: confroom 6b9e5e4a1d0c, DevLib 04394edad94d, 9 rooms
 test_0_program                       0.0 s  PASS
-   the other rooms [20.18, 19.92, 19.92, 20.7, 19.92, 20.22, 19.92, 20.68]
+   the other rooms [20.19, 19.94, 19.94, 19.94, 19.94, 20.23, 19.94, 20.67]
 test_ninth                          46.1 s  PASS
 2 of 2 passed

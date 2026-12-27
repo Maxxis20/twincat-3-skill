@@ -124,7 +124,10 @@ VAR
     rCLet : REAL;
     fbStart : FB_DLY;
     fbUp : FB_DLY;
-    xUp : BOOL; // the temperature has been good for SETTLE since the start: the controllers may decide
+    fbUpEnd : FB_DLY;
+    rUpRef : REAL; // temperature from which the next move counts
+    xMove : BOOL;
+    xUp : BOOL; // the temperature has been good and quiet for SETTLE since the start: the controllers may decide
     fbStop : FB_DLY; // samples that are missing for longer than MISS
     fbNoQ : FB_DLY;
     fbNoP : FB_DLY;
@@ -148,7 +151,9 @@ VAR
 END_VAR
 VAR CONSTANT
     IDLE : REAL := 120.0; // s without demand before a valve controller lets go of its integral
-    SETTLE : REAL := 15.0; // s with a good temperature after a start before a controller takes its integral from it: the filter of 2 s has forgotten the first reading
+    QUIET : REAL := 0.2; // K: a filtered temperature that goes further than this within SETTLE is still on its way
+    UPMAX : REAL := 120.0; // s with a good temperature after which the controllers decide, quiet or not
+    SETTLE : REAL := 15.0; // s with a good and quiet temperature after a start before a controller takes its integral from it: the filter of 2 s has forgotten the first reading
     MISS : REAL := 5.0; // s: a sample that is missing for a shorter time starts no delay again
     REST : REAL := 150.0; // s after a start in which the sensors come up and the guard lets go: the outputs kept over the restart stay
 END_VAR
@@ -336,15 +341,22 @@ xGuard := (xGuard AND NOT fbDewOff.Q) OR fbDewOn.Q OR SnT.Bad OR SnH.Bad OR (NOT
 // Let go by the hand, a fault or a restart without demand, the valve shuts at once, but its load is not forgotten: the first demand starts from
 // where the valve was (rHLet), less what the integral would have lost since then. A plain PI does not integrate while its output is at 0, so the
 // value wears off only while it is larger than the P part. IDLE does not end it. After normal running there is nothing to keep: with no demand for that long the valve itself was at 0.
-// After a start both controllers track their value until xUp: one wrong first reading would set the filter, and with it the integral.
+// After a start both controllers track their value until xUp: one wrong first reading would set the filter, and with it the integral. A temperature that
+// still moves starts these 15 s again, for 120 s at most. A sensor that stands still at a wrong value for longer than 15 s is believed.
 // IDLE counts only while the controller decides, not during a fault.
 fbStart(X := TRUE, DLY := REST, TS := TS);
 IF NOT xInit THEN
     rHLet := LIMIT(0.0, F_Num(HvPid.OpOut, 0.0), 100.0);
     rCLet := LIMIT(0.0, F_Num(CvPid.OpOut, 0.0), 100.0);
 END_IF
-fbUp(X := NOT SnT.Bad AND NOT SnT.Wait, DLY := SETTLE, TS := TS);
-xUp := xUp OR fbUp.Q;
+F_Fix(ADR(rUpRef), 0.0, 50.0, SnT.V);
+xMove := ABS(SnT.V - rUpRef) > QUIET;
+IF xMove THEN
+    rUpRef := SnT.V;
+END_IF
+fbUp(X := NOT SnT.Bad AND NOT SnT.Wait AND NOT xMove, DLY := SETTLE, TS := TS);
+fbUpEnd(X := NOT SnT.Bad AND NOT SnT.Wait, DLY := UPMAX, TS := TS);
+xUp := xUp OR fbUp.Q OR fbUpEnd.Q;
 xHDem := SnT.V < rSpH;
 xCDem := SnT.V > rSpC;
 xCAsk := xCMan AND F_Num(CvPid.OpOut, 0.0) > 0.5;
@@ -380,7 +392,7 @@ IF xTrk AND NOT xHMan AND NOT SnT.Bad AND NOT xCForce THEN // let go, no demand 
     IF xUp AND NOT xHDem AND rHLet > rP2 THEN
         rHLet := LIMIT(0.0, rHLet - rP2 * TS / MAX(F_Num(HvPid.Ti, 1.0), 1.0), 100.0);
     END_IF
-ELSIF xHMan OR NOT SnT.Wait THEN
+ELSIF xHMan OR xUp THEN // before that the fault position of a late sensor does not replace the load kept over the restart
     rHLet := Hv;
 END_IF
 

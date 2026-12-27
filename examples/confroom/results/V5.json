@@ -2,14 +2,14 @@
  "test": "V5",
  "what": "condensation guard: dew point against the chilled water, 60 s on and off, fails to the safe side, no wind-up",
  "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
- "when": "2026-12-27 13:01",
- "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "when": "2026-12-27 17:50",
+ "program": "confroom 6b9e5e4a1d0c, DevLib 04394edad94d, 8 rooms",
  "pass": true,
  "checks": [
   {
    "check": "cooling",
    "expected": "20.0 to 100.0",
-   "got": 66.9,
+   "got": 66.881,
    "ok": true
   },
   {

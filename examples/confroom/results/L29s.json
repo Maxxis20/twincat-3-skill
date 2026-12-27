@@ -2,8 +2,8 @@
  "test": "L29s",
  "what": "a restart of the program with cooling at work, beside a second room on plain PI controllers that did not restart",
  "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
- "when": "2026-12-27 13:00",
- "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "when": "2026-12-27 17:48",
+ "program": "confroom 6b9e5e4a1d0c, DevLib 04394edad94d, 8 rooms",
  "pass": true,
  "checks": [
   {
@@ -15,19 +15,19 @@
   {
    "check": "cooling: room short of its set value, more than with the plain PI, K",
    "expected": "-0.5 to 0.6",
-   "got": 0.02826,
+   "got": 0.028258,
    "ok": true
   },
   {
    "check": "cooling: room beyond its set value in the whole time, more than the plain PI, K",
    "expected": "-5.0 to 0.5",
-   "got": 0.0065278,
+   "got": 0.0065323,
    "ok": true
   },
   {
    "check": "cooling: beyond it again after it first asked, K",
    "expected": "0.0 to 0.50136",
-   "got": 0.0078899,
+   "got": 0.0078944,
    "ok": true
   },
   {
@@ -45,7 +45,7 @@
   {
    "check": "cooling, 0.3 K beyond the set value: room short of its set value, more than with the plain PI, K",
    "expected": "-0.5 to 0.6",
-   "got": 0.237,
+   "got": 0.23694,
    "ok": true
   },
   {
@@ -75,19 +75,19 @@
   {
    "check": "first reading 27 degC: room short of its set value, more than with the plain PI, K",
    "expected": "-0.5 to 0.6",
-   "got": 0.013683,
+   "got": 0.012634,
    "ok": true
   },
   {
    "check": "first reading 27 degC: room beyond its set value in the whole time, more than the plain PI, K",
    "expected": "-5.0 to 0.5",
-   "got": 0.00222,
+   "got": 0.0050689,
    "ok": true
   },
   {
    "check": "first reading 27 degC: beyond it again after it first asked, K",
    "expected": "0.0 to 0.50136",
-   "got": 0.0035831,
+   "got": 0.006432,
    "ok": true
   },
   {
@@ -147,10 +147,10 @@
   "cooling, 0.3 K beyond the set value: valve against the plain PI, from and to, %, + = too open": "-33, +4",
   "cooling, 0.3 K beyond the set value: minutes more than 5 % too closed, too open": "3, 0",
   "first reading 27 degC: valve before, %": 40.779,
-  "first reading 27 degC: room short of its set value, plain PI, K": "0.02, 0.00",
-  "first reading 27 degC: room beyond its set value in the whole time, plain PI, K": "0.00, 0.00",
-  "first reading 27 degC: beyond it again after it first asked, plain PI, K": "0.00, 0.00",
-  "first reading 27 degC: valve against the plain PI, from and to, %, + = too open": "-0, +0",
+  "first reading 27 degC: room short of its set value, plain PI, K": "0.01, 0.00",
+  "first reading 27 degC: room beyond its set value in the whole time, plain PI, K": "0.01, 0.00",
+  "first reading 27 degC: beyond it again after it first asked, plain PI, K": "0.01, 0.00",
+  "first reading 27 degC: valve against the plain PI, from and to, %, + = too open": "-0, +1",
   "first reading 27 degC: minutes more than 5 % too closed, too open": "0, 0",
   "first reading 50 degC: valve before, %": 40.779,
   "first reading 50 degC: room short of its set value, plain PI, K": "0.15, 0.00",

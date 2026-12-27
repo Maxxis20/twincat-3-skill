@@ -1,0 +1,108 @@
+{
+ "test": "L29m",
+ "what": "what the start of the program covers, heating: a sensor wrong for 10 s or wrong once after 14 s; one that comes up after 90 s; beside a second room that did not restart",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 17:50",
+ "program": "confroom 6b9e5e4a1d0c, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "reads 0 degC for the first 10 s: room short of its set value, more than with the plain PI, K",
+   "expected": "-0.5 to 0.2",
+   "got": 0.02576,
+   "ok": true
+  },
+  {
+   "check": "reads 0 degC for the first 10 s: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": 0.00060487,
+   "ok": true
+  },
+  {
+   "check": "reads 0 degC for the first 10 s: beyond it again after it first asked, K",
+   "expected": "0.0 to 0.50198",
+   "got": 0.0025847,
+   "ok": true
+  },
+  {
+   "check": "reads 0 degC for the first 10 s: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "reads 0 degC once, 14 s after the start: room short of its set value, more than with the plain PI, K",
+   "expected": "-0.5 to 0.2",
+   "got": 0.033227,
+   "ok": true
+  },
+  {
+   "check": "reads 0 degC once, 14 s after the start: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": 0.00081457,
+   "ok": true
+  },
+  {
+   "check": "reads 0 degC once, 14 s after the start: beyond it again after it first asked, K",
+   "expected": "0.0 to 0.50198",
+   "got": 0.002797,
+   "ok": true
+  },
+  {
+   "check": "reads 0 degC once, 14 s after the start: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "no signal for the first 90 s: room short of its set value, more than with the plain PI, K",
+   "expected": "-0.5 to 0.2",
+   "got": 0.016419,
+   "ok": true
+  },
+  {
+   "check": "no signal for the first 90 s: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": -0.0042517,
+   "ok": true
+  },
+  {
+   "check": "no signal for the first 90 s: beyond it again after it first asked, K",
+   "expected": "0.0 to 0.5221",
+   "got": 0.017844,
+   "ok": true
+  },
+  {
+   "check": "no signal for the first 90 s: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "both valves open, latched",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ],
+ "notes": {
+  "reads 0 degC for the first 10 s: valve before, %": 79.316,
+  "reads 0 degC for the first 10 s: room short of its set value, plain PI, K": "0.03, 0.00",
+  "reads 0 degC for the first 10 s: room beyond its set value in the whole time, plain PI, K": "0.00, 0.00",
+  "reads 0 degC for the first 10 s: beyond it again after it first asked, plain PI, K": "0.00, 0.00",
+  "reads 0 degC for the first 10 s: valve against the plain PI, from and to, %, + = too open": "-0, +0",
+  "reads 0 degC for the first 10 s: minutes more than 5 % too closed, too open": "0, 0",
+  "reads 0 degC once, 14 s after the start: valve before, %": 79.316,
+  "reads 0 degC once, 14 s after the start: room short of its set value, plain PI, K": "0.03, 0.00",
+  "reads 0 degC once, 14 s after the start: room beyond its set value in the whole time, plain PI, K": "0.00, 0.00",
+  "reads 0 degC once, 14 s after the start: beyond it again after it first asked, plain PI, K": "0.00, 0.00",
+  "reads 0 degC once, 14 s after the start: valve against the plain PI, from and to, %, + = too open": "-0, +1",
+  "reads 0 degC once, 14 s after the start: minutes more than 5 % too closed, too open": "0, 0",
+  "no signal for the first 90 s: valve before, %": 79.316,
+  "no signal for the first 90 s: room short of its set value, plain PI, K": "0.31, 0.29",
+  "no signal for the first 90 s: room beyond its set value in the whole time, plain PI, K": "0.02, 0.02",
+  "no signal for the first 90 s: beyond it again after it first asked, plain PI, K": "0.02, 0.02",
+  "no signal for the first 90 s: valve against the plain PI, from and to, %, + = too open": "-1, +0",
+  "no signal for the first 90 s: minutes more than 5 % too closed, too open": "0, 0"
+ }
+}

@@ -95,6 +95,13 @@ class Bench:
         self.run(2 * tol)
         self.check(f"{n} {tol:g} s after it", self.h(n), want)
 
+    def delay_of(self, n, secs, tol=3.0):
+        """the same for any BOOL of the rig"""
+        self.run(secs - tol)
+        self.check(f"{n} {tol:g} s before the end of {secs:g} s", self.get(n), False)
+        self.run(2 * tol)
+        self.check(f"{n} {tol:g} s after it", self.get(n), True)
+
     def keep(self, every=1):
         n = self.tr("N")
         a = [self.tr(x)[:n:every] for x in ("aTmp", "aHv", "aCv", "aQ", "aCO2")]
@@ -441,6 +448,12 @@ class Twin(Bench):
             else:
                 self.put(pid + ".OpOut", v); self.put(pid + ".OpMode", 1)
 
+    def hand_plain(self, v):
+        """the plain room only; None = automatic"""
+        if v is not None:
+            self.put(f"Pl{self.side}.OpOut", v)
+        self.put(f"Pl{self.side}.OpMode", 2 if v is None else 1)
+
     def move(self, off):
         """a heater (or a cooler) of 2 kW until the room really stands off K beyond the set value"""
         self.both("Gain", 2000.0 * self.sg)
@@ -588,10 +601,11 @@ def test_3_L29i(p):
 
 
 def price(p, name, lane, side, oa, wrong):
-    """known weakness, its size for the README: the wait of 15 s after a start does not cover a sensor that is wrong for longer, wrong just before the end, or away for longer than 60 s"""
+    """known weakness, its size for the README: the wait after a start does not cover a sensor that is wrong for longer than 15 s, and in cooling one that is away for longer than 60 s; beside it the cases that it covers"""
     rows, notes = [], {}
     for title, secs, most in ((f"reads {wrong:g} degC for the first 20 s", 20.0, 9.0 if side == "H" else 2.5), (f"reads {wrong:g} degC once, 14 s after the start", 0.5, 2.0), ("no signal for the first 90 s", 90.0, 1.5)):
-        b = Twin(p, name, lane, f"what the wait after a start does not cover, {'heating' if side == 'H' else 'cooling'}: a sensor wrong for longer than the wait, wrong just before its end, or away for 90 s; beside a second room that did not restart", side, oa)
+        b = Twin(p, name, lane, "what the wait after a start does not cover, " + ("heating: a sensor wrong for longer than the wait; with it two cases that it covers, wrong just before its end and away for 90 s" if side == "H" else
+                 "cooling: a sensor wrong for longer than the wait or away for 90 s; with it a case that it covers, wrong just before its end") + "; beside a second room that did not restart", side, oa)
         bad, good = (dict(ErrT=1), dict(ErrT=0)) if secs == 90.0 else (dict(FixT=wrong), dict(FixT=-999.0))
         if secs != 0.5:
             b.sim(**bad)
@@ -604,7 +618,7 @@ def price(p, name, lane, side, oa, wrong):
         notes.update({f"{title}: {k}": v for k, v in w.note().items()})
         rows.append((title, w, most))
     for title, w, most in rows:
-        b.check(f"{title}: room short of its set value, K (a known weakness, not a target)", w.short, 0.0, most)
+        b.check(f"{title}: room short of its set value, K" + ("" if "14 s after" in title or (side == "H" and "90 s" in title) else " (a known weakness, not a target)"), w.short, 0.0, most)
         beyond(b, title, w)
     b.check("both valves open, latched", b.get("A.BothOpen"), False)
     b.notes.update(notes)
@@ -617,6 +631,57 @@ def test_4_L29k(p):
 
 def test_5_L29l(p):
     price(p, "L29l", 5, "C", 28.0, 27.0)
+
+
+def start(p, name, lane, side, oa, wrong):
+    """what the start covers: the 15 s begin again while the temperature moves, and a late sensor costs the time without heat, not the load of the valve.
+    The limit, fixed before the first run: 0.2 K shorter than the plain room, a little more than the worst restart with one wrong first reading (0.15 K, L29s)"""
+    rows, notes = [], {}
+    cases = [(f"reads {wrong:g} degC for the first 10 s", 10.0), (f"reads {wrong:g} degC once, 14 s after the start", 0.5)]
+    if side == "H":
+        cases.append(("no signal for the first 90 s", 90.0))
+    for title, secs in cases:
+        b = Twin(p, name, lane, f"what the start of the program covers, {'heating' if side == 'H' else 'cooling'}: a sensor wrong for 10 s or wrong once after 14 s" + ("; one that comes up after 90 s" if side == "H" else "") + "; beside a second room that did not restart", side, oa)
+        b.put("Warm", True); p.wait(b.base + ".Warm", False, 10)
+        if secs == 90.0:                                       # the plain valve goes the same way by hand: shut while the sensor may still come up, then the fault position; then it gets its load back
+            b.sim(ErrT=1); b.hand_plain(0.0); b.run(60); b.hand_plain(b.get("A.Cfg.HvFault")); b.run(30); b.sim(ErrT=0); b.hand_plain(b.v); b.run(1); b.hand_plain(None)
+        else:
+            if secs == 0.5:
+                b.run(14)
+            b.sim(FixT=wrong); b.run(secs); b.sim(FixT=-999.0)
+        w = b.watch()
+        notes[f"{title}: valve before, %"] = b.v
+        notes.update({f"{title}: {k}": v for k, v in w.note().items()})
+        rows.append((title, w))
+    for title, w in rows:
+        b.check(f"{title}: room short of its set value, more than with the plain PI, K", w.short - w.pshort, -0.5, 0.2)
+        beyond(b, title, w)
+    b.check("both valves open, latched", b.get("A.BothOpen"), False)
+    b.notes.update(notes)
+    b.done()
+
+
+def test_4_L29m(p):
+    start(p, "L29m", 4, "H", 0.0, 0.0)
+
+
+def test_5_L29n(p):
+    start(p, "L29n", 5, "C", 28.0, 27.0)
+
+
+def test_6_L29o(p):
+    """the wait after a start has an end"""
+    b = Bench(p, "L29o", 6, "the wait after a start: 15 s with a quiet temperature, 120 s at most with one that never stands still", FixT=20.0)
+    b.op(ModeOvr=1)
+    for title, move, lo, hi in (("quiet", False, 14.0, 18.0), ("up and down by 2 K every 5 s", True, 14.0, 125.0)):
+        b.sim(FixT=20.0); b.put("Warm", True); p.wait(b.base + ".Warm", False, 10)
+        s = 0.0
+        while not b.get("A.xUp") and s < 300.0:
+            if move and s % 5 == 0:
+                b.sim(FixT=20.0 if s % 10 else 22.0)
+            b.run(0.5); s += 0.5
+        b.check(f"{title}: the controllers decide after, s", s, lo, hi)
+    b.done()
 
 
 def test_6_L31c(p):
@@ -1428,6 +1493,31 @@ def test_A_F13(p):
     b.done()
 
 
+def test_A_F14(p):
+    b = Floor(p, "F14", 1, "the alarm of a unit that does not run: one missing answer now and then does not start its 120 s again; no answer at all is no stopped unit", CR103=4)
+    b.run(600)
+    st = lambda: [b.get(f"F.Sum.Alm.Line{i}.Text") for i in range(1, 7)].count("Air requested, unit does not run")
+    b.sc("RunReq", True); b.sc("Run", True)
+    b.put("Sim.Ahu.Fail", True); b.run(2)
+    b.sc("Run", False, when="the fan stands")
+    for _ in range(3):
+        b.run(28); b.put("Sim.Ahu.LinkOff", True); b.run(0.5); b.put("Sim.Ahu.LinkOff", False)
+    b.run(23.5); b.run(0.5)                                    # the list is drawn once in a PLC cycle
+    b.check("alarm after 111 s", st(), 0)
+    b.run(15.5); b.run(0.5)
+    b.check("alarm after 127 s, three answers missing on the way", st(), 1)
+    b.check("it stands now", b.get("F.Sum.fbStart.Q"), True)
+    b.put("Sim.Ahu.LinkOff", True); b.run(4)
+    b.check("no answer for 4 s: it stands", b.get("F.Sum.fbStart.Q"), True)
+    b.run(3)
+    b.check("no answer for 7 s: it is gone", b.get("F.Sum.fbStart.Q"), False)
+    b.run(200)
+    b.check("no answer for 207 s: none", b.get("F.Sum.fbStart.Q"), False)
+    b.put("Sim.Ahu.LinkOff", False)
+    b.delay_of("F.Sum.fbStart.Q", 120.0)
+    b.done()
+
+
 def test_A_F11(p):
     b = Floor(p, "F11", 1, "week and holidays are edited in a copy: nothing changes before Apply, and an entry that cannot be is refused")
     b.put("F.Sum.WeekGet", True)
@@ -1617,7 +1707,7 @@ def test_B_Z11(p):
 # ------------------------------------------------------------------------------------------------ A4d: what a client writes past the inputs
 ROOM_L = ["rOvrAge", "rStab", "rAhu", "SnT.rAge", "SnT.rFlat", "SnC.rAge", "SnH.rFlat", "fbTrend.rAcc", "fbTrend.tLast", "fbDewOn.ET", "fbTemp.ET", "fbVav.ET", "fbLink.ET",
           "fbRogue.ET", "HvPid.rI", "HvPid.rD", "HvPid.rSp", "HvPid.rSimX", "CvPid.rI", "CvPid.rSp"]
-ROOM_R = ["rHLet", "rCLet", "rHold", "Hv", "Cv", "rP", "H.Q", "H.Damper", "H.TSup", "H.T", "QSp", "SnT.V", "SnT.rRef", "SnT.rStart", "SnT.Lo", "SnT.Hi", "SnT.LimH", "SnT.A.Pv", "SnT.A.BadLo", "SnT.A.FiltT",
+ROOM_R = ["rHLet", "rCLet", "rUpRef", "rHold", "Hv", "Cv", "rP", "H.Q", "H.Damper", "H.TSup", "H.T", "QSp", "SnT.V", "SnT.rRef", "SnT.rStart", "SnT.Lo", "SnT.Hi", "SnT.LimH", "SnT.A.Pv", "SnT.A.BadLo", "SnT.A.FiltT",
           "SnC.V", "SnC.Hi", "SnC.A.Pv", "SnH.V", "SnH.Hi", "SnH.A.Pv", "fbTrend.aTmp[3]", "fbTrend.aH[3]", "fbTrend.aC[3]", "fbOp.aOld[2]", "fbOp.aOld[39]", "fbCfg.aOld[1]",
           "HvPid.Out", "HvPid.Sp", "HvPid.PvUsed", "HvPid.OpOut", "HvPid.OutHi", "HvPid.PvLo", "HvPid.Kp", "CvPid.Out", "CvPid.OutLo", "CvPid.Ti"]
 FLOOR_L = ["F.Sum.fbClk.ET", "F.Sum.fbStart.ET", "F.Sum.PReset.fbRun.ET", "Clk.Utc", "Sim.Ahu.P", "Sim.Ahu.TSup", "Sim.Ahu.rN", "Sim.Ahu.PIC01.rI", "Sim.Ahu.fbFb.ET", "Sim.CR101.Q", "Sim.CR108.Q", "Clock.rAcc", "Clock.MT", "Clock.RunTo"]

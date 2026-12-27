@@ -5,7 +5,7 @@ rooms: averages, an air handling unit that supplies them, a duct pressure reset,
 rooms. The rooms and all numbers are in `rooms.json`. The valve controllers, sensor checks and the supply fan come from the device library
 [devlib](../devlib/README.md). The task was a written specification; [PROMPT.md](PROMPT.md) says it in a user's words.
 
-**Proven** on build 4026.29, on the user-mode runtime with plant models: 69 of 69 tests (`results.txt`, `results/`), 3 of 3 with full cycles (`results-slow.txt`; the first
+**Proven** on build 4026.29, on the user-mode runtime with plant models: 73 of 73 tests (`results.txt`, `results/`), 3 of 3 with full cycles (`results-slow.txt`; the first
 one only names the program), a TwinCAT restart with numbers that are no numbers in its retained data, a ninth room added with one input from outside (`results-restart.txt`), and the pages operated by mouse
 (`results-page.txt`). No I/O modules, no real rooms.
 
@@ -33,6 +33,7 @@ More: [CR107](img/room-CR107.png), [CR105 with a faulted sensor](img/room-CR105-
 | `src/50_model.st` | plant models: a room; the air handling unit with its duct |
 | `src/70_rigs.st` | **tests only**: six separate copies of a room, three of the floor |
 | `confroom_tests.py`, `results.py` | the tests; one result file for each |
+| `results-before.txt` | the tests L29k, L29m to L29o and F14 on the blocks before the wait looked at the movement: L29m and F14 fail there, the other three pass |
 | `slow_tests.py` | writes and presses while many passes fill the cycle; not at the same time as the others |
 | `restart_1.py`, `restart_2.py`, `ninth_test.py` | before and after a restart; the ninth room |
 | `page_room.py`, `page.py`, `page_styles.py` | the pop-up, the floor page, the three styles side by side |
@@ -77,7 +78,7 @@ $T hmi page.py <AMS NetId> && $T test <AMS NetId> prep_floor.py && $T hmi-shot i
   52 % too closed against the plain PI, for 119 min by more than 5 %, and never too open. The room falls to 19.3 °C at a set value of 21; a second room on plain PI controllers, with the same heat, to 20.2 °C. Other loads give other numbers.
 - **One missing feedback is not believed either.** The duct pressure controller follows the command of the fan, not its running feedback; with the feedback one missing call left the fan 41 % off (lab run on the old form; L31b is the test of this one).
   One missing sample is no stop and no repair: the 5 minutes of the pressure reset and after a start of the unit, the 5 minutes of the airflow alarm itself, the 30 minutes of a rogue zone, the delay of the link alarm and that of "supply fan does not start" start again only
-  when the signal is missing for 5 s, and a dead link is good again only after 5 s of good samples (F13, S5; the alarm of the supply fan has no test of its own for this). A wrong sample inside the range does start the delay of the airflow alarm again.
+  when the signal is missing for 5 s, and a dead link is good again only after 5 s of good samples (F13, S5; F14 for the alarm of the supply fan). A wrong sample inside the range does start the delay of the airflow alarm again.
 - **Sensor fault**: bad status, silent for 90 s, out of range or no number, for 5 s. The controllers keep the last good value meanwhile. Then heating
   30 %, cooling shut; for CO2 or humidity a fixed airflow. **An outage of more than 5 s costs the load of the valve**: the fault position takes its place, and the integral has to find the old value again. After 10 s without a signal the room falls
   1.1 K short in heating (valve up to 50 % too closed, 14 min by more than 5 %, then 10 min a little more than 5 % too open) and 0.9 K in cooling (41 % too closed, 11 min); 60 s cost about the same (L31c). After a start a sensor has a minute to come up: no alarm, the page says "waits", a valve without a good reading stays shut.
@@ -132,11 +133,15 @@ A value a little out of its range (damper 100.3 %, airflow -1 l/s) is a zero err
   The list is not kept over a restart: alarms still on come back as new.
 - **Supply fan fault**: stays until "Reset supply fan" on the page.
 - **After a restart** set values, forced modes with their age, hand positions, the 15 min hold and run-on, the pressure set value and the trends are back. **The valves go on from their load**: the last output of each controller is kept over the restart. The controllers hold it
-  until the temperature has been good for 15 s, and only then go on from it: the first reading sets the filter, and a wrong one (0 °C with a good status) would set the integral. A valve with demand is open from the first pass; without a good reading it stays shut for the first minute, and
+  until the temperature has been good and quiet for 15 s, and only then go on from it (a filtered temperature that moves by more than 0.2 K starts the 15 s again, for 120 s at most; L29o): the first reading sets the filter, and a wrong one (0 °C with a good status) would set the integral. A valve with demand is open from the first pass; without a good reading it stays shut for the first minute, and
   cooling also while the condensation guard is on. The room falls short by 0.03 K at most, also with a first reading of 0, 11 or 18 °C (heating) or 27 °C (cooling), 0.15 K when cooling reads 50 °C, and 0.4 K when it stood 0.3 K beyond its
   set value (L29r, L29s); without the hold a first reading of 0 °C cost 7.2 K (lab run on the old block, no record shipped).
-  **What the 15 s do not cover** (L29k, L29l): the filter needs the last 10 s of them to forget a wrong reading. A first reading of 0 °C for 5 s costs 0.1 K, for 8 s 0.3 K, for 10 s 0.7 K, for 12 s 1.9 K (lab run, no record shipped). For 20 s: the room 8.1 K short, the valve 80 % too closed; calculated offline 11 °C cost 5.3 K and 18 °C 1.9 K. 27 °C for 20 s in cooling: 1.8 K short.
-  One reading of 0 °C 14 s after the start: 1.4 K short. **A sensor that is not good within about 55 s of the start** is a sensor fault: heating goes to 30 %, cooling shuts, and the kept load is lost. Away for 90 s: 1.2 K short in heating, 1.1 K in cooling, as after any sensor fault. **After a long stop it is the load of the last day**: 79 % from a day of 0 °C, started at 16 and 20 °C outdoors, takes
+  A reading of 0 °C for the first 10 s, or once 14 s after the start, costs 0.03 K; 27 °C in cooling the same (L29m, L29n). Before the wait looked at the movement it was 0.7 and 1.4 K in heating (`results-before.txt`).
+  **What the wait does not cover** (L29k, L29l): a sensor that stands still at a wrong value for longer than 15 s, or moves by less than 0.2 K in 15 s, is believed. 0 °C for the first 20 s: the room 8.1 K short, the valve 80 % too closed; calculated offline 11 °C cost 5.3 K and 18 °C 1.9 K. 27 °C for 20 s in cooling: 1.8 K short.
+  A reading that starts at 0 °C and creeps up by 0.19 K in 15 s: 4.1 K short, one that starts 3 K too low: 1.6 K (a reader's model of the block, not run on the PLC).
+  The records L29k and L29l still name cases as "not covered" that are covered now (wrong once after 14 s; in heating away for 90 s): their wording is older than the repair, their numbers are of the present blocks.
+  **A sensor that is not good within about 55 s of the start** is a sensor fault. Heating goes to 30 % and keeps its load: away for 90 s it is 0.3 K short, as a plain valve that is led the same way by hand (before: 1.2 K). **In cooling the load is lost** then, 1.1 K short, as after any sensor fault: the condensation guard lets go only a minute after the
+  sensors are good, and the kept load of the cooling valve is held for 150 s after the start. **After a long stop it is the load of the last day**: 79 % from a day of 0 °C, started at 16 and 20 °C outdoors, takes
   the room 1.1 and 1.4 K beyond its set value (L29i); the plain PI beside it does the same. **The first start, from empty memory**, heats by the integral alone, without a step: from 15 to 20.8 °C in 66 min at 0 °C outdoors and
   57 min at 12 °C (L29i), 8 and 25 min later than a plain PI (calculated offline). A trend whose newest point is more than
   10 min old starts anew: its points carry no time of their own.
@@ -229,11 +234,14 @@ delay of 15 min is 15 min of the room at any speed, and nothing is shortened for
 | L29r, L29s | a restart of the program with heating and with cooling at work, also with a wrong first reading; beside a second room that did not restart | 57 | pass |
 | L29i | a start with the load of a colder day; a first start from empty memory | 4 | pass |
 | L30 | inputs of the library's blocks that the room does not use, written once by a client: back in the next pass | 1 | pass |
-| L29k, L29l | known weakness, its size: after a start a sensor that is wrong for 20 s, wrong once after 14 s, or away for 90 s; heating and cooling | 26 | pass |
+| L29m, L29n | after a start a sensor that is wrong for 10 s or wrong once after 14 s, heating and cooling; away for 90 s, heating: at most 0.2 K shorter than a plain PI | 22 | pass |
+| L29o | the wait after a start ends after 15 s with a quiet temperature, after 120 s with one that never stands still | 2 | pass |
+| L29k, L29l | known weakness, its size: after a start a sensor that is wrong for 20 s, or in cooling away for 90 s; with the cases that are repaired beside them | 26 | pass |
 | L31 | the temperature signal gone, out of range or no number for one call and for 2 s: the valve as the plain PI has it; for 10 s: a fault | 19 | pass |
 | L31b | the running feedback of the fan missing in one call, beside a run without that | 3 | pass |
 | L31c | the temperature signal missing for 10 s and 60 s: what it costs, beside a second room with a good signal | 20 | pass |
 | F13 | the unit's pressure controller set to cascade by a client; one missing sample of its running feedback, pressure or link, also during the delay of the airflow alarm | 12 | pass |
+| F14 | "Air requested, unit does not run": comes after 120 s also when single answers are missing on the way; a unit that does not answer at all is no stopped one | 11 | pass |
 | S5 | one missing sample now and then: airflow alarm, rogue zone and link alarm still come; one good sample does not end a dead link | 9 | pass |
 | G1, G4, GF | what a thrown-away number costs, and its sign on the page | 30 | pass |
 
@@ -252,7 +260,7 @@ repair (lab runs, no record shipped). FL8 stopped the PLC in its first run: the 
 - **Known property of the library's controller, not repaired yet: the start without a bump takes its integral from one reading.** When a valve controller is let go (by hand to automatic, a sensor heals, demand after a pause), it sets
   the integral so that the output stays where it is, from the reading of that one call. A wrong reading of the usual size is softened by the sensor's filter (2 s), but not enough: measured here beside the same room, valve at 79 %, hand
   taken away while the temperature reads 10 K too low for 0.5 s: 51 % too closed after 30 s, more than 5 % off for 25 min in all, the last time 35 min after, room 1.1 K too cold. Too low for 2 s: 79 % too closed, 49 min in all, the last time 53 min after, 2.5 K too cold. Too high by 3 or 10 K: at most 1.6 % too open. (Lab run, no record
-  shipped.) At a start of the program the room block waits 15 s, which covers a first reading that is wrong for up to about 5 s, not a longer one (L29r, L29s; sizes above, L29k, L29l). A wrong reading at any other moment is gone within seconds (L29). The repair comes with the library.
+  shipped.) At a start of the program the room block waits until the temperature has been quiet for 15 s, which covers a wrong reading of 10 s (tested), not one that stands still for longer than 15 s (L29m, L29n; sizes above, L29k, L29l). A wrong reading at any other moment is gone within seconds (L29). The repair comes with the library.
 - **Known property of the room block, not repaired yet: the start after a pause takes one reading.** When a changed set value brings demand for a valve that nobody asked for (somebody comes in: 19 to 21 °C), the valve starts with its P part,
   gain x (set value - temperature), worked out in `src/30_room.st` (`rTrk`) from the reading of that one pass; the library's controller then takes its integral from the next one, see above. Measured beside the same room without the wrong
   reading, 1 K of demand, wrong from that pass on, heating and cooling (lab run, no record shipped):
