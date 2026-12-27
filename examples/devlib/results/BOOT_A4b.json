@@ -1,5 +1,5 @@
 {
- "run": "TwinCAT System 3.1.4026, 2026-12-26 23:23",
+ "run": "TwinCAT System 3.1.4026, 2026-12-27 05:17",
  "library": "DevLib 1.0, sources sha256 04394edad94d",
  "stimulus": "TA2 has a wire break from the first call after the start of the PLC, TM4 in Auto is interlocked on its Bad; healed, broken again",
  "samples": [],

@@ -1,5 +1,5 @@
 {
- "run": "TwinCAT System 3.1.4026, 2026-12-26 23:23",
+ "run": "TwinCAT System 3.1.4026, 2026-12-27 05:17",
  "library": "DevLib 1.0, sources sha256 04394edad94d",
  "stimulus": "every parameter of the motor that cannot work is shown",
  "samples": [],

@@ -1,0 +1,134 @@
+{
+ "test": "C20",
+ "what": "step number and end marks of the chart written from outside, at rest, in the relay and at a result",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:38",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "a test: step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "at rest, step 1 written: move of the output, %; step; lock",
+   "expected": [
+    true,
+    0,
+    0
+   ],
+   "got": [
+    true,
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "at rest, step 2 written: move of the output, %; step; lock",
+   "expected": [
+    true,
+    0,
+    0
+   ],
+   "got": [
+    true,
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "at rest, step 3 written: move of the output, %; step; lock",
+   "expected": [
+    true,
+    0,
+    0
+   ],
+   "got": [
+    true,
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "at rest, step 4 written: move of the output, %; step; lock",
+   "expected": [
+    true,
+    0,
+    0
+   ],
+   "got": [
+    true,
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "at rest, step 9 written: move of the output, %; step; lock",
+   "expected": [
+    true,
+    0,
+    0
+   ],
+   "got": [
+    true,
+    0,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "in the relay, Seq.xDone written: no result of the last test: step, new result",
+   "expected": [
+    3,
+    false
+   ],
+   "got": [
+    3,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "Seq.xDone: the test goes on: step, Ku as ever",
+   "expected": [
+    4,
+    true
+   ],
+   "got": [
+    4,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "in the relay, Seq.Relay.Done written: no result of the last test: step, new result",
+   "expected": [
+    3,
+    false
+   ],
+   "got": [
+    3,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "Seq.Relay.Done: the test goes on: step, Ku as ever",
+   "expected": [
+    4,
+    true
+   ],
+   "got": [
+    4,
+    true
+   ],
+   "ok": true
+  }
+ ]
+}

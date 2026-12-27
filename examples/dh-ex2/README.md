@@ -6,6 +6,17 @@ the same time in one task, each with its own simulated plant, and must give the 
 **Proven** on build 4026.29, on the user-mode runtime: `dh_tests.py` passed 16 of 16 (`results.txt`), and the page was operated with the mouse
 by script (`page.steps`, `page-tapping.steps`, `results-page.txt`). No I/O modules, no real plant.
 
+**Known fault, not repaired yet: one bad temperature sample.** When `TE1` or `TE2A` is out of range (-20 to 120 degC) for a single call, `xEn1` or `xEn2` goes FALSE at once, and `FB_PI` shuts the valve and clears its integral. The
+controller then starts from nothing. It is the same in all three languages. Measured in the PLC on this program, in real time, one controller against another one without the bad sample:
+
+| One call out of range | Valve off by up to | More than 1 % off for | Temperature off by up to |
+|---|---|---|---|
+| heating, `TE2A` | 23.5 % | 215 s | 4.5 K |
+| hot water, `TE1`, 10 l/min tapped | 61 % | 97 s | 13 K |
+| hot water, nothing tapped | 5.6 % | 2 s | 2.1 K |
+
+(Lab run, no record shipped.) Before you use this controller on a plant: give `FB_PI` the last good value while a sensor is out of range, and let `TE1_FAULT` and `TE2A_FAULT` come only when that has lasted some seconds.
+
 Prompt to reproduce: [PROMPT.md](PROMPT.md)
 
 **The same task by a fresh agent**, one run, 2026-12-26: an AI agent (Claude Opus 5.6) that had only the task, the description of operation and this skill (commit e675b84, without examples)

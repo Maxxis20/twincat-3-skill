@@ -1,5 +1,5 @@
 {
- "run": "TwinCAT System 3.1.4026, 2026-12-26 23:23",
+ "run": "TwinCAT System 3.1.4026, 2026-12-27 05:17",
  "library": "DevLib 1.0, sources sha256 04394edad94d",
  "stimulus": "a finite number far out in the D part, and in the measurement it compares with: never more than a jump of the measurement over its whole span gives",
  "samples": [],
@@ -85,8 +85,8 @@
    "check": "rXOld 1E11: 12 s later the output is back",
    "ok": true,
    "seen": {
-    "Out": 39.71286392211914,
-    "rD": -0.2871348007205999
+    "Out": 39.73896789550781,
+    "rD": -0.26103163701872717
    }
   }
  ],

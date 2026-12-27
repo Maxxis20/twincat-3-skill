@@ -1,0 +1,22 @@
+{
+ "test": "X20",
+ "what": "cycles that differ are not counted as alike; a negative Ti is not 'no I'",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:36",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "Ti typed -5: the least one, s",
+   "expected": 5.0,
+   "got": 5.0,
+   "ok": true
+  },
+  {
+   "check": "most cycles shown as alike",
+   "expected": "0 to 2",
+   "got": 1,
+   "ok": true
+  }
+ ]
+}

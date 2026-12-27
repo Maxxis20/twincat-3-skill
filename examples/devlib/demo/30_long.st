@@ -186,9 +186,12 @@ VAR
     nJump : INT := 150; // the call with the jump
     nWrite : INT; // before this call rWrite goes into the LREAL nOff bytes behind the start of A, as a client would do it; 0 = never
     nOff : UDINT;
+    nOff2 : UDINT; // > 0: rWrite goes there too, in the same moment
     rWrite : LREAL;
     xByte : BOOL; // one byte instead, a BOOL: xWrite
     xWrite : BOOL;
+    xReal : BOOL; // a REAL of 4 bytes instead: rWrite4
+    rWrite4 : REAL;
     nDone : UDINT; // writes done, so that the test sees that they were
     rMax : LREAL; // largest difference of the two outputs, in any call
     rEnd : LREAL; // the same from Td after the jump on, ten times the time of the D filter
@@ -203,6 +206,7 @@ VAR_TEMP
     rDiff : LREAL;
     pW : POINTER TO LREAL;
     pX : POINTER TO BOOL;
+    pR : POINTER TO REAL;
 END_VAR
 IF xGo THEN
     rMax := 0.0;
@@ -217,9 +221,16 @@ IF xGo THEN
             IF xByte THEN
                 pX := ADR(A) + nOff;
                 pX^ := xWrite;
+            ELSIF xReal THEN
+                pR := ADR(A) + nOff;
+                pR^ := rWrite4;
             ELSE
                 pW := ADR(A) + nOff;
                 pW^ := rWrite;
+                IF nOff2 > 0 AND nOff2 <= SIZEOF(A) - 8 THEN
+                    pW := ADR(A) + nOff2;
+                    pW^ := rWrite;
+                END_IF
             END_IF
         END_IF
         rPv := 50.0 + rErr + SEL(i = nJump, 0.0, rJump);

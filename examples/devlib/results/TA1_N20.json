@@ -1,5 +1,5 @@
 {
- "run": "TwinCAT System 3.1.4026, 2026-12-26 23:23",
+ "run": "TwinCAT System 3.1.4026, 2026-12-27 05:17",
  "library": "DevLib 1.0, sources sha256 04394edad94d",
  "stimulus": "a limit parked far away: 1E11 stays, 1E30 is no number for this library, so the last good one is in force again and is shown",
  "samples": [],

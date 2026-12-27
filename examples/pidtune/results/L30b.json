@@ -1,0 +1,22 @@
+{
+ "test": "L30b",
+ "what": "the inputs of the binding that nobody uses: the span written from outside, then the proposed gain typed",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:35",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "those that kept it",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "gain 2.19 % per % typed: proportional band, K",
+   "expected": "45.5 to 45.8",
+   "got": 45.662,
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+# TwinCAT System 3.1.4026, 2026-12-27 05:35
+--- 1
+test_1_T1                            1.9 s  PASS
+test_1_T2                            1.0 s  PASS
+test_1_T3                            8.6 s  PASS
+test_1_T11                           2.0 s  PASS
+4 of 4 passed
+--- 2
+test_2_T4                            3.5 s  PASS
+test_2_T5                            3.6 s  PASS
+test_2_X9                            3.5 s  PASS
+test_2_X14                           4.1 s  PASS
+test_2_X15                           2.2 s  PASS
+5 of 5 passed
+--- 3
+test_3_T6                            3.3 s  PASS
+test_3_T12a                          5.5 s  PASS
+test_3_T12b                          2.0 s  PASS
+test_3_X16                           4.9 s  PASS
+test_3_X17                           7.9 s  PASS
+5 of 5 passed
+--- 4
+test_4_T7                            6.1 s  PASS
+test_4_T8                            1.8 s  PASS
+test_4_T9                            8.3 s  PASS
+test_4_T10                           4.1 s  PASS
+test_4_X18                           0.3 s  PASS
+test_4_X19                           0.4 s  PASS
+test_4_X22                           5.6 s  PASS
+7 of 7 passed
+--- 5
+test_5_X2                            4.1 s  PASS
+test_5_X3                            3.9 s  PASS
+test_5_X4                            4.4 s  PASS
+test_5_X6                           22.1 s  PASS
+test_5_X7                            2.7 s  PASS
+test_5_G17                         150.1 s  PASS
+test_5_X24                          16.7 s  PASS
+7 of 7 passed
+--- 6
+test_6_X1                            7.3 s  PASS
+test_6_X5                            1.1 s  PASS
+test_6_X10                           1.9 s  PASS
+test_6_X11                           4.4 s  PASS
+test_6_X20                          23.6 s  PASS
+test_6_G17b                         19.2 s  PASS
+test_6_G17e                          1.5 s  PASS
+7 of 7 passed
+--- 8
+test_8_X21                           4.4 s  PASS
+test_8_X23                           0.5 s  PASS
+test_8_G17d                         12.4 s  PASS
+test_8_T14                           2.8 s  PASS
+test_8_X13                           2.8 s  PASS
+test_8_L30b                          0.2 s  PASS
+6 of 6 passed
+--- 7
+test_7_T13a                          6.0 s  PASS
+test_7_T13                          19.3 s  PASS
+2 of 2 passed
+--- 9
+test_9_L28                          69.0 s  PASS
+test_9_L30                           0.8 s  PASS
+test_9_L30c                          2.7 s  PASS
+test_9_S6                            0.4 s  PASS
+test_9_S1                            6.9 s  PASS
+test_9_S2                           96.7 s  PASS
+test_9_C20                          13.6 s  PASS
+7 of 7 passed
+50 of 50 passed, 9 lanes

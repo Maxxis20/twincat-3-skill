@@ -1,0 +1,22 @@
+{
+ "test": "X15",
+ "what": "output limit narrowed in the test: no result from a relay that was cut",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:35",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "last step",
+   "expected": 9,
+   "got": 9,
+   "ok": true
+  },
+  {
+   "check": "reason",
+   "expected": 9,
+   "got": 9,
+   "ok": true
+  }
+ ]
+}

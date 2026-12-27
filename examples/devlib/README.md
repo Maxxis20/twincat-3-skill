@@ -4,7 +4,7 @@
 a tank with a feed pump, an outlet valve, a level measurement and a level controller. The operator page has one faceplate per type, shared
 by all devices of that type, and two styles.
 
-**Proven** on build 4026.29, on the user-mode runtime with a simulated plant: 71 of 71 tests (`results.txt`, `results/`), 7 of 7 with a cycle
+**Proven** on build 4026.29, on the user-mode runtime with a simulated plant: 73 of 73 tests (`results.txt`, `results/`), 7 of 7 with a cycle
 filled with 10 000 calls of each block (`results-long.txt`), a TwinCAT restart (`results-restart.txt`), and the page operated with the mouse by
 script in both styles (`results-page.txt`). Every result names the runtime, the date and the library with a checksum of its sources. No I/O
 modules, no real plant.
@@ -28,7 +28,7 @@ Prompt to reproduce: [PROMPT.md](PROMPT.md). Pins as built, with defaults: [PINS
 | `gen.py` | writes `demo/20_main.st` (instances, wiring, alarm list) and `PINS.md` |
 | `demo/10_plant.st` | the simulated tank with switches for faults, the alarm list |
 | `devlib_tests.py`, `results.py` | the tests, about four minutes; one result file for each test, `results/<lane>_<test>.json` |
-| `demo/30_long.st`, `long_tests.py` | the blocks in a cycle full of calls: writes inside a block, slow times; six tests, about five minutes. Only text as result |
+| `demo/30_long.st`, `long_tests.py` | the blocks in a cycle full of calls: writes inside a block, slow times; seven tests, about five minutes. Only text as result |
 | `restart_1.py`, `restart_2.py` | before and after a restart of TwinCAT, on the same project `devdemo` |
 | `page.py`, `page.steps`, `page2.steps` | the page in two styles, and its tests by mouse |
 
@@ -70,7 +70,7 @@ $T hmi-shot img/end1.png 1600x900 page.steps && $T hmi-shot img/end2.png 1600x90
   table below (tests N6 to N11, each with NaN, infinity and 3E38).
 
 - **A client can write in the middle of a cycle**, between two lines of a block, into outputs as well as inputs. So each input pin is read once in a call, what was read is checked, and only that copy is used; each output is
-  worked out in a variable that no client reaches (`VAR_TEMP` has no ADS symbol) and written last. The outputs that hold a state (latches, limit states, counters) are read once at the head of the next call: what a client writes there counts, see the table. Tests: 7684 NaN writes into all REAL pins, inputs and outputs, in the middle of the calls: the PLC runs (N21);
+  worked out in a variable that no client reaches (`VAR_TEMP` has no ADS symbol) and written last. The outputs that hold a state (latches, limit states, counters) are read once at the head of the next call: what a client writes there counts, see the table. Tests: 7548 NaN writes into all REAL pins, inputs and outputs, in the middle of the calls: the PLC runs (N21);
   in 3.47 million calls none moved the output or the measurement (N23). `Sim` switched in the middle of a call never closes the contactor without a counted start (N26). An operator value is written back only while the pin still holds
   what the block took; what is left of that race are the few instructions between this check and the write. N25 sends mode and output by hand in one request while Auto writes the same pin: with a block that runs without a pause 5 of 54 285 requests lost the value, and the output stayed where Auto had it. At one call every 10 ms that is about one in ten million; the operator sees the old value and enters it again.
   What stays open is a write into the memory **inside** a block; the table below lists the worst that each can do. Let clients write set values and buttons only. What **your** program takes from an output pin, a client can have
@@ -104,8 +104,9 @@ pull it in: output wrong by up to 50 % for the time of `Ti`. And a jump of the m
 | `aAge` | written old: starts beyond the limit; written 0: no start for one window; negative counts as 0 (M13) |
 | timers (`ET`) | that alarm or fault comes at once, or one delay later; written again and again: never |
 | `fbTs.xInit`, `fbTs.tOld`, where the block measures its time | written again and again: all time of the block stands still (no supervision, no integral, no ramp, no filter), or runs up to 1 s in every call |
-| one of the three copies of the integral, `rI`, `rIOld`, `rIOld2` | nothing, with any number and at any moment: the two that agree are right (P9, P16) |
-| two of the three, the same number in one request | the output jumps, inside `OutLo` to `OutHi`, and comes back with `Ti`; a number far out, or `Ti` 0: it stays there until Manual and back |
+| one of the three copies of the integral, `rI`, `rIOld`, `rIOld2` | nothing, with any number and at any moment: the two that agree are right (P9, P16). The same with a value that is no number, NaN, an infinity or one beyond the range of the guard, also in `Out`, `OpOut` and the block's copy of the output (P17) |
+| two of the three in one request, both without a number: NaN, an infinity, or beyond the range of the guard (1.1E12) | nothing: such a copy has no vote, and the good one alone is kept. 288 pairs in the three combinations, free, at a limit, and at a limit with a jump (P18). 252 of them can show the fault; the other 36, no error and no jump, only check that a loop at rest stays at rest. A control build without the rule was up to 100 % off (lab run, no record shipped) |
+| two of the three, the same number inside that range in one request | the output jumps, inside `OutLo` to `OutHi`, and comes back with `Ti`; a number far out, or `Ti` 0: it stays there until Manual and back |
 | two of the three, two different numbers | the integral is worked out again from the last output. At rest: no jump. During a kick of the D part with the output at a limit: wrong by up to the full range, for the time of `Ti` |
 | D part `rD`, and the measurement it compares with, `rXOld` | the output jumps, inside `OutLo` to `OutHi`, at most as after a jump of the measurement over ten spans, and comes back with `Td` / 10: at `Kp` 2 within 1.2 `Td`. What is beyond that is thrown away; only the D action of that moment is lost (P12) |
 | one of the three `xPidOld`, `xPidOld2`, `xPidOld3` (in control in the call before) | nothing (P16); two of them FALSE in one request: as two different numbers in the integral |

@@ -1,5 +1,5 @@
 {
- "run": "TwinCAT System 3.1.4026, 2026-12-26 23:23",
+ "run": "TwinCAT System 3.1.4026, 2026-12-27 05:17",
  "library": "DevLib 1.0, sources sha256 04394edad94d",
  "stimulus": "numbers far out, just outside and inside the range written into the integral, with an I part and without: the output goes on from where it was",
  "samples": [],
@@ -17,7 +17,7 @@
    "check": "Ti 120, 1e+11 into rI: the output stays",
    "ok": true,
    "seen": {
-    "Out": 40.02333450317383,
+    "Out": 40.02000045776367,
     "rI": 36.02333333333331
    }
   },
@@ -34,8 +34,8 @@
    "check": "Ti 120, 4000 into rI: the output stays",
    "ok": true,
    "seen": {
-    "Out": 40.02333450317383,
-    "rI": 36.02333333333331
+    "Out": 40.02000045776367,
+    "rI": 36.01999999999998
    }
   },
   {
@@ -51,8 +51,8 @@
    "check": "Ti 120, 130 into rI: the output stays",
    "ok": true,
    "seen": {
-    "Out": 40.02333450317383,
-    "rI": 36.02333333333331
+    "Out": 40.02000045776367,
+    "rI": 36.01999999999998
    }
   },
   {
@@ -153,8 +153,8 @@
    "check": "Ti 120, 130 into its copy: the output stays",
    "ok": true,
    "seen": {
-    "Out": 40.02000045776367,
-    "rI": 36.01999999999998
+    "Out": 40.02333450317383,
+    "rI": 36.02333333333331
    }
   },
   {

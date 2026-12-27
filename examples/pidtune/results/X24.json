@@ -1,0 +1,28 @@
+{
+ "test": "X24",
+ "what": "the cycle counter of the relay test set below 0 or far too high: the PLC runs on, the test ends",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:38",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "the PLC runs",
+   "expected": 5,
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "tests that did not end",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "a test afterwards: step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  }
+ ]
+}

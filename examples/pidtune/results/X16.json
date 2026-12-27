@@ -1,0 +1,46 @@
+{
+ "test": "X16",
+ "what": "a refused start: its text goes, and it does not cost the result",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:35",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "start while it runs",
+   "expected": 17,
+   "got": 17,
+   "ok": true
+  },
+  {
+   "check": "last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "no old refusal at the result",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "start of the next test refused",
+   "expected": 16,
+   "got": 16,
+   "ok": true
+  },
+  {
+   "check": "the result is still there: step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "Apply and Start in one pass: Apply counts, Kp",
+   "expected": "2.09 to 2.092",
+   "got": 2.091,
+   "ok": true
+  }
+ ]
+}

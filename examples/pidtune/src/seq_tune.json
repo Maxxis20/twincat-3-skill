@@ -1,0 +1,150 @@
+{
+  "comment": "The steps of a tuning test. FB_TUNE around it decides about aborts and refusals and drives the output. The outputs are set in every call from the active step, not only when it starts: a client can write them.",
+  "pou": "SEQ_Tune",
+  "type": "functionBlock",
+  "vars": "VAR_INPUT\n    xStart : BOOL;\n    xClose : BOOL; // result or abort seen: back to idle\n    nAbort : INT; // reason, 0 = none\n    nRefuse : INT; // why a start is not possible now, 0 = it is\n    X : ST_TuneIn;\n    Par : ST_TunePar;\n    TS : REAL; // s\nEND_VAR\nVAR_OUTPUT\n    nStep : INT; // 0 idle, 1 check, 2 settle, 3 relay, 4 result, 9 aborted\n    rTime : LREAL; // s in the step\n    nRef : INT; // the refusal found in the step Check\n    nFail : INT; // abort reason found by the measurement\n    xDone : BOOL; // a result\n    Settle : FB_SETTLE;\n    Relay : FB_RELAY;\nEND_VAR",
+  "steps": [
+    {
+      "name": "Idle",
+      "initial": true,
+      "entry": "nStep := 0;\nrTime := 0.0;",
+      "main": "nStep := 0;"
+    },
+    {
+      "name": "Check",
+      "entry": "nStep := 1;\nrTime := 0.0;\nnRef := nRefuse;\nnFail := 0;\nxDone := FALSE;\nSettle(RST := TRUE, X := X, Par := Par, TS := TS);\nRelay(RST := TRUE, E := X.E, Hz := 1.0, Dz := 1.0, TS := TS);",
+      "main": "nStep := 1;"
+    },
+    {
+      "name": "Steady",
+      "entry": "nStep := 2;\nrTime := 0.0;",
+      "main": "nStep := 2;\nrTime := rTime + TS;\nSettle(RST := FALSE, X := X, Par := Par, TS := TS);\nnFail := Settle.Fail;\nxDone := FALSE;"
+    },
+    {
+      "name": "Swing",
+      "entry": "nStep := 3;\nrTime := 0.0;\nRelay(RST := TRUE, E := X.E, Hz := Settle.Hz, Dz := Settle.Dz, TS := TS);",
+      "main": "nStep := 3;\nrTime := rTime + TS;\nIF nAbort = 0 AND NOT xDone AND nFail = 0 THEN\n    Relay(RST := FALSE, E := X.E, Hz := Settle.Hz, Dz := Settle.Dz, TS := TS);\n    nFail := Relay.Fail;\n    xDone := Relay.Done;\nEND_IF\nxDone := xDone AND Relay.Ku > 0.0 AND Relay.Tu > 0.0; // written from outside: there is no result"
+    },
+    {
+      "name": "Result",
+      "entry": "nStep := 4;\nrTime := 0.0;",
+      "main": "nStep := 4;\nrTime := rTime + TS;"
+    },
+    {
+      "name": "Aborted",
+      "entry": "nStep := 9;\nrTime := 0.0;",
+      "main": "nStep := 9;\nrTime := rTime + TS;"
+    }
+  ],
+  "body": [
+    {
+      "step": "Idle"
+    },
+    {
+      "transition": "xStart"
+    },
+    {
+      "step": "Check"
+    },
+    {
+      "alternative": [
+        [
+          {
+            "transition": "nRef <> 0"
+          },
+          {
+            "jump": "Idle"
+          }
+        ],
+        [
+          {
+            "transition": "nRef = 0"
+          }
+        ]
+      ]
+    },
+    {
+      "step": "Steady"
+    },
+    {
+      "alternative": [
+        [
+          {
+            "transition": "nAbort <> 0 OR nFail <> 0"
+          },
+          {
+            "jump": "Aborted"
+          }
+        ],
+        [
+          {
+            "transition": "Settle.Done"
+          }
+        ]
+      ]
+    },
+    {
+      "step": "Swing"
+    },
+    {
+      "alternative": [
+        [
+          {
+            "transition": "nAbort <> 0 OR nFail <> 0"
+          },
+          {
+            "step": "Aborted"
+          },
+          {
+            "alternative": [
+              [
+                {
+                  "transition": "xStart"
+                },
+                {
+                  "jump": "Check"
+                }
+              ],
+              [
+                {
+                  "transition": "xClose"
+                },
+                {
+                  "jump": "Idle"
+                }
+              ]
+            ]
+          }
+        ],
+        [
+          {
+            "transition": "xDone"
+          },
+          {
+            "step": "Result"
+          },
+          {
+            "alternative": [
+              [
+                {
+                  "transition": "xStart"
+                },
+                {
+                  "jump": "Check"
+                }
+              ],
+              [
+                {
+                  "transition": "xClose"
+                },
+                {
+                  "jump": "Idle"
+                }
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+ "test": "X19",
+ "what": "noise of +-2.4 %, band 2 % made wider: refused before the valve moves",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:35",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "last step",
+   "expected": 9,
+   "got": 9,
+   "ok": true
+  },
+  {
+   "check": "reason",
+   "expected": 19,
+   "got": 19,
+   "ok": true
+  },
+  {
+   "check": "never driven",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ]
+}

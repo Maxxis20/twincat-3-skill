@@ -1,0 +1,114 @@
+{
+ "test": "S1",
+ "what": "period, gain and dead time of the result written from outside, then Apply",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:36",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "the test: step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "rTu := 1e+11: Kp, Ti, Td after Apply",
+   "expected": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "got": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "rTu := 1e+11: no result any more",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "the test: step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "rTu := 5000: Kp, Ti, Td after Apply",
+   "expected": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "got": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "rTu := 5000: no result any more",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "the test: step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "rTu := -47.8: Kp, Ti, Td after Apply",
+   "expected": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "got": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "rTu := -47.8: no result any more",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "the test: step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "rKu := -6.7: Kp, Ti, Td after Apply",
+   "expected": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "got": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "rKu := -6.7: no result any more",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ]
+}

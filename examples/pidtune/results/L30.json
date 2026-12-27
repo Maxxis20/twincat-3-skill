@@ -1,0 +1,16 @@
+{
+ "test": "L30",
+ "what": "every input of the controller that is not the operator's, written from outside",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:36",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "those that kept it",
+   "expected": [],
+   "got": [],
+   "ok": true
+  }
+ ]
+}

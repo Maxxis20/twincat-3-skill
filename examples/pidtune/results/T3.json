@@ -1,0 +1,60 @@
+{
+ "test": "T3",
+ "what": "no jump at the start and at the end, tuning untouched",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:35",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "first move of the output, %",
+   "expected": "9.9 to 10.1",
+   "got": 10.0,
+   "ok": true
+  },
+  {
+   "check": "last driven output minus the output before the test, %",
+   "expected": "-0.001 to 0.001",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "first output of the PID minus the same, %",
+   "expected": "-1 to 1",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "largest move from pass to pass in the 30 s after it, %",
+   "expected": "0 to 1",
+   "got": 0.032486,
+   "ok": true
+  },
+  {
+   "check": "Kp, Ti, Td",
+   "expected": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "got": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "PID in Auto",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  }
+ ]
+}

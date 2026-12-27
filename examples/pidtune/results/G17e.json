@@ -1,0 +1,172 @@
+{
+ "test": "G17e",
+ "what": "what the first pass after a restart finds in the retained memory of the controller, and the time base",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:36",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "nan in OpSp at a start: numbers again, output",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "nan in OpOut at a start: numbers again, output",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "nan in Kp at a start: numbers again, output",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "nan in Ti at a start: numbers again, output",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "nan in OutHi at a start: numbers again, output",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "nan in PvHi at a start: numbers again, output",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "the set value",
+   "expected": "49.99 to 50.01",
+   "got": 50.0,
+   "ok": true
+  },
+  {
+   "check": "nan in Clock.TS",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "nan in Clock.rAcc",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "inf in OpSp at a start: numbers again, output",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "inf in OpOut at a start: numbers again, output",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "inf in Kp at a start: numbers again, output",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "inf in Ti at a start: numbers again, output",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "inf in OutHi at a start: numbers again, output",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "inf in PvHi at a start: numbers again, output",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "the set value",
+   "expected": "49.99 to 50.01",
+   "got": 50.0,
+   "ok": true
+  },
+  {
+   "check": "inf in Clock.TS",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "inf in Clock.rAcc",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "3e+38 in OpSp at a start: numbers again, output",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "3e+38 in OpOut at a start: numbers again, output",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "3e+38 in Kp at a start: numbers again, output",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "3e+38 in Ti at a start: numbers again, output",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "3e+38 in OutHi at a start: numbers again, output",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "3e+38 in PvHi at a start: numbers again, output",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "the set value",
+   "expected": "49.99 to 50.01",
+   "got": 50.0,
+   "ok": true
+  },
+  {
+   "check": "3e+38 in Clock.TS",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "3e+38 in Clock.rAcc",
+   "expected": [],
+   "got": [],
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "test": "X18",
+ "what": "Abort in the pass after a refused start does not stop the next test",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:35",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "caught in the step Check",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "step",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,22 @@
+{
+ "test": "X17",
+ "what": "Abort, Man and a manual output in the same pass; PV bad and Man in the same pass",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:35",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "his manual output stands, %",
+   "expected": 40.0,
+   "got": 40.0,
+   "ok": true
+  },
+  {
+   "check": "PV bad and Man: the output before the test, %",
+   "expected": "49.9 to 50.1",
+   "got": 50.0,
+   "ok": true
+  }
+ ]
+}

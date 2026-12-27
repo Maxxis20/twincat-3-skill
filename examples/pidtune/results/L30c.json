@@ -1,0 +1,40 @@
+{
+ "test": "L30c",
+ "what": "the test inputs of the clock and the dead times written into the main program, not into a test copy",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:36",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "the model time of the main program goes on, s in 2 s",
+   "expected": "1.0 to 300.0",
+   "got": 1.9,
+   "ok": true
+  },
+  {
+   "check": "PASSES, RunTo",
+   "expected": [
+    0,
+    0.0
+   ],
+   "got": [
+    0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead times of the model, s",
+   "expected": [
+    3.0,
+    10.0
+   ],
+   "got": [
+    3.0,
+    10.0
+   ],
+   "ok": true
+  }
+ ]
+}

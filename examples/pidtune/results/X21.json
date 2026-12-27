@@ -1,0 +1,28 @@
+{
+ "test": "X21",
+ "what": "heating switched off in its test: the valve closes at once; Ti 0 typed at a PI",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:35",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "reason",
+   "expected": 5,
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "highest valve position after it, %",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Ti, s",
+   "expected": 5.0,
+   "got": 5.0,
+   "ok": true
+  }
+ ]
+}

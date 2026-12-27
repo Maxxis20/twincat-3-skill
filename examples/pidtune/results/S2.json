@@ -1,0 +1,286 @@
+{
+ "test": "S2",
+ "what": "mean output and relay written from outside in the relay, beside the same test ended with Abort",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:38",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "the twin, ended with Abort: reason",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "Out0 := 85: reason",
+   "expected": 20,
+   "got": 20,
+   "ok": true
+  },
+  {
+   "check": "Out0 := 85: largest difference of the output to the twin, %",
+   "expected": "0.0 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Out0 := 85: largest difference of the PV, %",
+   "expected": "0.0 to 0.2",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "rKeep := 85: reason",
+   "expected": 20,
+   "got": 20,
+   "ok": true
+  },
+  {
+   "check": "rKeep := 85: largest difference of the output to the twin, %",
+   "expected": "0.0 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "rKeep := 85: largest difference of the PV, %",
+   "expected": "0.0 to 0.2",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "rKeep2 := 85: reason",
+   "expected": 20,
+   "got": 20,
+   "ok": true
+  },
+  {
+   "check": "rKeep2 := 85: largest difference of the output to the twin, %",
+   "expected": "0.0 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "rKeep2 := 85: largest difference of the PV, %",
+   "expected": "0.0 to 0.2",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Out0 := 20: reason",
+   "expected": 20,
+   "got": 20,
+   "ok": true
+  },
+  {
+   "check": "Out0 := 20: largest difference of the output to the twin, %",
+   "expected": "0.0 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Out0 := 20: largest difference of the PV, %",
+   "expected": "0.0 to 0.2",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Dz := 40: reason",
+   "expected": 20,
+   "got": 20,
+   "ok": true
+  },
+  {
+   "check": "Dz := 40: largest difference of the output to the twin, %",
+   "expected": "0.0 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Dz := 40: largest difference of the PV, %",
+   "expected": "0.0 to 0.2",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Hz := 4: reason",
+   "expected": 20,
+   "got": 20,
+   "ok": true
+  },
+  {
+   "check": "Hz := 4: largest difference of the output to the twin, %",
+   "expected": "0.0 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Hz := 4: largest difference of the PV, %",
+   "expected": "0.0 to 0.2",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Out0+rKeep := nan: reason",
+   "expected": 20,
+   "got": 20,
+   "ok": true
+  },
+  {
+   "check": "Out0+rKeep := nan: largest difference of the output to the twin, %",
+   "expected": "0.0 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Out0+rKeep := nan: largest difference of the PV, %",
+   "expected": "0.0 to 0.2",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Out0+rKeep := inf: reason",
+   "expected": 20,
+   "got": 20,
+   "ok": true
+  },
+  {
+   "check": "Out0+rKeep := inf: largest difference of the output to the twin, %",
+   "expected": "0.0 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Out0+rKeep := inf: largest difference of the PV, %",
+   "expected": "0.0 to 0.2",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Out0+rKeep := 1e+13: reason",
+   "expected": 20,
+   "got": 20,
+   "ok": true
+  },
+  {
+   "check": "Out0+rKeep := 1e+13: largest difference of the output to the twin, %",
+   "expected": "0.0 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Out0+rKeep := 1e+13: largest difference of the PV, %",
+   "expected": "0.0 to 0.2",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Out0+rKeep2 := nan: reason",
+   "expected": 20,
+   "got": 20,
+   "ok": true
+  },
+  {
+   "check": "Out0+rKeep2 := nan: largest difference of the output to the twin, %",
+   "expected": "0.0 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Out0+rKeep2 := nan: largest difference of the PV, %",
+   "expected": "0.0 to 0.2",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Out0+rKeep2 := inf: reason",
+   "expected": 20,
+   "got": 20,
+   "ok": true
+  },
+  {
+   "check": "Out0+rKeep2 := inf: largest difference of the output to the twin, %",
+   "expected": "0.0 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Out0+rKeep2 := inf: largest difference of the PV, %",
+   "expected": "0.0 to 0.2",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Out0+rKeep2 := 1e+13: reason",
+   "expected": 20,
+   "got": 20,
+   "ok": true
+  },
+  {
+   "check": "Out0+rKeep2 := 1e+13: largest difference of the output to the twin, %",
+   "expected": "0.0 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Out0+rKeep2 := 1e+13: largest difference of the PV, %",
+   "expected": "0.0 to 0.2",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "rKeep+rKeep2 := nan: reason",
+   "expected": 20,
+   "got": 20,
+   "ok": true
+  },
+  {
+   "check": "rKeep+rKeep2 := nan: largest difference of the output to the twin, %",
+   "expected": "0.0 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "rKeep+rKeep2 := nan: largest difference of the PV, %",
+   "expected": "0.0 to 0.2",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "rKeep+rKeep2 := inf: reason",
+   "expected": 20,
+   "got": 20,
+   "ok": true
+  },
+  {
+   "check": "rKeep+rKeep2 := inf: largest difference of the output to the twin, %",
+   "expected": "0.0 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "rKeep+rKeep2 := inf: largest difference of the PV, %",
+   "expected": "0.0 to 0.2",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "rKeep+rKeep2 := 1e+13: reason",
+   "expected": 20,
+   "got": 20,
+   "ok": true
+  },
+  {
+   "check": "rKeep+rKeep2 := 1e+13: largest difference of the output to the twin, %",
+   "expected": "0.0 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "rKeep+rKeep2 := 1e+13: largest difference of the PV, %",
+   "expected": "0.0 to 0.2",
+   "got": 0.0,
+   "ok": true
+  }
+ ]
+}

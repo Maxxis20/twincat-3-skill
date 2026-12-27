@@ -1,0 +1,14 @@
+# TwinCAT System 3.1.4026, 2026-12-27 05:42
+   program: pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d
+test_0_program                       0.0 s  PASS
+   A: Kp 3.0110220909118652 Ti 39.83333206176758 applied 2026-12-27-05:42:37
+   B: output before the test 25.0 %, relay +- 10.0 %
+   B: stopped with the output at 35.0 %
+test_before                         38.3 s  PASS
+2 of 2 passed
+# TwinCAT System 3.1.4026, 2026-12-27 05:43
+   program: pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d
+test_0_program                       0.0 s  PASS
+   B: output after the restart 25.0 PV 50.0
+test_after                           2.6 s  PASS
+2 of 2 passed

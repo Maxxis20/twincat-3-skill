@@ -1,0 +1,76 @@
+{
+ "test": "G17d",
+ "what": "the same for the PI controllers of the district heating example",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:35",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "numbers that stayed",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "hot water, \u00b0C",
+   "expected": "57.0 to 59.0",
+   "got": 57.526,
+   "ok": true
+  },
+  {
+   "check": "set values that did not come back (NaN, infinity, 3E38, 1E-38)",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "a sensor that gives no number stayed in the program",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "nan in the retained tuning at a start: band and Ti",
+   "expected": [
+    60.0,
+    15.0
+   ],
+   "got": [
+    60.0,
+    15.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "inf in the retained tuning at a start: band and Ti",
+   "expected": [
+    60.0,
+    15.0
+   ],
+   "got": [
+    60.0,
+    15.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "3e+38 in the retained tuning at a start: band and Ti",
+   "expected": [
+    60.0,
+    15.0
+   ],
+   "got": [
+    60.0,
+    15.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "hot water afterwards, \u00b0C",
+   "expected": "57.0 to 59.0",
+   "got": 57.526,
+   "ok": true
+  }
+ ]
+}

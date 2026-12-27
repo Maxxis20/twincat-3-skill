@@ -1,5 +1,5 @@
 {
- "run": "TwinCAT System 3.1.4026, 2026-12-26 23:23",
+ "run": "TwinCAT System 3.1.4026, 2026-12-27 05:17",
  "library": "DevLib 1.0, sources sha256 04394edad94d",
  "stimulus": "NaN and infinities at every parameter of the motor",
  "samples": [],
@@ -19,7 +19,7 @@
    "ok": true,
    "seen": {
     "FbTime": 6.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -46,7 +46,7 @@
    "ok": true,
    "seen": {
     "MaintHrs": 3900.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -82,7 +82,7 @@
    "ok": true,
    "seen": {
     "StartWin": 3000.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -91,7 +91,7 @@
    "ok": true,
    "seen": {
     "MaintHrs": 3900.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -101,7 +101,7 @@
    "seen": {
     "TS": "inf",
     "cycles": 3,
-    "calls with ParLim": 3
+    "calls with ParLim": 2
    }
   },
   {
@@ -109,7 +109,7 @@
    "ok": true,
    "seen": {
     "FbTime": 6.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -127,7 +127,7 @@
    "ok": true,
    "seen": {
     "StartWin": 3000.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -136,7 +136,7 @@
    "ok": true,
    "seen": {
     "MaintHrs": 3900.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -146,7 +146,7 @@
    "seen": {
     "TS": "-inf",
     "cycles": 3,
-    "calls with ParLim": 3
+    "calls with ParLim": 2
    }
   },
   {
@@ -163,7 +163,7 @@
    "ok": true,
    "seen": {
     "FbLoss": 1.5,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -172,7 +172,7 @@
    "ok": true,
    "seen": {
     "StartWin": 3000.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -181,7 +181,7 @@
    "ok": true,
    "seen": {
     "MaintHrs": 3900.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },

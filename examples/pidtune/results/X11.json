@@ -1,0 +1,62 @@
+{
+ "test": "X11",
+ "what": "NaN as PV in the test, NaN and other typed values",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:35",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "NaN typed",
+   "expected": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "got": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "Kp typed: only Kp changes",
+   "expected": [
+    3.0,
+    120.0,
+    0.0
+   ],
+   "got": [
+    3.0,
+    120.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "Kp above its limit",
+   "expected": 20.0,
+   "got": 20.0,
+   "ok": true
+  },
+  {
+   "check": "typed while the test runs",
+   "expected": 2.0,
+   "got": 2.0,
+   "ok": true
+  },
+  {
+   "check": "NaN as PV: reason",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "the PLC still runs, output, %",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  }
+ ]
+}

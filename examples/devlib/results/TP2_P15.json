@@ -1,5 +1,5 @@
 {
- "run": "TwinCAT System 3.1.4026, 2026-12-26 23:23",
+ "run": "TwinCAT System 3.1.4026, 2026-12-27 05:17",
  "library": "DevLib 1.0, sources sha256 04394edad94d",
  "stimulus": "side by side with a plain controller that has no limit on its integral, 200 s in the PLC: Manual to Auto at +45, 0 and -45 %, one sample of the measurement 60 % off, both ways, Td 0 and 10, just before Auto, early and late; other gains, Ti 0, the other direction, narrow limits; a jump of 1.5 spans",
  "samples": [],

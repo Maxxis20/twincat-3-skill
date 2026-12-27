@@ -1,0 +1,64 @@
+{
+ "test": "T14",
+ "what": "two loops of one plant: one tuner at a time, the other loop is left alone",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:35",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "second start of TC1",
+   "expected": 17,
+   "got": 17,
+   "ok": true
+  },
+  {
+   "check": "start of TC2",
+   "expected": 16,
+   "got": 16,
+   "ok": true
+  },
+  {
+   "check": "TC1 goes on: step",
+   "expected": 3,
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "valve of TC2, change in %",
+   "expected": "-0.1 to 0.1",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "tuning of TC2",
+   "expected": [
+    40.0,
+    60.0
+   ],
+   "got": [
+    40.0,
+    60.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "after the end of TC1 TC2 may: step",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "pump trip in the test of TC2: reason",
+   "expected": 6,
+   "got": 6,
+   "ok": true
+  },
+  {
+   "check": "valve of TC2, %",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  }
+ ]
+}

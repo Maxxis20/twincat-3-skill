@@ -1,0 +1,8 @@
+# TwinCAT System 3.1.4026, 2026-12-27 05:50
+   program: pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d
+test_M0_program                      0.0 s  PASS
+   9126 writes in 46 s, 440400 passes, the PLC runs; values not back: []; model A at 50.00 % (50), hot water 57.53 degC (58)
+test_M1_inside_the_pass             47.0 s  PASS
+   732 presses of 3 buttons, without effect: {}
+test_M3_buttons                     46.6 s  PASS
+3 of 3 passed

@@ -1,0 +1,34 @@
+{
+ "test": "X7",
+ "what": "d 2.5 %: swing below twice the hysteresis",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:36",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "last step",
+   "expected": 9,
+   "got": 9,
+   "ok": true
+  },
+  {
+   "check": "reason",
+   "expected": 10,
+   "got": 10,
+   "ok": true
+  },
+  {
+   "check": "swing / hysteresis",
+   "expected": "1.0 to 2.0",
+   "got": 1.6163,
+   "ok": true
+  },
+  {
+   "check": "no result",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ]
+}

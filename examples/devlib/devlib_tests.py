@@ -573,6 +573,41 @@ def test_TP2_P16(d):
     d.p.c.write_by_name("PAIR_TEST.nWrite", 0); d.p.c.write_by_name("PAIR_TEST.xByte", False)
 
 
+@case("TP2", "side by side as in P16, and what a client writes is no number: NaN, both infinities and 1E13, beyond the band of the guard, into each copy of the integral and into the output, its copy and OpOut")
+def test_TP2_P17(d):
+    off = lambda n: d.p.c.get_symbol("PAIR_TEST.A." + n).index_offset - d.p.c.get_symbol("PAIR_TEST.A").index_offset
+    jumps = (45.0, -60.0), (-45.0, 60.0), (0.0, 60.0), (0.0, 10.0), (0.0, -10.0)    # the output at its limit; and jumps whose right output is not at the limit
+    bad = float("nan"), float("inf"), float("-inf"), 1.0e13
+    runs = [(n, x, at, err, jump) for n in ("rI", "rIOld", "rIOld2", "Out", "rOutOld", "OpOut") for err, jump in jumps for x in bad for at in (151, 154, 600)]
+    n0, worst = d.p.get("PAIR_TEST.nDone"), {}
+    for n, x, at, err, jump in runs:
+        real = not n.startswith("rI")
+        pair(d, rErr=err, rTd=10.0, rJump=jump, nJump=150, nWrite=at, nOff=off(n), xByte=False, xReal=real, rWrite4=x if real else 0.0, rWrite=0.0 if real else x)
+        a, lo, hi = (d.p.get("PAIR_TEST." + k) for k in ("rMax", "rLow", "rHigh")); worst[n] = max(worst.get(n, 0.0), a)
+        d.ok(f"{x} into {n} in call {at}, error {err:g}, jump {jump:g}: largest difference of Out {a:.4f} %; plain one {lo:.0f} to {hi:.0f} %", a < 0.02)
+    d.ok(f"all {len(runs)} writes were done", d.p.get("PAIR_TEST.nDone") - n0 == len(runs))
+    for n, k in (("OpOut", dict(xReal=True, rWrite4=60.0, nWrite=50)), ("rD", dict(xReal=False, rWrite=1000.0, nWrite=151))):     # the counter-check: writes that must show, a manual output and a D part
+        pair(d, rErr=0.0, rTd=10.0, rJump=0.0, nJump=150, nOff=off(n), xByte=False, **k); a = d.p.get("PAIR_TEST.rMax")
+        d.ok(f"counter-check, a number into {n} that has an effect: the stand sees a difference of {a:.1f} %", a > 10.0)
+    print("   P17, largest difference of Out, %:", {k: round(v, 5) for k, v in worst.items()})
+    d.p.c.write_by_name("PAIR_TEST.nWrite", 0); d.p.c.write_by_name("PAIR_TEST.xReal", False)
+
+
+@case("TP2", "side by side as in P17, and two of the three copies of the integral get the same value that is no number in one moment: the third, the only good one, counts")
+def test_TP2_P18(d):
+    off = lambda n: d.p.c.get_symbol("PAIR_TEST.A." + n).index_offset - d.p.c.get_symbol("PAIR_TEST.A").index_offset
+    cases = ("at the limit", 45.0, 0.0), ("at the limit", -45.0, 0.0), ("free", 0.0, 0.0), ("free", 5.0, 0.0), ("at the limit with a jump", 45.0, -60.0), ("at the limit with a jump", -45.0, 60.0), ("at the limit by the jump", 0.0, 60.0), ("at the limit by the jump", 0.0, -10.0)
+    runs = [(a, b, x, at, *c) for a, b in (("rI", "rIOld"), ("rI", "rIOld2"), ("rIOld", "rIOld2")) for x in (float("nan"), float("inf"), float("-inf"), 1.0e13) for c in cases for at in (151, 154, 1200)]
+    n0, worst = d.p.get("PAIR_TEST.nDone"), 0.0
+    for n, m, x, at, name, err, jump in runs:
+        pair(d, rErr=err, rTd=10.0, rJump=jump, nJump=150, nWrite=at, nOff=off(n), nOff2=off(m), xByte=False, xReal=False, rWrite=x)
+        a, lo, hi = (d.p.get("PAIR_TEST." + k) for k in ("rMax", "rLow", "rHigh")); worst = max(worst, a)
+        d.ok(f"{x} into {n} and {m} in call {at}, {name}, error {err:g}, jump {jump:g}: largest difference of Out {a:.4f} %; plain one {lo:.0f} to {hi:.0f} %", a < 0.02)
+    d.ok(f"all {len(runs)} pairs were written", d.p.get("PAIR_TEST.nDone") - n0 == len(runs))
+    print(f"   P18, {len(runs)} pairs, largest difference of Out: {worst:.5f} %")
+    d.p.c.write_by_name("PAIR_TEST.nWrite", 0); d.p.c.write_by_name("PAIR_TEST.nOff2", 0)
+
+
 @case("TP2", "the measurement jumps by 60 % for a moment, D part 1200 % and none, right after Manual to Auto with an error of 45 %: 10 s later the output is where it would be without the jump")
 def test_TP2_P14(d):
     # TS 0: the block takes the time of the task, 100 ms (values that a test sets go back after it, so TS 1.0 of P3 and P6 does not stay).

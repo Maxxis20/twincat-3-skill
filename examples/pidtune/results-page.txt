@@ -1,0 +1,70 @@
+# page.steps, 2026-12-27 05:46
+MAIN.Source = pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d
+ok after 0,0 s: TcHmi.Controls.get('PvA').getText()=='50.0 %'
+clicked InfoA
+ok after 0,0 s: document.getElementById('FpA.bUndo').getBoundingClientRect().width==0 && document.getElementById('FpA.bApply').getBoundingClientRect().width==0
+shot popup-idle.png
+clicked FpA.bStart
+shot popup-question.png
+clicked FpA.bNo
+clicked FpA.bStart
+clicked FpA.bYes
+ok after 21,5 s: TcHmi.Controls.get('FpA.FpStep').getText().indexOf(', 2 of 3 alike')>0
+shot popup-relay.png
+ok after 4,5 s: TcHmi.Controls.get('FpA.FpStep').getText()=='4  Result'
+shot popup-result.png
+clicked FpA.Rule2
+ok after 0,0 s: TcHmi.Controls.get('FpA.NewKp').getText()=='3.01'
+clicked FpA.Rule1
+ok after 0,2 s: TcHmi.Controls.get('FpA.NewKp').getText()=='2.09'
+clicked FpA.bApply
+ok after 0,0 s: TcHmi.Controls.get('FpA.NowKp').getText()=='2.09'
+shot popup-applied.png
+clicked FpA.bUndo
+ok after 0,2 s: TcHmi.Controls.get('FpA.NowKp').getText()=='2.00'
+clicked FpA.bClose
+PAGE OK
+# page2.steps, 2026-12-27 05:47
+MAIN.Source = pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d
+ok after 0,0 s: TcHmi.Controls.get('PvT1').getText().indexOf('C')>0
+clicked InfoT1
+clicked FpT1.bStart
+clicked FpT1.bYes
+ok after 3,4 s: TcHmi.Controls.get('FpT1.FpStep').getText().indexOf('Relay')>0
+clicked FpT1.bClose
+shot plant-tune.png
+clicked InfoT2
+clicked FpT2.bStart
+clicked FpT2.bYes
+ok after 0,0 s: TcHmi.Controls.get('FpT2.FpInfo').getText().indexOf('another loop')>0
+shot popup-refused.png
+clicked FpT2.bClose
+clicked InfoT1
+ok after 1,1 s: TcHmi.Controls.get('FpT1.FpStep').getText()=='4  Result'
+shot popup-heating.png
+clicked FpT1.bDiscard
+ok after 0,0 s: TcHmi.Controls.get('FpT1.FpStep').getText()=='No test'
+clicked FpT1.bClose
+clicked InfoB
+clicked FpB.bStart
+clicked FpB.bYes
+ok after 7,7 s: TcHmi.Controls.get('FpB.FpStep').getText().indexOf(', 1 of 3 alike')>0
+clicked FpB.bAbort
+ok after 0,2 s: TcHmi.Controls.get('FpB.FpStep').getText()=='Aborted'
+shot popup-abort.png
+clicked FpB.InKp
+typed 1.5
+ok after 0,0 s: TcHmi.Controls.get('FpB.NowKp').getText()=='1.50'
+clicked FpB.InKp
+typed 2
+ok after 0,0 s: TcHmi.Controls.get('FpB.NowKp').getText()=='2.00'
+clicked FpB.Mode1
+ok after 0,0 s: TcHmi.Controls.get('FpB.FpMode').getText()=='MAN'
+clicked FpB.InOut
+typed 30
+ok after 0,5 s: TcHmi.Controls.get('FpB.FpOut').getText()=='30.0 %'
+shot popup-man.png
+clicked FpB.Mode2
+ok after 0,0 s: TcHmi.Controls.get('FpB.FpMode').getText()=='AUTO'
+clicked FpB.bClose
+PAGE OK

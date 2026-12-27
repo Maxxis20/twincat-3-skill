@@ -1,0 +1,53 @@
+{
+ "test": "T11",
+ "what": "noise of +-0.3 % on the PV",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:35",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "noise measured, %",
+   "expected": "0.2 to 0.4",
+   "got": 0.30841,
+   "ok": true
+  },
+  {
+   "check": "hysteresis / noise",
+   "expected": "2.99 to 3.01",
+   "got": 3.0,
+   "ok": true
+  },
+  {
+   "check": "shortest half cycle, s (dead time 10 s)",
+   "expected": "10 to 100",
+   "got": 25.8,
+   "ok": true
+  },
+  {
+   "check": "Ku",
+   "expected": "4.125 to 13.75",
+   "got": 5.8532,
+   "ok": true
+  },
+  {
+   "check": "Tu, s",
+   "expected": "27.0 to 70.0",
+   "got": 52.367,
+   "ok": true
+  }
+ ],
+ "notes": {
+  "a": 2.3639,
+  "h": 0.92522,
+  "d": 10.0,
+  "Kp": 1.8291,
+  "Ti": 115.21
+ }
+}

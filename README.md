@@ -49,8 +49,9 @@ On one installation: build 4026.29, Windows 11 Pro in a virtual machine on Proxm
 | Folder | What |
 |---|---|
 | `examples/dh-ex2` | a district heating substation, the same controller in structured text, function block diagram and ladder, each with its own simulated plant, one operator page with the three side by side; 16 of 16 tests |
-| `examples/devlib` | a compiled device library with four block types (motor, valve, measurement, controller), a demo tank plant, one faceplate per type in TwinCAT HMI, two page styles; 71 of 71 tests, 7 of 7 long tests and a restart test |
-| `examples/pumpstn` | wastewater pumping stations, three in a chain, each with three pumps, wet well model, float backup, storm, mains failure with generator, sequences as SFC, telemetry, operator pages in dark and light; built on `devlib`; 65 of 65 tests in model time of up to seven days, 3 of 3 with full cycles and a restart test |
+| `examples/devlib` | a compiled device library with four block types (motor, valve, measurement, controller), a demo tank plant, one faceplate per type in TwinCAT HMI, two page styles; 73 of 73 tests, 7 of 7 long tests and a restart test |
+| `examples/pumpstn` | wastewater pumping stations, three in a chain, each with three pumps, wet well model, float backup, storm, mains failure with generator, sequences as SFC, telemetry, operator pages in dark and light; built on `devlib`; 65 of 65 tests in model time of up to seven days, 4 of 4 with full cycles (the first only names the program) and a restart test |
+| `examples/pidtune` | a PID auto-tuner beside every control loop: relay test as an SFC, proposal, Apply and Undo in one pop-up with the oscillation as a trend; on three model loops and the two loops of `dh-ex2`; built on `devlib`; 50 of 50 tests, 3 of 3 with full cycles (the first only names the program) and a restart test |
 
 The operator page of `examples/dh-ex2`, made by script: the three controllers with their own plants, settled at -5 °C outdoors ([example](examples/dh-ex2/README.md)):
 
@@ -71,6 +72,10 @@ The same page in its second style, with the trend of the level controller after 
 The page of one station of `examples/pumpstn`, dark by default, with the simulated wet well, three pumps and the switches for faults ([example](examples/pumpstn/README.md)):
 
 ![pumping station, wet well and three pumps](examples/pumpstn/img/station1.png)
+
+The pop-up of `examples/pidtune` with the result of a test: the measured swing, the proposal beside the present tuning, and Apply ([example](examples/pidtune/README.md)):
+
+![auto-tuner, result with proposal](examples/pidtune/img/popup-result.png)
 
 ## What you need
 

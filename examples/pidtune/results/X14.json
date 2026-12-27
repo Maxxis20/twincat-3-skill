@@ -1,0 +1,22 @@
+{
+ "test": "X14",
+ "what": "PV bad in the test, the PID set to hold its output: it must hold the one before the test",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:35",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "reason",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "output held, %",
+   "expected": "49.9 to 50.1",
+   "got": 50.0,
+   "ok": true
+  }
+ ]
+}

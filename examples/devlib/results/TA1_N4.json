@@ -1,5 +1,5 @@
 {
- "run": "TwinCAT System 3.1.4026, 2026-12-26 23:23",
+ "run": "TwinCAT System 3.1.4026, 2026-12-27 05:17",
  "library": "DevLib 1.0, sources sha256 04394edad94d",
  "stimulus": "NaN and infinities at every parameter of the measurement",
  "samples": [],
@@ -18,7 +18,7 @@
    "ok": true,
    "seen": {
     "RawHi": 20.100000381469727,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -27,7 +27,7 @@
    "ok": true,
    "seen": {
     "EuLo": 1.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -81,7 +81,7 @@
    "ok": true,
    "seen": {
     "LimHH": 91.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -99,7 +99,7 @@
    "ok": true,
    "seen": {
     "LimL": 19.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -117,7 +117,7 @@
    "ok": true,
    "seen": {
     "Hyst": 1.100000023841858,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -135,7 +135,7 @@
    "ok": true,
    "seen": {
     "DlyHHLL": 2.0999999046325684,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -144,7 +144,7 @@
    "ok": true,
    "seen": {
     "SubstVal": 33.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -154,7 +154,7 @@
    "seen": {
     "TS": "nan",
     "cycles": 3,
-    "calls with ParLim": 3
+    "calls with ParLim": 2
    }
   },
   {
@@ -162,7 +162,7 @@
    "ok": true,
    "seen": {
     "RawLo": 4.099999904632568,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -171,7 +171,7 @@
    "ok": true,
    "seen": {
     "RawHi": 20.100000381469727,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -180,7 +180,7 @@
    "ok": true,
    "seen": {
     "EuLo": 1.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -198,7 +198,7 @@
    "ok": true,
    "seen": {
     "BadLo": 3.5,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -207,7 +207,7 @@
    "ok": true,
    "seen": {
     "BadHi": 21.100000381469727,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -225,7 +225,7 @@
    "ok": true,
    "seen": {
     "FiltT": 0.5,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -243,7 +243,7 @@
    "ok": true,
    "seen": {
     "LimH": 81.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -252,7 +252,7 @@
    "ok": true,
    "seen": {
     "LimL": 19.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -270,7 +270,7 @@
    "ok": true,
    "seen": {
     "Hyst": 1.100000023841858,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -279,7 +279,7 @@
    "ok": true,
    "seen": {
     "DlyHL": 5.099999904632568,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -297,7 +297,7 @@
    "ok": true,
    "seen": {
     "SubstVal": 33.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -324,7 +324,7 @@
    "ok": true,
    "seen": {
     "RawHi": 20.100000381469727,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -342,7 +342,7 @@
    "ok": true,
    "seen": {
     "EuHi": 101.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -351,7 +351,7 @@
    "ok": true,
    "seen": {
     "BadLo": 3.5,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -369,7 +369,7 @@
    "ok": true,
    "seen": {
     "BadDly": 0.4000000059604645,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -396,7 +396,7 @@
    "ok": true,
    "seen": {
     "LimH": 81.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -414,7 +414,7 @@
    "ok": true,
    "seen": {
     "LimLL": 9.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -441,7 +441,7 @@
    "ok": true,
    "seen": {
     "DlyHHLL": 2.0999999046325684,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -459,7 +459,7 @@
    "ok": true,
    "seen": {
     "TS": "-inf",
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 2
    }
   },
@@ -504,7 +504,7 @@
    "ok": true,
    "seen": {
     "BadLo": 3.5,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -522,7 +522,7 @@
    "ok": true,
    "seen": {
     "BadDly": 0.4000000059604645,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -531,7 +531,7 @@
    "ok": true,
    "seen": {
     "FiltT": 0.5,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -540,7 +540,7 @@
    "ok": true,
    "seen": {
     "LimHH": 91.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -558,7 +558,7 @@
    "ok": true,
    "seen": {
     "LimL": 19.0,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -576,7 +576,7 @@
    "ok": true,
    "seen": {
     "Hyst": 1.100000023841858,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -594,7 +594,7 @@
    "ok": true,
    "seen": {
     "DlyHHLL": 2.0999999046325684,
-    "cycles": 2,
+    "cycles": 3,
     "calls with ParLim": 1
    }
   },
@@ -603,7 +603,7 @@
    "ok": true,
    "seen": {
     "SubstVal": 33.0,
-    "cycles": 3,
+    "cycles": 2,
     "calls with ParLim": 1
    }
   },
@@ -612,8 +612,8 @@
    "ok": true,
    "seen": {
     "TS": 3.0000000054977558e+38,
-    "cycles": 2,
-    "calls with ParLim": 2
+    "cycles": 3,
+    "calls with ParLim": 3
    }
   }
  ],

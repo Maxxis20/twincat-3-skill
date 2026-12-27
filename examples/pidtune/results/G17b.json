@@ -1,0 +1,70 @@
+{
+ "test": "G17b",
+ "what": "the same at rest, with a result that waits, and in the loop: controller, binding, model, trend",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:36",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "test: step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "a spoiled result is none and cannot be applied: valid, Kp",
+   "expected": [
+    false,
+    2.0
+   ],
+   "got": [
+    false,
+    2.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "test again: step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "applied, there is a way back",
+   "expected": [
+    true,
+    true
+   ],
+   "got": [
+    true,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "G14: Undo with a spoiled old value: refused, Kp stays",
+   "expected": [
+    false,
+    true
+   ],
+   "got": [
+    false,
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "numbers that stayed, or an output outside 0 to 100 %",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "the loop controls: PV minus set value after an hour ([0.0, 0.0, 0.0, 0.0] on the way, output 50.0 %)",
+   "expected": "-0.2 to 0.2",
+   "got": 0.0,
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,813 @@
+{
+ "test": "L28",
+ "what": "PID rule on loops with a long dead time, lag 5 s, step 8.5 %: apparent dead time against the true one, D part, the loop closed with the proposal",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:36",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "dead time 5 s, noise 0.0 %: last step, reason",
+   "expected": [
+    4,
+    0
+   ],
+   "got": [
+    4,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 5 s, noise 0.0 %: apparent minus true dead time, s",
+   "expected": "0.0 to 1.6",
+   "got": 0.1,
+   "ok": true
+  },
+  {
+   "check": "dead time 5 s, noise 0.0 %: PID rule without its D part",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "dead time 5 s, noise 0.0 %: Td, s",
+   "expected": "2.4979 to 2.5179",
+   "got": 2.5079,
+   "ok": true
+  },
+  {
+   "check": "dead time 5 s, noise 0.0 %: closed with the proposal, a load of 3 %: peak to peak after 25 min, %",
+   "expected": "0 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "dead time 5 s, noise 0.6 %: last step, reason",
+   "expected": [
+    4,
+    0
+   ],
+   "got": [
+    4,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 5 s, noise 0.6 %: apparent minus true dead time, s",
+   "expected": "0.0 to 1.6",
+   "got": 0.5,
+   "ok": true
+  },
+  {
+   "check": "dead time 5 s, noise 0.6 %: PID rule without its D part",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "dead time 5 s, noise 0.6 %: Td, s",
+   "expected": "2.8048 to 2.8248",
+   "got": 2.8148,
+   "ok": true
+  },
+  {
+   "check": "dead time 5 s, noise 0.6 %: closed with the proposal, a load of 3 %: peak to peak after 25 min, %",
+   "expected": "0 to 2.06",
+   "got": 1.5684,
+   "ok": true
+  },
+  {
+   "check": "dead time 5 s, noise 1.2 %: refused as too noisy: last step, reason",
+   "expected": [
+    9,
+    10
+   ],
+   "got": [
+    9,
+    10
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 5 s, noise 1.2 %: tuning untouched, output released",
+   "expected": [
+    0.2,
+    60.0,
+    false
+   ],
+   "got": [
+    0.2,
+    60.0,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 10 s, noise 0.0 %: last step, reason",
+   "expected": [
+    4,
+    0
+   ],
+   "got": [
+    4,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 10 s, noise 0.0 %: apparent minus true dead time, s",
+   "expected": "0.0 to 1.6",
+   "got": 0.1,
+   "ok": true
+  },
+  {
+   "check": "dead time 10 s, noise 0.0 %: Td, s",
+   "expected": "0.0 to 0.0",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "dead time 10 s, noise 0.0 %: closed with the proposal, a load of 3 %: peak to peak after 25 min, %",
+   "expected": "0 to 0.5",
+   "got": 1.5259e-05,
+   "ok": true
+  },
+  {
+   "check": "dead time 10 s, noise 0.6 %: last step, reason",
+   "expected": [
+    4,
+    0
+   ],
+   "got": [
+    4,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 10 s, noise 0.6 %: apparent minus true dead time, s",
+   "expected": "0.0 to 1.6",
+   "got": 0.4,
+   "ok": true
+  },
+  {
+   "check": "dead time 10 s, noise 0.6 %: Td, s",
+   "expected": "0.0 to 0.0",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "dead time 10 s, noise 0.6 %: closed with the proposal, a load of 3 %: peak to peak after 25 min, %",
+   "expected": "0 to 2.06",
+   "got": 1.2884,
+   "ok": true
+  },
+  {
+   "check": "dead time 10 s, noise 1.2 %: last step, reason",
+   "expected": [
+    4,
+    0
+   ],
+   "got": [
+    4,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 10 s, noise 1.2 %: apparent minus true dead time, s",
+   "expected": "0.0 to 1.6",
+   "got": 0.65,
+   "ok": true
+  },
+  {
+   "check": "dead time 10 s, noise 1.2 %: Td, s",
+   "expected": "5.0059 to 5.0259",
+   "got": 5.0159,
+   "ok": true
+  },
+  {
+   "check": "dead time 10 s, noise 1.2 %: closed with the proposal, a load of 3 %: peak to peak after 25 min, %",
+   "expected": "0 to 3.62",
+   "got": 3.1319,
+   "ok": true
+  },
+  {
+   "check": "dead time 15 s, noise 0.0 %: last step, reason",
+   "expected": [
+    4,
+    0
+   ],
+   "got": [
+    4,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 15 s, noise 0.0 %: apparent minus true dead time, s",
+   "expected": "0.0 to 1.6",
+   "got": 0.1,
+   "ok": true
+  },
+  {
+   "check": "dead time 15 s, noise 0.0 %: PID rule without its D part",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "dead time 15 s, noise 0.0 %: Td, s",
+   "expected": "0.0 to 0.0",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "dead time 15 s, noise 0.0 %: closed with the proposal, a load of 3 %: peak to peak after 25 min, %",
+   "expected": "0 to 0.5",
+   "got": 0.00072479,
+   "ok": true
+  },
+  {
+   "check": "dead time 15 s, noise 0.6 %: last step, reason",
+   "expected": [
+    4,
+    0
+   ],
+   "got": [
+    4,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 15 s, noise 0.6 %: apparent minus true dead time, s",
+   "expected": "0.0 to 1.6",
+   "got": 0.25,
+   "ok": true
+  },
+  {
+   "check": "dead time 15 s, noise 0.6 %: PID rule without its D part",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "dead time 15 s, noise 0.6 %: Td, s",
+   "expected": "0.0 to 0.0",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "dead time 15 s, noise 0.6 %: closed with the proposal, a load of 3 %: peak to peak after 25 min, %",
+   "expected": "0 to 2.06",
+   "got": 1.2706,
+   "ok": true
+  },
+  {
+   "check": "dead time 15 s, noise 1.2 %: last step, reason",
+   "expected": [
+    4,
+    0
+   ],
+   "got": [
+    4,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 15 s, noise 1.2 %: apparent minus true dead time, s",
+   "expected": "0.0 to 1.6",
+   "got": 0.75,
+   "ok": true
+  },
+  {
+   "check": "dead time 15 s, noise 1.2 %: PID rule without its D part",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "dead time 15 s, noise 1.2 %: Td, s",
+   "expected": "0.0 to 0.0",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "dead time 15 s, noise 1.2 %: closed with the proposal, a load of 3 %: peak to peak after 25 min, %",
+   "expected": "0 to 3.62",
+   "got": 2.5414,
+   "ok": true
+  },
+  {
+   "check": "dead time 20 s, noise 0.0 %: last step, reason",
+   "expected": [
+    4,
+    0
+   ],
+   "got": [
+    4,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 20 s, noise 0.0 %: apparent minus true dead time, s",
+   "expected": "0.0 to 1.6",
+   "got": 0.1,
+   "ok": true
+  },
+  {
+   "check": "dead time 20 s, noise 0.0 %: PID rule without its D part",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "dead time 20 s, noise 0.0 %: Td, s",
+   "expected": "0.0 to 0.0",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "dead time 20 s, noise 0.0 %: closed with the proposal, a load of 3 %: peak to peak after 25 min, %",
+   "expected": "0 to 0.5",
+   "got": 0.0035629,
+   "ok": true
+  },
+  {
+   "check": "dead time 20 s, noise 0.6 %: last step, reason",
+   "expected": [
+    4,
+    0
+   ],
+   "got": [
+    4,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 20 s, noise 0.6 %: apparent minus true dead time, s",
+   "expected": "0.0 to 1.6",
+   "got": 0.25,
+   "ok": true
+  },
+  {
+   "check": "dead time 20 s, noise 0.6 %: PID rule without its D part",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "dead time 20 s, noise 0.6 %: Td, s",
+   "expected": "0.0 to 0.0",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "dead time 20 s, noise 0.6 %: closed with the proposal, a load of 3 %: peak to peak after 25 min, %",
+   "expected": "0 to 2.06",
+   "got": 1.2944,
+   "ok": true
+  },
+  {
+   "check": "dead time 20 s, noise 1.2 %: last step, reason",
+   "expected": [
+    4,
+    0
+   ],
+   "got": [
+    4,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 20 s, noise 1.2 %: apparent minus true dead time, s",
+   "expected": "0.0 to 1.6",
+   "got": 0.6,
+   "ok": true
+  },
+  {
+   "check": "dead time 20 s, noise 1.2 %: PID rule without its D part",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "dead time 20 s, noise 1.2 %: Td, s",
+   "expected": "0.0 to 0.0",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "dead time 20 s, noise 1.2 %: closed with the proposal, a load of 3 %: peak to peak after 25 min, %",
+   "expected": "0 to 3.62",
+   "got": 2.5901,
+   "ok": true
+  },
+  {
+   "check": "dead time 30 s, noise 0.0 %: last step, reason",
+   "expected": [
+    4,
+    0
+   ],
+   "got": [
+    4,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 30 s, noise 0.0 %: apparent minus true dead time, s",
+   "expected": "0.0 to 1.6",
+   "got": 0.1,
+   "ok": true
+  },
+  {
+   "check": "dead time 30 s, noise 0.0 %: PID rule without its D part",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "dead time 30 s, noise 0.0 %: Td, s",
+   "expected": "0.0 to 0.0",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "dead time 30 s, noise 0.0 %: closed with the proposal, a load of 3 %: peak to peak after 25 min, %",
+   "expected": "0 to 0.5",
+   "got": 0.019272,
+   "ok": true
+  },
+  {
+   "check": "dead time 30 s, noise 0.0 %: with Td = Tu / 6.3 the loop swings: peak to peak, %",
+   "expected": "5 to 200",
+   "got": 68.654,
+   "ok": true
+  },
+  {
+   "check": "dead time 30 s, noise 0.6 %: last step, reason",
+   "expected": [
+    4,
+    0
+   ],
+   "got": [
+    4,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 30 s, noise 0.6 %: apparent minus true dead time, s",
+   "expected": "0.0 to 1.6",
+   "got": 0.25,
+   "ok": true
+  },
+  {
+   "check": "dead time 30 s, noise 0.6 %: PID rule without its D part",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "dead time 30 s, noise 0.6 %: Td, s",
+   "expected": "0.0 to 0.0",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "dead time 30 s, noise 0.6 %: closed with the proposal, a load of 3 %: peak to peak after 25 min, %",
+   "expected": "0 to 2.06",
+   "got": 1.2675,
+   "ok": true
+  },
+  {
+   "check": "dead time 30 s, noise 1.2 %: last step, reason",
+   "expected": [
+    4,
+    0
+   ],
+   "got": [
+    4,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 30 s, noise 1.2 %: apparent minus true dead time, s",
+   "expected": "0.0 to 1.6",
+   "got": 0.55,
+   "ok": true
+  },
+  {
+   "check": "dead time 30 s, noise 1.2 %: PID rule without its D part",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "dead time 30 s, noise 1.2 %: Td, s",
+   "expected": "0.0 to 0.0",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "dead time 30 s, noise 1.2 %: closed with the proposal, a load of 3 %: peak to peak after 25 min, %",
+   "expected": "0 to 3.62",
+   "got": 2.5594,
+   "ok": true
+  },
+  {
+   "check": "dead time 50 s, noise 0.0 %: last step, reason",
+   "expected": [
+    4,
+    0
+   ],
+   "got": [
+    4,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 50 s, noise 0.0 %: apparent minus true dead time, s",
+   "expected": "0.0 to 1.6",
+   "got": 0.1,
+   "ok": true
+  },
+  {
+   "check": "dead time 50 s, noise 0.0 %: PID rule without its D part",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "dead time 50 s, noise 0.0 %: Td, s",
+   "expected": "0.0 to 0.0",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "dead time 50 s, noise 0.0 %: closed with the proposal, a load of 3 %: peak to peak after 25 min, %",
+   "expected": "0 to 0.5",
+   "got": 0.059982,
+   "ok": true
+  },
+  {
+   "check": "dead time 50 s, noise 0.6 %: last step, reason",
+   "expected": [
+    4,
+    0
+   ],
+   "got": [
+    4,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 50 s, noise 0.6 %: apparent minus true dead time, s",
+   "expected": "0.0 to 1.6",
+   "got": 0.3,
+   "ok": true
+  },
+  {
+   "check": "dead time 50 s, noise 0.6 %: PID rule without its D part",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "dead time 50 s, noise 0.6 %: Td, s",
+   "expected": "0.0 to 0.0",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "dead time 50 s, noise 0.6 %: closed with the proposal, a load of 3 %: peak to peak after 25 min, %",
+   "expected": "0 to 2.06",
+   "got": 1.2993,
+   "ok": true
+  },
+  {
+   "check": "dead time 50 s, noise 1.2 %: last step, reason",
+   "expected": [
+    4,
+    0
+   ],
+   "got": [
+    4,
+    0
+   ],
+   "ok": true
+  },
+  {
+   "check": "dead time 50 s, noise 1.2 %: apparent minus true dead time, s",
+   "expected": "0.0 to 1.6",
+   "got": 0.7,
+   "ok": true
+  },
+  {
+   "check": "dead time 50 s, noise 1.2 %: PID rule without its D part",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "dead time 50 s, noise 1.2 %: Td, s",
+   "expected": "0.0 to 0.0",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "dead time 50 s, noise 1.2 %: closed with the proposal, a load of 3 %: peak to peak after 25 min, %",
+   "expected": "0 to 3.62",
+   "got": 2.5704,
+   "ok": true
+  }
+ ],
+ "notes": {
+  "no result, the swing is too small beside the noise": [
+   "dead time 5 s, noise 1.2 %"
+  ],
+  "dead time s, noise %, Ku, Tu, apparent dead time, the same / Tu, D left out, peak to peak": [
+   [
+    5,
+    0.0,
+    1.9283,
+    15.8,
+    5.1,
+    0.32278,
+    false,
+    0.0
+   ],
+   [
+    5,
+    0.6,
+    1.763,
+    17.733,
+    5.5,
+    0.31015,
+    false,
+    1.5684
+   ],
+   [
+    10,
+    0.0,
+    1.4547,
+    27.0,
+    10.1,
+    0.37407,
+    true,
+    1.5259e-05
+   ],
+   [
+    10,
+    0.6,
+    1.4034,
+    28.6,
+    10.4,
+    0.36364,
+    true,
+    1.2884
+   ],
+   [
+    10,
+    1.2,
+    1.361,
+    31.6,
+    10.65,
+    0.33703,
+    false,
+    3.1319
+   ],
+   [
+    15,
+    0.0,
+    1.3354,
+    37.4,
+    15.1,
+    0.40374,
+    true,
+    0.00072479
+   ],
+   [
+    15,
+    0.6,
+    1.2814,
+    39.167,
+    15.25,
+    0.38936,
+    true,
+    1.2706
+   ],
+   [
+    15,
+    1.2,
+    1.2825,
+    41.8,
+    15.75,
+    0.37679,
+    true,
+    2.5414
+   ],
+   [
+    20,
+    0.0,
+    1.2969,
+    47.4,
+    20.1,
+    0.42405,
+    true,
+    0.0035629
+   ],
+   [
+    20,
+    0.6,
+    1.2512,
+    49.133,
+    20.25,
+    0.41214,
+    true,
+    1.2944
+   ],
+   [
+    20,
+    1.2,
+    1.2548,
+    51.633,
+    20.6,
+    0.39897,
+    true,
+    2.5901
+   ],
+   [
+    30,
+    0.0,
+    1.2782,
+    67.6,
+    30.1,
+    0.44527,
+    true,
+    0.019272
+   ],
+   [
+    30,
+    0.6,
+    1.2257,
+    69.433,
+    30.25,
+    0.43567,
+    true,
+    1.2675
+   ],
+   [
+    30,
+    1.2,
+    1.2297,
+    71.8,
+    30.55,
+    0.42549,
+    true,
+    2.5594
+   ],
+   [
+    50,
+    0.0,
+    1.2755,
+    107.6,
+    50.1,
+    0.46561,
+    true,
+    0.059982
+   ],
+   [
+    50,
+    0.6,
+    1.2209,
+    109.27,
+    50.3,
+    0.46034,
+    true,
+    1.2993
+   ],
+   [
+    50,
+    1.2,
+    1.2279,
+    111.93,
+    50.7,
+    0.45295,
+    true,
+    2.5704
+   ]
+  ]
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "test": "S6",
+ "what": "the function that writes a limited value back, called with a value that has changed since it was read",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:36",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "still what was read: the limit goes in",
+   "expected": 50.0,
+   "got": 50.0,
+   "ok": true
+  },
+  {
+   "check": "typed anew in the meantime: stays",
+   "expected": 2.5,
+   "got": 2.5,
+   "ok": true
+  },
+  {
+   "check": "read no number, typed in the meantime: stays",
+   "expected": 2.5,
+   "got": 2.5,
+   "ok": true
+  },
+  {
+   "check": "no number: replaced",
+   "expected": 50.0,
+   "got": 50.0,
+   "ok": true
+  },
+  {
+   "check": "nothing to write",
+   "expected": 2.5,
+   "got": 2.5,
+   "ok": true
+  }
+ ]
+}

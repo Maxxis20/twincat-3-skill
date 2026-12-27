@@ -1,0 +1,131 @@
+{
+ "test": "X1",
+ "what": "Apply only from a new result and only once, without a jump; Undo",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:35",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "Apply without a result",
+   "expected": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "got": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "last step",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "Kp was changed",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "largest move of the output in a pass, %",
+   "expected": "0 to 0.5",
+   "got": 0.16217,
+   "ok": true
+  },
+  {
+   "check": "closed after Apply: step",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "second Apply",
+   "expected": [
+    0.822668731212616,
+    43.56000518798828,
+    0.0
+   ],
+   "got": [
+    0.82267,
+    43.56,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "the pop-up says applied, not undone",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Undo",
+   "expected": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "got": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "the pop-up says undone, with the time of the Undo",
+   "expected": [
+    true,
+    19
+   ],
+   "got": [
+    true,
+    19
+   ],
+   "ok": true
+  },
+  {
+   "check": "largest move of the output in a pass at Undo, %",
+   "expected": "0 to 0.5",
+   "got": 0.12385,
+   "ok": true
+  },
+  {
+   "check": "second Undo does nothing",
+   "expected": [
+    1.5,
+    120.0,
+    0.0
+   ],
+   "got": [
+    1.5,
+    120.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "Apply after an abort",
+   "expected": [
+    1.5,
+    120.0,
+    0.0
+   ],
+   "got": [
+    1.5,
+    120.0,
+    0.0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": {
+  "error at Apply, %": 4.6333
+ }
+}

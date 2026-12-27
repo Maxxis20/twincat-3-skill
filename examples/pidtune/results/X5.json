@@ -1,0 +1,76 @@
+{
+ "test": "X5",
+ "what": "starts that are refused",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:35",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "Man",
+   "expected": 11,
+   "got": 11,
+   "ok": true
+  },
+  {
+   "check": "PV bad",
+   "expected": 12,
+   "got": 12,
+   "ok": true
+  },
+  {
+   "check": "another tuner of the group",
+   "expected": 16,
+   "got": 16,
+   "ok": true
+  },
+  {
+   "check": "its lock stays",
+   "expected": 9,
+   "got": 9,
+   "ok": true
+  },
+  {
+   "check": "Start and Abort in one cycle: step",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "accepted",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "step",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "while it runs",
+   "expected": 17,
+   "got": 17,
+   "ok": true
+  },
+  {
+   "check": "the test goes on: step",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "Abort while settling: reason",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "never driven",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ]
+}

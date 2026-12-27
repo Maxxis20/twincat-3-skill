@@ -1,0 +1,28 @@
+{
+ "test": "X13",
+ "what": "sensor of the hot water breaks in the test: the valve closes; a PI without D part has no PID rule",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:35",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "rule 3 is not taken, the calm one is",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "reason",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "valve, %",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  }
+ ]
+}

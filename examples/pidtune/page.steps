@@ -1,0 +1,32 @@
+# the pop-up of loop A from idle to Undo. Before it: tc.sh ads <id> write MAIN.Clock.Warp=10
+until 5 TcHmi.Controls.get('PvA').getText()=='50.0 %'
+click InfoA
+wait 1
+# a button that is not shown takes no click
+until 1 document.getElementById('FpA.bUndo').getBoundingClientRect().width==0 && document.getElementById('FpA.bApply').getBoundingClientRect().width==0
+shot popup-idle.png
+click FpA.bStart
+wait 0.5
+shot popup-question.png
+click FpA.bNo
+wait 0.3
+click FpA.bStart
+wait 0.3
+click FpA.bYes
+until 40 TcHmi.Controls.get('FpA.FpStep').getText().indexOf(', 2 of 3 alike')>0
+shot popup-relay.png
+until 40 TcHmi.Controls.get('FpA.FpStep').getText()=='4  Result'
+wait 0.5
+shot popup-result.png
+click FpA.Rule2
+until 3 TcHmi.Controls.get('FpA.NewKp').getText()=='3.01'
+click FpA.Rule1
+until 3 TcHmi.Controls.get('FpA.NewKp').getText()=='2.09'
+click FpA.bApply
+until 3 TcHmi.Controls.get('FpA.NowKp').getText()=='2.09'
+wait 0.5
+shot popup-applied.png
+click FpA.bUndo
+until 3 TcHmi.Controls.get('FpA.NowKp').getText()=='2.00'
+click FpA.bClose
+wait 0.5

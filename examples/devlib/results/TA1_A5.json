@@ -1,15 +1,15 @@
 {
- "run": "TwinCAT System 3.1.4026, 2026-12-26 23:23",
+ "run": "TwinCAT System 3.1.4026, 2026-12-27 05:17",
  "library": "DevLib 1.0, sources sha256 04394edad94d",
  "stimulus": "every parameter of the measurement that cannot work is shown; a negative hysteresis acts as 0",
  "samples": [
   {
-   "t": 0.01,
+   "t": 0.0,
    "Pv": 80.99999237060547,
    "H": true
   },
   {
-   "t": 0.06,
+   "t": 0.04,
    "Pv": 80.99999237060547,
    "H": true
   },
@@ -39,7 +39,7 @@
    "H": true
   },
   {
-   "t": 0.67,
+   "t": 0.69,
    "Pv": 80.99999237060547,
    "H": true
   },
@@ -49,7 +49,7 @@
    "H": true
   },
   {
-   "t": 0.89,
+   "t": 0.9,
    "Pv": 80.99999237060547,
    "H": true
   },

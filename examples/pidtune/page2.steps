@@ -1,0 +1,56 @@
+# the heating group: one test at a time; an abort; typed values; by hand. Before it: tc.sh ads <id> write MAIN.Clock.Warp=10
+until 5 TcHmi.Controls.get('PvT1').getText().indexOf('°C')>0
+click InfoT1
+wait 0.5
+click FpT1.bStart
+wait 0.3
+click FpT1.bYes
+until 20 TcHmi.Controls.get('FpT1.FpStep').getText().indexOf('Relay')>0
+click FpT1.bClose
+wait 0.5
+shot plant-tune.png
+click InfoT2
+wait 0.5
+click FpT2.bStart
+wait 0.3
+click FpT2.bYes
+until 3 TcHmi.Controls.get('FpT2.FpInfo').getText().indexOf('another loop')>0
+wait 0.3
+shot popup-refused.png
+click FpT2.bClose
+wait 0.3
+click InfoT1
+until 30 TcHmi.Controls.get('FpT1.FpStep').getText()=='4  Result'
+wait 0.5
+shot popup-heating.png
+click FpT1.bDiscard
+until 3 TcHmi.Controls.get('FpT1.FpStep').getText()=='No test'
+click FpT1.bClose
+wait 0.3
+click InfoB
+wait 0.3
+click FpB.bStart
+wait 0.3
+click FpB.bYes
+until 30 TcHmi.Controls.get('FpB.FpStep').getText().indexOf(', 1 of 3 alike')>0
+click FpB.bAbort
+until 3 TcHmi.Controls.get('FpB.FpStep').getText()=='Aborted'
+wait 0.5
+shot popup-abort.png
+click FpB.InKp
+type 1.5
+until 3 TcHmi.Controls.get('FpB.NowKp').getText()=='1.50'
+click FpB.InKp
+type 2
+until 3 TcHmi.Controls.get('FpB.NowKp').getText()=='2.00'
+click FpB.Mode1
+until 3 TcHmi.Controls.get('FpB.FpMode').getText()=='MAN'
+wait 0.3
+click FpB.InOut
+type 30
+until 3 TcHmi.Controls.get('FpB.FpOut').getText()=='30.0 %'
+shot popup-man.png
+click FpB.Mode2
+until 3 TcHmi.Controls.get('FpB.FpMode').getText()=='AUTO'
+click FpB.bClose
+wait 0.3

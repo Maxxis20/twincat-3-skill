@@ -1,0 +1,60 @@
+{
+ "test": "X3",
+ "what": "interlock in the test",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:35",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "output in the same pass, %",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "step",
+   "expected": 9,
+   "got": 9,
+   "ok": true
+  },
+  {
+   "check": "reason",
+   "expected": 6,
+   "got": 6,
+   "ok": true
+  },
+  {
+   "check": "group lock free",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "Kp, Ti, Td",
+   "expected": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "got": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "a start is refused with reason",
+   "expected": 15,
+   "got": 15,
+   "ok": true
+  },
+  {
+   "check": "output, %",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  }
+ ]
+}

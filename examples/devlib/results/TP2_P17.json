@@ -1,0 +1,1824 @@
+{
+ "run": "TwinCAT System 3.1.4026, 2026-12-27 05:17",
+ "library": "DevLib 1.0, sources sha256 04394edad94d",
+ "stimulus": "side by side as in P16, and what a client writes is no number: NaN, both infinities and 1E13, beyond the band of the guard, into each copy of the integral and into the output, its copy and OpOut",
+ "samples": [],
+ "checks": [
+  {
+   "check": "nan into rI in call 151, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rI in call 154, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rI in call 600, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rI in call 151, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rI in call 154, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rI in call 600, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rI in call 151, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rI in call 154, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rI in call 600, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rI in call 151, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rI in call 154, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rI in call 600, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rI in call 151, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rI in call 154, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rI in call 600, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rI in call 151, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rI in call 154, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rI in call 600, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rI in call 151, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rI in call 154, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rI in call 600, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rI in call 151, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rI in call 154, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rI in call 600, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rI in call 151, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rI in call 154, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rI in call 600, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rI in call 151, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rI in call 154, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rI in call 600, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rI in call 151, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rI in call 154, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rI in call 600, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rI in call 151, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rI in call 154, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rI in call 600, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rI in call 151, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rI in call 154, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rI in call 600, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rI in call 151, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rI in call 154, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rI in call 600, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rI in call 151, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rI in call 154, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rI in call 600, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rI in call 151, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rI in call 154, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rI in call 600, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rI in call 151, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rI in call 154, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rI in call 600, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rI in call 151, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rI in call 154, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rI in call 600, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rI in call 151, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rI in call 154, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rI in call 600, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rI in call 151, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rI in call 154, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rI in call 600, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld in call 151, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld in call 154, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld in call 600, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld in call 151, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld in call 154, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld in call 600, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld in call 151, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld in call 154, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld in call 600, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld in call 151, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld in call 154, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld in call 600, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld in call 151, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld in call 154, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld in call 600, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld in call 151, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld in call 154, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld in call 600, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld in call 151, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld in call 154, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld in call 600, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld in call 151, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld in call 154, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld in call 600, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld in call 151, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld in call 154, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld in call 600, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld in call 151, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld in call 154, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld in call 600, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld in call 151, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld in call 154, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld in call 600, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld in call 151, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld in call 154, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld in call 600, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld in call 151, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld in call 154, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld in call 600, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld in call 151, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld in call 154, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld in call 600, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld in call 151, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld in call 154, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld in call 600, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld in call 151, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld in call 154, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld in call 600, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld in call 151, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld in call 154, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld in call 600, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld in call 151, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld in call 154, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld in call 600, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld in call 151, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld in call 154, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld in call 600, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld in call 151, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld in call 154, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld in call 600, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld2 in call 151, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld2 in call 154, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld2 in call 600, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld2 in call 151, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld2 in call 154, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld2 in call 600, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld2 in call 151, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld2 in call 154, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld2 in call 600, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld2 in call 151, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld2 in call 154, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld2 in call 600, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld2 in call 151, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld2 in call 154, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld2 in call 600, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld2 in call 151, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld2 in call 154, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld2 in call 600, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld2 in call 151, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld2 in call 154, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld2 in call 600, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld2 in call 151, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld2 in call 154, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld2 in call 600, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld2 in call 151, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld2 in call 154, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld2 in call 600, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld2 in call 151, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld2 in call 154, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld2 in call 600, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld2 in call 151, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld2 in call 154, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld2 in call 600, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld2 in call 151, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld2 in call 154, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld2 in call 600, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld2 in call 151, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld2 in call 154, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld2 in call 600, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld2 in call 151, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld2 in call 154, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld2 in call 600, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld2 in call 151, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld2 in call 154, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld2 in call 600, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld2 in call 151, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld2 in call 154, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld2 in call 600, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld2 in call 151, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld2 in call 154, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rIOld2 in call 600, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld2 in call 151, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld2 in call 154, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rIOld2 in call 600, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld2 in call 151, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld2 in call 154, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rIOld2 in call 600, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld2 in call 151, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld2 in call 154, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rIOld2 in call 600, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into Out in call 151, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into Out in call 154, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into Out in call 600, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into Out in call 151, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into Out in call 154, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into Out in call 600, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into Out in call 151, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into Out in call 154, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into Out in call 600, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into Out in call 151, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into Out in call 154, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into Out in call 600, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into Out in call 151, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into Out in call 154, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into Out in call 600, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into Out in call 151, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into Out in call 154, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into Out in call 600, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into Out in call 151, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into Out in call 154, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into Out in call 600, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into Out in call 151, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into Out in call 154, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into Out in call 600, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into Out in call 151, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into Out in call 154, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into Out in call 600, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into Out in call 151, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into Out in call 154, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into Out in call 600, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into Out in call 151, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into Out in call 154, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into Out in call 600, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into Out in call 151, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into Out in call 154, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into Out in call 600, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into Out in call 151, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into Out in call 154, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into Out in call 600, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into Out in call 151, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into Out in call 154, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into Out in call 600, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into Out in call 151, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into Out in call 154, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into Out in call 600, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into Out in call 151, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into Out in call 154, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into Out in call 600, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into Out in call 151, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into Out in call 154, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into Out in call 600, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into Out in call 151, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into Out in call 154, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into Out in call 600, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into Out in call 151, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into Out in call 154, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into Out in call 600, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into Out in call 151, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into Out in call 154, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into Out in call 600, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rOutOld in call 151, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rOutOld in call 154, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rOutOld in call 600, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rOutOld in call 151, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rOutOld in call 154, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rOutOld in call 600, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rOutOld in call 151, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rOutOld in call 154, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rOutOld in call 600, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rOutOld in call 151, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rOutOld in call 154, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rOutOld in call 600, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rOutOld in call 151, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rOutOld in call 154, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rOutOld in call 600, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rOutOld in call 151, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rOutOld in call 154, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rOutOld in call 600, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rOutOld in call 151, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rOutOld in call 154, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rOutOld in call 600, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rOutOld in call 151, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rOutOld in call 154, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rOutOld in call 600, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rOutOld in call 151, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rOutOld in call 154, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rOutOld in call 600, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rOutOld in call 151, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rOutOld in call 154, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rOutOld in call 600, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rOutOld in call 151, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rOutOld in call 154, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rOutOld in call 600, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rOutOld in call 151, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rOutOld in call 154, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rOutOld in call 600, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rOutOld in call 151, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rOutOld in call 154, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rOutOld in call 600, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rOutOld in call 151, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rOutOld in call 154, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rOutOld in call 600, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rOutOld in call 151, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rOutOld in call 154, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rOutOld in call 600, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rOutOld in call 151, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rOutOld in call 154, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rOutOld in call 600, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rOutOld in call 151, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rOutOld in call 154, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into rOutOld in call 600, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rOutOld in call 151, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rOutOld in call 154, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into rOutOld in call 600, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rOutOld in call 151, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rOutOld in call 154, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into rOutOld in call 600, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rOutOld in call 151, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rOutOld in call 154, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into rOutOld in call 600, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into OpOut in call 151, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into OpOut in call 154, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into OpOut in call 600, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into OpOut in call 151, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into OpOut in call 154, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into OpOut in call 600, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into OpOut in call 151, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into OpOut in call 154, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into OpOut in call 600, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into OpOut in call 151, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into OpOut in call 154, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into OpOut in call 600, error 45, jump -60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into OpOut in call 151, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into OpOut in call 154, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into OpOut in call 600, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into OpOut in call 151, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into OpOut in call 154, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into OpOut in call 600, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into OpOut in call 151, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into OpOut in call 154, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into OpOut in call 600, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into OpOut in call 151, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into OpOut in call 154, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into OpOut in call 600, error -45, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into OpOut in call 151, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into OpOut in call 154, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into OpOut in call 600, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into OpOut in call 151, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into OpOut in call 154, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into OpOut in call 600, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into OpOut in call 151, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into OpOut in call 154, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into OpOut in call 600, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into OpOut in call 151, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into OpOut in call 154, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into OpOut in call 600, error 0, jump 60: largest difference of Out 0.0000 %; plain one 0 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into OpOut in call 151, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into OpOut in call 154, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into OpOut in call 600, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into OpOut in call 151, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into OpOut in call 154, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into OpOut in call 600, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into OpOut in call 151, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into OpOut in call 154, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into OpOut in call 600, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into OpOut in call 151, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into OpOut in call 154, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into OpOut in call 600, error 0, jump 10: largest difference of Out 0.0000 %; plain one 23 to 100 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into OpOut in call 151, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into OpOut in call 154, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "nan into OpOut in call 600, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into OpOut in call 151, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into OpOut in call 154, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "inf into OpOut in call 600, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into OpOut in call 151, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into OpOut in call 154, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "-inf into OpOut in call 600, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into OpOut in call 151, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into OpOut in call 154, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "10000000000000.0 into OpOut in call 600, error 0, jump -10: largest difference of Out 0.0000 %; plain one 0 to 57 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "all 360 writes were done",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "counter-check, a number into OpOut that has an effect: the stand sees a difference of 20.0 %",
+   "ok": true,
+   "seen": {}
+  },
+  {
+   "check": "counter-check, a number into rD that has an effect: the stand sees a difference of 60.0 %",
+   "ok": true,
+   "seen": {}
+  }
+ ],
+ "verdict": "pass"
+}

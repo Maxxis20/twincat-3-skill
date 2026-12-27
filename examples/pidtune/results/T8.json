@@ -1,0 +1,54 @@
+{
+ "test": "T8",
+ "what": "stuck valve (gain 0): time-out, TMax set to 240 s for the test",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.1 s",
+ "when": "2026-12-27 05:35",
+ "program": "pidtune d0d715558aa4, dh-ex2 ab7833c67660, DevLib 04394edad94d",
+ "pass": true,
+ "checks": [
+  {
+   "check": "step",
+   "expected": 9,
+   "got": 9,
+   "ok": true
+  },
+  {
+   "check": "reason",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "group lock free",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "Kp, Ti, Td",
+   "expected": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "got": [
+    2.0,
+    120.0,
+    0.0
+   ],
+   "ok": true
+  },
+  {
+   "check": "output when the test had ended, %",
+   "expected": "49.99 to 50.01",
+   "got": 50.0,
+   "ok": true
+  },
+  {
+   "check": "s to the time-out",
+   "expected": "239 to 241",
+   "got": 240.2,
+   "ok": true
+  }
+ ]
+}
