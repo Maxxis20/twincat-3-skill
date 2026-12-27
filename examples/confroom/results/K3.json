@@ -1,0 +1,28 @@
+{
+ "test": "K3",
+ "what": "a controller mode that the room does not have (cascade) counts as automatic",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:01",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "cooling controller",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "heating controller",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "cooling inside the dead band",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  }
+ ]
+}

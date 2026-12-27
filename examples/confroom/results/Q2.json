@@ -1,0 +1,40 @@
+{
+ "test": "Q2",
+ "what": "a faulted CO2 or humidity sensor asks for a fixed airflow, not for all of it",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:00",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "CO2 out of range, occupied",
+   "expected": "66.9 to 67.1",
+   "got": 67.0,
+   "ok": true
+  },
+  {
+   "check": "QWhy",
+   "expected": 4,
+   "got": 4,
+   "ok": true
+  },
+  {
+   "check": "humidity with bad status, occupied",
+   "expected": "66.9 to 67.1",
+   "got": 67.0,
+   "ok": true
+  },
+  {
+   "check": "standby",
+   "expected": 12.0,
+   "got": 12.0,
+   "ok": true
+  },
+  {
+   "check": "AlmSens",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ]
+}

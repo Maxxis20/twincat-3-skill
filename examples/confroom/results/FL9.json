@@ -1,0 +1,52 @@
+{
+ "test": "FL9",
+ "what": "no valid clock: the building stays as it was for a minute, then it counts as in use",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:58",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "Run",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "Sched, clock lost at 10:00, at once",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "Sched, 100 s later",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "alarm of the floor",
+   "expected": "No valid clock",
+   "got": "No valid clock",
+   "ok": true
+  },
+  {
+   "check": "Sched, 22:00",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Sched, clock lost at 22:00, 50 s",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Sched, 65 s",
+   "expected": true,
+   "got": true,
+   "ok": true
+  }
+ ]
+}

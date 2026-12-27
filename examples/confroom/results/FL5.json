@@ -1,0 +1,52 @@
+{
+ "test": "FL5",
+ "what": "colder supply air: the heating valves answer; the link to the unit lost",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:58",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "rooms whose heating valve opened by more than 3 %",
+   "expected": "3 to 8",
+   "got": 8,
+   "ok": true
+  },
+  {
+   "check": "never both valves open",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "Link",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "PSp, 15 min without the unit",
+   "expected": 50.0,
+   "got": 50.0,
+   "ok": true
+  },
+  {
+   "check": "nAlm, every room says so",
+   "expected": 8,
+   "got": 8,
+   "ok": true
+  },
+  {
+   "check": "text of the alarm",
+   "expected": "Input without a valid source",
+   "got": "Input without a valid source",
+   "ok": true
+  },
+  {
+   "check": "no alarm that says the unit stands",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ]
+}

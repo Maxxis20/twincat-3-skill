@@ -1,0 +1,270 @@
+{
+ "test": "L29r",
+ "what": "a restart of the program with heating at work, beside a second room on plain PI controllers that did not restart",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:00",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "half load: the valve before, %",
+   "expected": "10.0 to 95.0",
+   "got": 79.316,
+   "ok": true
+  },
+  {
+   "check": "half load: room short of its set value, more than with the plain PI, K",
+   "expected": "-0.5 to 0.6",
+   "got": 0.025672,
+   "ok": true
+  },
+  {
+   "check": "half load: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": -0.0012878,
+   "ok": true
+  },
+  {
+   "check": "half load: beyond it again after it first asked, K",
+   "expected": "0.0 to 0.50198",
+   "got": 0.00057657,
+   "ok": true
+  },
+  {
+   "check": "half load: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "low load: the valve before, %",
+   "expected": "10.0 to 95.0",
+   "got": 39.316,
+   "ok": true
+  },
+  {
+   "check": "low load: room short of its set value, more than with the plain PI, K",
+   "expected": "-0.5 to 0.6",
+   "got": 0.020634,
+   "ok": true
+  },
+  {
+   "check": "low load: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": -0.0011172,
+   "ok": true
+  },
+  {
+   "check": "low load: beyond it again after it first asked, K",
+   "expected": "0.0 to 0.50198",
+   "got": 0.00053679,
+   "ok": true
+  },
+  {
+   "check": "low load: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "half load, 0.3 K beyond the set value: the valve before, %",
+   "expected": "10.0 to 95.0",
+   "got": 79.316,
+   "ok": true
+  },
+  {
+   "check": "half load, 0.3 K beyond the set value: room short of its set value, more than with the plain PI, K",
+   "expected": "-0.5 to 0.6",
+   "got": 0.30707,
+   "ok": true
+  },
+  {
+   "check": "half load, 0.3 K beyond the set value: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": -0.001785,
+   "ok": true
+  },
+  {
+   "check": "half load, 0.3 K beyond the set value: beyond it again after it first asked, K",
+   "expected": "0.0 to 0.81239",
+   "got": 0.0011079,
+   "ok": true
+  },
+  {
+   "check": "half load, 0.3 K beyond the set value: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "first reading 0 degC: the valve before, %",
+   "expected": "10.0 to 95.0",
+   "got": 79.316,
+   "ok": true
+  },
+  {
+   "check": "first reading 0 degC: room short of its set value, more than with the plain PI, K",
+   "expected": "-0.5 to 0.6",
+   "got": 0.025168,
+   "ok": true
+  },
+  {
+   "check": "first reading 0 degC: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": -0.0011483,
+   "ok": true
+  },
+  {
+   "check": "first reading 0 degC: beyond it again after it first asked, K",
+   "expected": "0.0 to 0.50198",
+   "got": 0.00048269,
+   "ok": true
+  },
+  {
+   "check": "first reading 0 degC: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "first reading 11 degC: the valve before, %",
+   "expected": "10.0 to 95.0",
+   "got": 79.316,
+   "ok": true
+  },
+  {
+   "check": "first reading 11 degC: room short of its set value, more than with the plain PI, K",
+   "expected": "-0.5 to 0.6",
+   "got": 0.022135,
+   "ok": true
+  },
+  {
+   "check": "first reading 11 degC: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": -0.0011483,
+   "ok": true
+  },
+  {
+   "check": "first reading 11 degC: beyond it again after it first asked, K",
+   "expected": "0.0 to 0.50198",
+   "got": 0.00049434,
+   "ok": true
+  },
+  {
+   "check": "first reading 11 degC: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "first reading 18 degC: the valve before, %",
+   "expected": "10.0 to 95.0",
+   "got": 79.316,
+   "ok": true
+  },
+  {
+   "check": "first reading 18 degC: room short of its set value, more than with the plain PI, K",
+   "expected": "-0.5 to 0.6",
+   "got": 0.020204,
+   "ok": true
+  },
+  {
+   "check": "first reading 18 degC: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": -0.0011483,
+   "ok": true
+  },
+  {
+   "check": "first reading 18 degC: beyond it again after it first asked, K",
+   "expected": "0.0 to 0.50198",
+   "got": 0.0005018,
+   "ok": true
+  },
+  {
+   "check": "first reading 18 degC: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "low load, first reading 0 degC: the valve before, %",
+   "expected": "10.0 to 95.0",
+   "got": 39.316,
+   "ok": true
+  },
+  {
+   "check": "low load, first reading 0 degC: room short of its set value, more than with the plain PI, K",
+   "expected": "-0.5 to 0.6",
+   "got": 0.025064,
+   "ok": true
+  },
+  {
+   "check": "low load, first reading 0 degC: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": -0.0010477,
+   "ok": true
+  },
+  {
+   "check": "low load, first reading 0 degC: beyond it again after it first asked, K",
+   "expected": "0.0 to 0.50198",
+   "got": 0.00047925,
+   "ok": true
+  },
+  {
+   "check": "low load, first reading 0 degC: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "both valves open, latched",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ],
+ "notes": {
+  "half load: valve before, %": 79.316,
+  "half load: room short of its set value, plain PI, K": "0.03, 0.00",
+  "half load: room beyond its set value in the whole time, plain PI, K": "0.00, 0.00",
+  "half load: beyond it again after it first asked, plain PI, K": "0.00, 0.00",
+  "half load: valve against the plain PI, from and to, %, + = too open": "-79, +0",
+  "half load: minutes more than 5 % too closed, too open": "0, 0",
+  "low load: valve before, %": 39.316,
+  "low load: room short of its set value, plain PI, K": "0.02, 0.00",
+  "low load: room beyond its set value in the whole time, plain PI, K": "0.00, 0.00",
+  "low load: beyond it again after it first asked, plain PI, K": "0.00, 0.00",
+  "low load: valve against the plain PI, from and to, %, + = too open": "-39, +0",
+  "low load: minutes more than 5 % too closed, too open": "0, 0",
+  "half load, 0.3 K beyond the set value: valve before, %": 79.316,
+  "half load, 0.3 K beyond the set value: room short of its set value, plain PI, K": "0.37, 0.06",
+  "half load, 0.3 K beyond the set value: room beyond its set value in the whole time, plain PI, K": "0.31, 0.31",
+  "half load, 0.3 K beyond the set value: beyond it again after it first asked, plain PI, K": "0.00, 0.00",
+  "half load, 0.3 K beyond the set value: valve against the plain PI, from and to, %, + = too open": "-71, +9",
+  "half load, 0.3 K beyond the set value: minutes more than 5 % too closed, too open": "2, 12",
+  "first reading 0 degC: valve before, %": 79.316,
+  "first reading 0 degC: room short of its set value, plain PI, K": "0.03, 0.00",
+  "first reading 0 degC: room beyond its set value in the whole time, plain PI, K": "0.00, 0.00",
+  "first reading 0 degC: beyond it again after it first asked, plain PI, K": "0.00, 0.00",
+  "first reading 0 degC: valve against the plain PI, from and to, %, + = too open": "-1, +0",
+  "first reading 0 degC: minutes more than 5 % too closed, too open": "0, 0",
+  "first reading 11 degC: valve before, %": 79.316,
+  "first reading 11 degC: room short of its set value, plain PI, K": "0.02, 0.00",
+  "first reading 11 degC: room beyond its set value in the whole time, plain PI, K": "0.00, 0.00",
+  "first reading 11 degC: beyond it again after it first asked, plain PI, K": "0.00, 0.00",
+  "first reading 11 degC: valve against the plain PI, from and to, %, + = too open": "-1, +0",
+  "first reading 11 degC: minutes more than 5 % too closed, too open": "0, 0",
+  "first reading 18 degC: valve before, %": 79.316,
+  "first reading 18 degC: room short of its set value, plain PI, K": "0.02, 0.00",
+  "first reading 18 degC: room beyond its set value in the whole time, plain PI, K": "0.00, 0.00",
+  "first reading 18 degC: beyond it again after it first asked, plain PI, K": "0.00, 0.00",
+  "first reading 18 degC: valve against the plain PI, from and to, %, + = too open": "-1, +0",
+  "first reading 18 degC: minutes more than 5 % too closed, too open": "0, 0",
+  "low load, first reading 0 degC: valve before, %": 39.316,
+  "low load, first reading 0 degC: room short of its set value, plain PI, K": "0.03, 0.00",
+  "low load, first reading 0 degC: room beyond its set value in the whole time, plain PI, K": "0.00, 0.00",
+  "low load, first reading 0 degC: beyond it again after it first asked, plain PI, K": "0.00, 0.00",
+  "low load, first reading 0 degC: valve against the plain PI, from and to, %, + = too open": "-1, +0",
+  "low load, first reading 0 degC: minutes more than 5 % too closed, too open": "0, 0"
+ }
+}

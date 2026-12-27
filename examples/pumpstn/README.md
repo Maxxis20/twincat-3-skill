@@ -15,6 +15,10 @@ the level controller is at work, `Phase` goes to 0, the controller tracks the lo
 alike, 28 l/s into Station 1, one pump running at 89.6 %: missing for 0.1 s or for 2 s, speed 10.4 % off, more than 1 % off for 470 to 480 s, level 0.09 m off. (Lab run, no record shipped.) Before you copy this: let the
 feedback be missing for as long as the motor block allows (`FbLoss`, 1 s) before the station believes it.
 
+**Known property of the library's controller, not repaired yet: one reading decides at two moments.** (1) After the start phase the level controller is let go and sets its integral from the level of that one call. (2) When the level
+transmitter fails, the controller holds the output of the last call before (`BadAct` 0), also if a wild reading just before the fault has moved it. The level goes through a filter of 2 s, which softens a single wrong reading. By reading the
+program, not measured in this station; numbers of the controller alone are in [devlib](../devlib/README.md), "The way from Manual to Auto".
+
 ![Station 1](img/station1.png)
 
 | Network, Station 1 without data | Pump faceplate, one for all nine |

@@ -1,0 +1,136 @@
+{
+ "test": "L31",
+ "what": "the temperature signal is bad for one call, for 2 s and for 10 s; heating in a cold room, beside the plain PI",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:59",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "no quality for 0.5 s: largest difference to the plain PI in 10 min, every pass, size only, %",
+   "expected": "0.0 to 1.0",
+   "got": 0.32181,
+   "ok": true
+  },
+  {
+   "check": "no quality for 0.5 s: the same every 10 s, %, + = too open",
+   "expected": "-1.0 to 1.0",
+   "got": 0.32181,
+   "ok": true
+  },
+  {
+   "check": "no quality for 0.5 s: no fault",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "no quality for 2 s: largest difference to the plain PI in 10 min, every pass, size only, %",
+   "expected": "0.0 to 1.0",
+   "got": 0.091469,
+   "ok": true
+  },
+  {
+   "check": "no quality for 2 s: the same every 10 s, %, + = too open",
+   "expected": "-1.0 to 1.0",
+   "got": 0.091469,
+   "ok": true
+  },
+  {
+   "check": "no quality for 2 s: no fault",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "reads -40 for 0.5 s: largest difference to the plain PI in 10 min, every pass, size only, %",
+   "expected": "0.0 to 1.0",
+   "got": 0.0086365,
+   "ok": true
+  },
+  {
+   "check": "reads -40 for 0.5 s: the same every 10 s, %, + = too open",
+   "expected": "-1.0 to 1.0",
+   "got": -0.0086365,
+   "ok": true
+  },
+  {
+   "check": "reads -40 for 0.5 s: no fault",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "reads -40 for 2 s: largest difference to the plain PI in 10 min, every pass, size only, %",
+   "expected": "0.0 to 1.0",
+   "got": 0.055428,
+   "ok": true
+  },
+  {
+   "check": "reads -40 for 2 s: the same every 10 s, %, + = too open",
+   "expected": "-1.0 to 1.0",
+   "got": 0.055428,
+   "ok": true
+  },
+  {
+   "check": "reads -40 for 2 s: no fault",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "no number for 0.5 s: largest difference to the plain PI in 10 min, every pass, size only, %",
+   "expected": "0.0 to 1.0",
+   "got": 0.069847,
+   "ok": true
+  },
+  {
+   "check": "no number for 0.5 s: the same every 10 s, %, + = too open",
+   "expected": "-1.0 to 1.0",
+   "got": 0.069847,
+   "ok": true
+  },
+  {
+   "check": "no number for 0.5 s: no fault",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "no number for 2 s: largest difference to the plain PI in 10 min, every pass, size only, %",
+   "expected": "0.0 to 1.0",
+   "got": 0.27601,
+   "ok": true
+  },
+  {
+   "check": "no number for 2 s: the same every 10 s, %, + = too open",
+   "expected": "-1.0 to 1.0",
+   "got": -0.27601,
+   "ok": true
+  },
+  {
+   "check": "no number for 2 s: no fault",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "10 s: a fault, the valve is in its fault position",
+   "expected": [
+    true,
+    30.0
+   ],
+   "got": [
+    true,
+    30.0
+   ],
+   "ok": true
+  }
+ ],
+ "notes": {
+  "10 s without the signal: output before, %": 80.056,
+  "from it, from and to, %, + = too open": "-50.5, +5.4",
+  "last time more than 5 % from it, s": 1790,
+  "coldest, degC": 20.339
+ }
+}

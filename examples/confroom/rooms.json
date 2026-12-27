@@ -1,0 +1,62 @@
+{
+ "title": "Floor 1, conference rooms",
+ "set": [
+  ["HOcc", 21, 15, 27, 1, "heating set value, occupied, °C"],
+  ["COcc", 24, 18, 32, 1, "cooling set value, occupied, °C"],
+  ["HStby", 19, 12, 27, 1, "heating set value, standby, °C"],
+  ["CStby", 26, 18, 35, 1, "cooling set value, standby, °C"],
+  ["HUnocc", 16, 8, 27, 1, "heating set value, unoccupied, °C"],
+  ["CUnocc", 28, 18, 40, 1, "cooling set value, unoccupied, °C"],
+  ["Offset", 0, -3, 3, 1, "operator offset of the set values, K; not in unoccupied"],
+  ["CO2Sp", 800, 500, 1500, 0, "CO2 where the airflow starts to rise, ppm"],
+  ["CO2Lim", 1000, 550, 2000, 0, "CO2 where the airflow is at its maximum, ppm"],
+  ["RhLim", 60, 30, 85, 0, "humidity where the airflow starts to rise, %RH"]
+ ],
+ "cfg": [
+  ["PirOff", 900, 0, 7200, 0, "room counts as occupied this long after the last movement, s"],
+  ["OvrTime", 4, 0, 72, 1, "a forced mode ends after, h; 0 = never"],
+  ["SensDly", 5, 0.5, 60, 1, "a sensor is faulted, and good again, after, s"],
+  ["StaleT", 90, 0, 3600, 0, "no new reading for this long = faulted: three reporting intervals, s; 0 = not watched"],
+  ["FlatH", 8, 0, 72, 1, "a value that stands still for this much occupied time gives a warning, h; 0 = off"],
+  ["HvFault", 30, 0, 100, 0, "heating valve with a faulted temperature, %"],
+  ["ChwT", 15, 4, 25, 1, "chilled water flow temperature, °C"],
+  ["DewMar", 2, 0, 5, 1, "cooling shut when the dew point comes this near to it, K"],
+  ["DewDly", 60, 0, 600, 0, "delay of that guard, on and off, s"],
+  ["CO2Alm", 1200, 800, 4000, 0, "CO2 alarm, ppm; back to normal 50 ppm lower"],
+  ["CO2Dly", 600, 0, 3600, 0, "its delay, s"],
+  ["TempDev", 2, 0.5, 10, 1, "temperature alarm: outside the set values by, K"],
+  ["TempDly", 900, 0, 7200, 0, "its delay, s"],
+  ["ModeHold", 3600, 0, 14400, 0, "no temperature alarm this long after a change of mode, s"],
+  ["VavDev", 20, 5, 100, 0, "airflow alarm: off its set value by, %"],
+  ["VavDly", 300, 0, 3600, 0, "its delay, s"],
+  ["VavPMin", 40, 0, 45, 0, "no airflow alarm below this duct pressure, Pa"],
+  ["AhuDly", 300, 0, 3600, 0, "nor this long after the start of the air handling unit, s"],
+  ["LinkDly", 30, 0, 600, 0, "alarm for an input without a valid source, s"],
+  ["RogueT", 1800, 0, 14400, 0, "damper above 95 % with the airflow alarm for this long: left out of the pressure reset, s"]
+ ],
+ "floor": [
+  ["RunOn", 900, 0, 7200, 0, "the air handling unit runs on after the last room in use outside the schedule, s"],
+  ["TSet", 18, 12, 26, 1, "supply air set value of the air handling unit, °C"],
+  ["PDef", 80, 50, 300, 0, "duct pressure set value without the reset, Pa"],
+  ["PLo", 50, 50, 300, 0, "lowest set value of the reset, Pa"],
+  ["PHi", 150, 50, 400, 0, "highest set value of the reset, Pa"],
+  ["BandHi", 90, 50, 100, 0, "most open damper above this: more pressure, %"],
+  ["BandLo", 70, 10, 95, 0, "below this: less pressure, %"],
+  ["StepUp", 4, 0, 4, 1, "one step up, Pa"],
+  ["StepDn", 2, 0, 4, 1, "one step down, Pa"],
+  ["StepT", 120, 10, 3600, 0, "time between two steps, s"],
+  ["FreezeT", 300, 0, 3600, 0, "the reset stands still this long after the start of the unit, s"]
+ ],
+ "loop": {"Kp": 30, "Ti": 1200},
+ "rooms": [
+  {"tag": "CR101", "label": "Fjord", "seats": 20, "area": 60, "q": [240, 96, 30, 0], "plan": [0, 0, 280, 196]},
+  {"tag": "CR102", "label": "Lake", "seats": 16, "area": 45, "q": [192, 77, 23, 0], "plan": [280, 0, 224, 196]},
+  {"tag": "CR103", "label": "Pine", "seats": 8, "area": 24, "q": [96, 38, 12, 0], "plan": [504, 0, 200, 196]},
+  {"tag": "CR104", "label": "Birch", "seats": 8, "area": 24, "q": [96, 38, 12, 0], "plan": [0, 476, 200, 196]},
+  {"tag": "CR105", "label": "Moss", "seats": 4, "area": 12, "q": [48, 20, 6, 0], "plan": [200, 476, 140, 196]},
+  {"tag": "CR106", "label": "Stone", "seats": 4, "area": 12, "q": [48, 20, 6, 0], "plan": [340, 476, 140, 196]},
+  {"tag": "CR107", "label": "Aurora", "seats": 10, "area": 30, "q": [120, 48, 15, 0], "plan": [480, 476, 224, 196]},
+  {"tag": "CR108", "label": "Reef", "seats": 6, "area": 16, "q": [72, 29, 8, 0], "plan": [0, 236, 140, 200]}
+ ],
+ "ninth": {"tag": "CR109", "label": "Delta", "seats": 6, "area": 18, "q": [72, 29, 9, 0], "plan": [500, 240, 200, 196], "bind": {"T": "IO.CR109_T"}}
+}

@@ -1,0 +1,28 @@
+{
+ "test": "M3",
+ "what": "temperature alarm: not for an hour after a change of mode, then after 15 min",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:01",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "AlmTemp, 1 h 14:50 after the change",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmTemp, 1 h 15:10 after it",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "AlmTemp, 1.8 K below",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ]
+}

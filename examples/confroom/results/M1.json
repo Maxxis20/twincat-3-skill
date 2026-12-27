@@ -1,0 +1,118 @@
+{
+ "test": "M1",
+ "what": "forced mode: only 1, 2, 3; it ends after its time and does not come back; 0 hours = never",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:00",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "Mode",
+   "expected": 3,
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "Mode",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "Forced",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "air requested",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "Mode",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "Forced",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "air requested",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Mode",
+   "expected": 3,
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "Forced",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "air requested",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Mode, 7 written",
+   "expected": 3,
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "Forced",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Mode, -1 written",
+   "expected": 3,
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "Forced",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Mode, 5 s before the end of 4 h",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "Mode, 5 s after it",
+   "expected": 3,
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "Mode, time made longer afterwards",
+   "expected": 3,
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "Mode, a day later with 0 h",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  }
+ ]
+}

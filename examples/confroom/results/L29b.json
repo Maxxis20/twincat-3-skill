@@ -1,0 +1,40 @@
+{
+ "test": "L29b",
+ "what": "the valves beside two plain PI without any tracking: one wrong reading, then extra heat for 15 min; set value from 19 to 21",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:58",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "one call +10 K: largest difference to the plain PI from 20 s to 30 min after it, %, + = too open",
+   "expected": "-2.0 to 2.0",
+   "got": 0.32181,
+   "ok": true
+  },
+  {
+   "check": "standby, no demand: heating",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "standby to occupied: heating starts with its P part of 30.0 %, difference in %, + = too open",
+   "expected": "-5.0 to 5.0",
+   "got": 0.025,
+   "ok": true
+  },
+  {
+   "check": "and that is more than nothing, %",
+   "expected": "10.0 to 100.0",
+   "got": 30.0,
+   "ok": true
+  }
+ ],
+ "notes": {
+  "1.5 kW for 15 min: valve against the plain PI, from and to, %, + = too open": "-52.3, -0.1",
+  "minutes more than 5 % too closed, too open": "119, 0",
+  "coldest, degC": 19.268,
+  "a second room on a plain PI, coldest, degC": 20.189
+ }
+}

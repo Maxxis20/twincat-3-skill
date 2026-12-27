@@ -1,0 +1,130 @@
+{
+ "test": "V5",
+ "what": "condensation guard: dew point against the chilled water, 60 s on and off, fails to the safe side, no wind-up",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:01",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "cooling",
+   "expected": "20.0 to 100.0",
+   "got": 66.9,
+   "ok": true
+  },
+  {
+   "check": "Dew",
+   "expected": "16.863 to 17.463",
+   "got": 17.16,
+   "ok": true
+  },
+  {
+   "check": "GuardOn, after 15 s",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "GuardOn, after 75 s",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "cooling shut",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Guard",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "AlmCond, just begun",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmCond, 10 min later",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "Ilk",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "GuardOn, dry for 45 s",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "GuardOn, dry for 85 s",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "cooling opens from 0: largest step, %",
+   "expected": "0.0 to 10.0",
+   "got": 0.50625,
+   "ok": true
+  },
+  {
+   "check": "cooling a minute later",
+   "expected": "0.5 to 20.0",
+   "got": 3.0375,
+   "ok": true
+  },
+  {
+   "check": "GuardOn, humidity faulted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "cooling",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "AlmCond, the sensor alarm is enough",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmSens",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "GuardOn, humid, no cooling wanted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "Guard",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmCond",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+{
+ "test": "K2",
+ "what": "a sensor that comes late after the start: valves shut, no alarm, nothing in the trend; one that never comes: fault after a minute",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:01",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "heating, no value yet",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "no sensor alarm",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "page: waits, not a fault position",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "points of the trend",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "temperature is good",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "heating starts from the bottom",
+   "expected": "0.0 to 40.0",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "lower end of the trend",
+   "expected": "15.0 to 19.0",
+   "got": 18.0,
+   "ok": true
+  },
+  {
+   "check": "never a value: fault position",
+   "expected": 30.0,
+   "got": 30.0,
+   "ok": true
+  },
+  {
+   "check": "and the page says so",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "and the alarm",
+   "expected": true,
+   "got": true,
+   "ok": true
+  }
+ ]
+}

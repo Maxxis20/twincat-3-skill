@@ -1,0 +1,22 @@
+{
+ "test": "K5",
+ "what": "the same forced mode chosen again starts its 4 h again",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:01",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "still forced",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "4 h after the second choice",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ]
+}

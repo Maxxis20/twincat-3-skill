@@ -1,0 +1,166 @@
+{
+ "test": "L29g",
+ "what": "heating by hand at 100 % until the room stands above its cooling set value, or a short time in mild weather; then automatic; beside a second room on plain PI controllers",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:59",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "12 degC outdoors, 20 min: the valve before, %",
+   "expected": "10.0 to 95.0",
+   "got": 39.316,
+   "ok": true
+  },
+  {
+   "check": "12 degC outdoors, 20 min: room short of its set value, more than with the plain PI, K",
+   "expected": "-0.5 to 0.6",
+   "got": 0.13153,
+   "ok": true
+  },
+  {
+   "check": "12 degC outdoors, 20 min: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": -0.44355,
+   "ok": true
+  },
+  {
+   "check": "12 degC outdoors, 20 min: beyond it again after it first asked, K",
+   "expected": "0.0 to 2.0",
+   "got": 0.29939,
+   "ok": true
+  },
+  {
+   "check": "12 degC outdoors, 20 min: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "12 degC outdoors, 60 min: the valve before, %",
+   "expected": "10.0 to 95.0",
+   "got": 39.316,
+   "ok": true
+  },
+  {
+   "check": "12 degC outdoors, 60 min: room short of its set value, more than with the plain PI, K",
+   "expected": "-0.5 to 0.6",
+   "got": 0.11012,
+   "ok": true
+  },
+  {
+   "check": "12 degC outdoors, 60 min: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": -0.087631,
+   "ok": true
+  },
+  {
+   "check": "12 degC outdoors, 60 min: beyond it again after it first asked, K",
+   "expected": "0.0 to 2.0",
+   "got": 0.39031,
+   "ok": true
+  },
+  {
+   "check": "12 degC outdoors, 60 min: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "6 degC outdoors, 60 min: the valve before, %",
+   "expected": "10.0 to 95.0",
+   "got": 59.316,
+   "ok": true
+  },
+  {
+   "check": "6 degC outdoors, 60 min: room short of its set value, more than with the plain PI, K",
+   "expected": "-0.5 to 0.6",
+   "got": 0.24936,
+   "ok": true
+  },
+  {
+   "check": "6 degC outdoors, 60 min: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": -0.061107,
+   "ok": true
+  },
+  {
+   "check": "6 degC outdoors, 60 min: beyond it again after it first asked, K",
+   "expected": "0.0 to 2.0",
+   "got": 0.24101,
+   "ok": true
+  },
+  {
+   "check": "6 degC outdoors, 60 min: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "20 degC outdoors, 1 min: the valve before, %",
+   "expected": "10.0 to 95.0",
+   "got": 12.649,
+   "ok": true
+  },
+  {
+   "check": "20 degC outdoors, 1 min: room short of its set value, more than with the plain PI, K",
+   "expected": "-0.5 to 0.6",
+   "got": 0.0020566,
+   "ok": true
+  },
+  {
+   "check": "20 degC outdoors, 1 min: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": -0.070951,
+   "ok": true
+  },
+  {
+   "check": "20 degC outdoors, 1 min: beyond it again after it first asked, K",
+   "expected": "0.0 to 2.0",
+   "got": 1.8371,
+   "ok": true
+  },
+  {
+   "check": "20 degC outdoors, 1 min: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "both valves open, latched",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ],
+ "notes": {
+  "12 degC outdoors, 20 min: room beyond its set value when let go, K": 3.19,
+  "12 degC outdoors, 20 min: valve before, %": 39.316,
+  "12 degC outdoors, 20 min: room short of its set value, plain PI, K": "0.13, 0.00",
+  "12 degC outdoors, 20 min: room beyond its set value in the whole time, plain PI, K": "3.26, 3.70",
+  "12 degC outdoors, 20 min: beyond it again after it first asked, plain PI, K": "0.30, 0.00",
+  "12 degC outdoors, 20 min: valve against the plain PI, from and to, %, + = too open": "-98, +35",
+  "12 degC outdoors, 20 min: minutes more than 5 % too closed, too open": "21, 25",
+  "12 degC outdoors, 60 min: room beyond its set value when let go, K": 6.91,
+  "12 degC outdoors, 60 min: valve before, %": 39.316,
+  "12 degC outdoors, 60 min: room short of its set value, plain PI, K": "0.11, 0.00",
+  "12 degC outdoors, 60 min: room beyond its set value in the whole time, plain PI, K": "6.92, 7.01",
+  "12 degC outdoors, 60 min: beyond it again after it first asked, plain PI, K": "0.39, 0.00",
+  "12 degC outdoors, 60 min: valve against the plain PI, from and to, %, + = too open": "-98, +39",
+  "12 degC outdoors, 60 min: minutes more than 5 % too closed, too open": "31, 20",
+  "6 degC outdoors, 60 min: room beyond its set value when let go, K": 4.63,
+  "6 degC outdoors, 60 min: valve before, %": 59.316,
+  "6 degC outdoors, 60 min: room short of its set value, plain PI, K": "0.25, 0.00",
+  "6 degC outdoors, 60 min: room beyond its set value in the whole time, plain PI, K": "4.63, 4.69",
+  "6 degC outdoors, 60 min: beyond it again after it first asked, plain PI, K": "0.24, 0.00",
+  "6 degC outdoors, 60 min: valve against the plain PI, from and to, %, + = too open": "-99, +39",
+  "6 degC outdoors, 60 min: minutes more than 5 % too closed, too open": "20, 28",
+  "20 degC outdoors, 1 min: room beyond its set value when let go, K": 0.07,
+  "20 degC outdoors, 1 min: valve before, %": 12.649,
+  "20 degC outdoors, 1 min: room short of its set value, plain PI, K": "0.00, 0.00",
+  "20 degC outdoors, 1 min: room beyond its set value in the whole time, plain PI, K": "1.84, 1.91",
+  "20 degC outdoors, 1 min: beyond it again after it first asked, plain PI, K": "1.84, 0.00",
+  "20 degC outdoors, 1 min: valve against the plain PI, from and to, %, + = too open": "-99, +60",
+  "20 degC outdoors, 1 min: minutes more than 5 % too closed, too open": "8, 20"
+ }
+}

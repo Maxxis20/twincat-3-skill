@@ -1,0 +1,64 @@
+{
+ "test": "Q3",
+ "what": "cooling assist, humidity demand, and set values that would give no ramp",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:00",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "cooling",
+   "expected": "95.0 to 100.0",
+   "got": 100.0,
+   "ok": true
+  },
+  {
+   "check": "cooling assist: airflow",
+   "expected": "81.0 to 96.0",
+   "got": 96.0,
+   "ok": true
+  },
+  {
+   "check": "QWhy",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "supply air warmer than the room: no assist",
+   "expected": "38.0 to 46.0",
+   "got": 38.0,
+   "ok": true
+  },
+  {
+   "check": "65 %RH: half of the ramp",
+   "expected": "66.0 to 68.0",
+   "got": 67.0,
+   "ok": true
+  },
+  {
+   "check": "QWhy",
+   "expected": 3,
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "ParLim, limit below the set value",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "900 ppm: minimum",
+   "expected": 38.0,
+   "got": 38.0,
+   "ok": true
+  },
+  {
+   "check": "1060 ppm: maximum",
+   "expected": 96.0,
+   "got": 96.0,
+   "ok": true
+  }
+ ]
+}

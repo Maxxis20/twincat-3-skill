@@ -1,0 +1,64 @@
+{
+ "test": "S5",
+ "what": "one sample missing now and then does not start the delays of the airflow alarm, the rogue zone and the link alarm again; one good sample does not end a dead link",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:00",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "AlmVav, Sim.ErrQ, 70 s",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmVav, Env.AhuOk, 140 s",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmVav, Env.Run, 210 s",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmVav, Sim.ErrQ, 280 s",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmVav, after 320 s",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "Rogue, after 31 min with the alarm",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "AlmLink, only single samples missing",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmLink, 35 s without airflow but for one sample",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "AlmLink, 6 s after the link is back",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ]
+}

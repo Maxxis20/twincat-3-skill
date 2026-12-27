@@ -1,0 +1,34 @@
+{
+ "test": "L31b",
+ "what": "the running feedback of the fan is missing in one call of 0.5 s; the same floor from the same start without that beside it",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:59",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "the fan runs on, no fault",
+   "expected": [
+    true,
+    false
+   ],
+   "got": [
+    true,
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "speed of the fan, largest difference to the other run in 2 min, %, + = faster",
+   "expected": "-1.0 to 1.0",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "duct pressure, largest difference, Pa, + = higher",
+   "expected": "-2.0 to 2.0",
+   "got": 0.0,
+   "ok": true
+  }
+ ]
+}

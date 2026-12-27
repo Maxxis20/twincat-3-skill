@@ -1,0 +1,46 @@
+{
+ "test": "Z5",
+ "what": "trend: points from before a long gap would stand at a wrong time, so they go",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:01",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "points after an hour",
+   "expected": "19 to 22",
+   "got": 20,
+   "ok": true
+  },
+  {
+   "check": "the clock jumps while the program runs: nothing goes",
+   "expected": "21 to 22",
+   "got": 22,
+   "ok": true
+  },
+  {
+   "check": "points after a gap",
+   "expected": "1 to 2",
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "points 30 min later",
+   "expected": "10 to 12",
+   "got": 11,
+   "ok": true
+  },
+  {
+   "check": "dead sensor, short stop: the points stay",
+   "expected": "10 to 12",
+   "got": 11,
+   "ok": true
+  },
+  {
+   "check": "dead sensor, long stop: no old curve",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  }
+ ]
+}

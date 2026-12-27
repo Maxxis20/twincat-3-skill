@@ -1,0 +1,52 @@
+{
+ "test": "R1",
+ "what": "unoccupied: settles on its own set values, no airflow",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:58",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "Mode",
+   "expected": 3,
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "SpH",
+   "expected": 16.0,
+   "got": 16.0,
+   "ok": true
+  },
+  {
+   "check": "SpC",
+   "expected": 28.0,
+   "got": 28.0,
+   "ok": true
+  },
+  {
+   "check": "T",
+   "expected": "15.7 to 16.3",
+   "got": 15.992,
+   "ok": true
+  },
+  {
+   "check": "cooling valve",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "airflow set value",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "nAlm",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+ "test": "L29i",
+ "what": "a start with the load of a colder day (heating 79 %, then warmer outdoors); a first start from empty memory in a room of 15 degC",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:00",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "load of 0 degC kept, start at 16 degC outdoors: room beyond its set value, more than a plain PI with the same load, K",
+   "expected": "-5.0 to 0.5",
+   "got": 0.0071518,
+   "ok": true
+  },
+  {
+   "check": "load of 0 degC kept, start at 20 degC outdoors: room beyond its set value, more than a plain PI with the same load, K",
+   "expected": "-5.0 to 0.5",
+   "got": -0.039142,
+   "ok": true
+  },
+  {
+   "check": "empty memory, 0 degC outdoors: from 15 to 20.8 degC, min",
+   "expected": "20.0 to 90.0",
+   "got": 66.5,
+   "ok": true
+  },
+  {
+   "check": "empty memory, 12 degC outdoors: from 15 to 20.8 degC, min",
+   "expected": "20.0 to 90.0",
+   "got": 57.0,
+   "ok": true
+  }
+ ],
+ "notes": {
+  "16 degC outdoors: room beyond its set value, plain PI, K": "1.13, 1.13",
+  "20 degC outdoors: room beyond its set value, plain PI, K": "1.36, 1.39"
+ }
+}

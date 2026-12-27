@@ -1,0 +1,156 @@
+{
+ "test": "L31c",
+ "what": "the temperature signal missing for 10 s and 60 s: fault position and the way back, beside a second room on plain PI controllers with a good signal",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:00",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "heating, 10 s: room short of its set value, K",
+   "expected": "0.0 to 1.5",
+   "got": 1.0785,
+   "ok": true
+  },
+  {
+   "check": "heating, 10 s: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": -0.0019799,
+   "ok": true
+  },
+  {
+   "check": "heating, 10 s: beyond it again after it first asked, K",
+   "expected": "0.0 to 0.50198",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "heating, 10 s: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "heating, 10 s: no sensor alarm any more",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "heating, 60 s: room short of its set value, K",
+   "expected": "0.0 to 1.5",
+   "got": 1.0729,
+   "ok": true
+  },
+  {
+   "check": "heating, 60 s: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": -0.0019818,
+   "ok": true
+  },
+  {
+   "check": "heating, 60 s: beyond it again after it first asked, K",
+   "expected": "0.0 to 0.50198",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "heating, 60 s: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "heating, 60 s: no sensor alarm any more",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "cooling, 10 s: room short of its set value, K",
+   "expected": "0.0 to 1.5",
+   "got": 0.93585,
+   "ok": true
+  },
+  {
+   "check": "cooling, 10 s: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": -0.0013556,
+   "ok": true
+  },
+  {
+   "check": "cooling, 10 s: beyond it again after it first asked, K",
+   "expected": "0.0 to 0.50136",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "cooling, 10 s: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "cooling, 10 s: no sensor alarm any more",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "cooling, 60 s: room short of its set value, K",
+   "expected": "0.0 to 1.5",
+   "got": 1.0366,
+   "ok": true
+  },
+  {
+   "check": "cooling, 60 s: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": -0.0013622,
+   "ok": true
+  },
+  {
+   "check": "cooling, 60 s: beyond it again after it first asked, K",
+   "expected": "0.0 to 0.50136",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "cooling, 60 s: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "cooling, 60 s: no sensor alarm any more",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ],
+ "notes": {
+  "heating, 10 s: valve before, %": 79.316,
+  "heating, 10 s: room short of its set value, plain PI, K": "1.08, 0.00",
+  "heating, 10 s: room beyond its set value in the whole time, plain PI, K": "0.00, 0.00",
+  "heating, 10 s: beyond it again after it first asked, plain PI, K": "0.00, 0.00",
+  "heating, 10 s: valve against the plain PI, from and to, %, + = too open": "-50, +5",
+  "heating, 10 s: minutes more than 5 % too closed, too open": "14, 10",
+  "heating, 60 s: valve before, %": 79.316,
+  "heating, 60 s: room short of its set value, plain PI, K": "1.07, 0.00",
+  "heating, 60 s: room beyond its set value in the whole time, plain PI, K": "0.00, 0.00",
+  "heating, 60 s: beyond it again after it first asked, plain PI, K": "0.00, 0.00",
+  "heating, 60 s: valve against the plain PI, from and to, %, + = too open": "-49, +5",
+  "heating, 60 s: minutes more than 5 % too closed, too open": "12, 10",
+  "cooling, 10 s: valve before, %": 40.779,
+  "cooling, 10 s: room short of its set value, plain PI, K": "0.94, 0.00",
+  "cooling, 10 s: room beyond its set value in the whole time, plain PI, K": "0.00, 0.00",
+  "cooling, 10 s: beyond it again after it first asked, plain PI, K": "0.00, 0.00",
+  "cooling, 10 s: valve against the plain PI, from and to, %, + = too open": "-41, +2",
+  "cooling, 10 s: minutes more than 5 % too closed, too open": "11, 0",
+  "cooling, 60 s: valve before, %": 40.779,
+  "cooling, 60 s: room short of its set value, plain PI, K": "1.04, 0.00",
+  "cooling, 60 s: room beyond its set value in the whole time, plain PI, K": "0.00, 0.00",
+  "cooling, 60 s: beyond it again after it first asked, plain PI, K": "0.00, 0.00",
+  "cooling, 60 s: valve against the plain PI, from and to, %, + = too open": "-41, +2",
+  "cooling, 60 s: minutes more than 5 % too closed, too open": "10, 0"
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "test": "F12",
+ "what": "acknowledge in the pass of a new alarm; an alarm before the clock is there gets its time later; a fan fault can be reset",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:59",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "no time yet",
+   "expected": "",
+   "got": "",
+   "ok": true
+  },
+  {
+   "check": "the time came",
+   "expected": "10 to 31",
+   "got": 20,
+   "ok": true
+  },
+  {
+   "check": "line 1 is the new alarm",
+   "expected": "Cooling valve fault",
+   "got": "Cooling valve fault",
+   "ok": true
+  },
+  {
+   "check": "line 2 is acknowledged",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Run, fan fault",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Run, fault over, not reset",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Run, after the reset",
+   "expected": true,
+   "got": true,
+   "ok": true
+  }
+ ]
+}

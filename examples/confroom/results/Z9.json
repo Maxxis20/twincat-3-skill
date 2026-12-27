@@ -1,0 +1,52 @@
+{
+ "test": "Z9",
+ "what": "a valve that the operator shut by hand is not shown as held by the guard or the other valve",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:00",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "GuardOn",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "Guard",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmCond",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Guard, automatic again",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "cooling by hand",
+   "expected": 40.0,
+   "got": 40.0,
+   "ok": true
+  },
+  {
+   "check": "Ilk",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Ilk, heating automatic: the cooling by hand holds it shut",
+   "expected": true,
+   "got": true,
+   "ok": true
+  }
+ ]
+}

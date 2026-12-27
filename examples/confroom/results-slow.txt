@@ -1,0 +1,8 @@
+# TwinCAT System 3.1.4026, 2026-12-27 11:42
+   program: confroom d85bb252df30, DevLib 04394edad94d, 8 rooms
+test_M0_program                      0.0 s  PASS
+   9540 writes in 47 s, 386400 passes of the room, the PLC runs; set values outside: []; valves 64.0 and 0.0 %, air 12.0 l/s
+test_M1_inside_the_pass             48.1 s  PASS
+   840 presses of 7 buttons, without effect: {}
+test_M3_buttons                     62.2 s  PASS
+3 of 3 passed

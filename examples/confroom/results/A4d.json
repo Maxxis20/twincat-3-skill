@@ -1,0 +1,37 @@
+{
+ "test": "A4d",
+ "what": "A4d: NaN, infinity and 3E38 into what a room remembers, the insides of the library's blocks included",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:01",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "numbers that stayed wrong",
+   "expected": [],
+   "got": [],
+   "ok": true
+  },
+  {
+   "check": "T, two hours later",
+   "expected": "20.0 to 25.0",
+   "got": 21.009,
+   "ok": true
+  },
+  {
+   "check": "nAlm, two hours later",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "both valves open, latched",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ],
+ "notes": {
+  "numbers written": 78
+ }
+}

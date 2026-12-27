@@ -1,0 +1,82 @@
+{
+ "test": "Q4",
+ "what": "airflow alarm: only with the unit running for 5 min and pressure in the duct; rogue zone after 30 min",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:00",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "AlmVav",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmVav 15 s before the end of 300 s",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmVav 15 s after it",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "Damper",
+   "expected": "99.0 to 100.0",
+   "got": 100.0,
+   "ok": true
+  },
+  {
+   "check": "Rogue",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Rogue, 28.5 min with the alarm",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Rogue, 31 min",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "AlmVav, 30 Pa in the duct",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Rogue",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmVav, unit stopped",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmVav, 590 s after its start",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmVav, 610 s after it",
+   "expected": true,
+   "got": true,
+   "ok": true
+  }
+ ]
+}

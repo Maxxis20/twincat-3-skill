@@ -1,0 +1,77 @@
+# the floor and its pop-ups by mouse. Before it: tc.sh test <id> prep_floor.py
+until 8 TcHmi.Controls.get('TCR103')?.getText().indexOf('°C')>0
+until 3 TcHmi.Controls.get('NAggT')?.getText().indexOf('7 of 8')==0
+until 1 TcHmi.Controls.get('FCR105')?.getVisibility()=='Visible' && TcHmi.Controls.get('TCR105')?.getVisibility()!='Visible'
+until 1 TcHmi.Controls.get('WFOCR104')?.getVisibility()=='Visible' && TcHmi.Controls.get('WROCR105')?.getVisibility()=='Visible'
+shot floor.png
+click bCR103
+wait 1
+until 3 TcHmi.Controls.get('FpCR103.FpTag')?.getText()=='CR103'
+shot room-CR103.png
+# the other look: same values, the open room stays open
+click bLook
+wait 3
+until 8 TcHmi.Controls.get('bLook')?.getText()=='Dark mode' && TcHmi.Controls.get('TCR103')?.getText().indexOf('°C')>0
+until 3 TcHmi.Controls.get('FpCR103.FpTag')?.getText()=='CR103' && TcHmi.Controls.get('FpCR103.FpT')?.getText().length>2
+shot room-CR103-light.png
+click FpCR103.bClose
+wait 1
+shot floor-light.png
+# the browser keeps it over a new start of the page
+until 1 localStorage.getItem('confroom.look')=='light'
+js TcHmi.View.load('Desktop.view')
+wait 3
+until 8 TcHmi.Controls.get('bLook')?.getText()=='Dark mode'
+click bLook
+wait 3
+until 8 TcHmi.Controls.get('bLook')?.getText()=='Light mode' && localStorage.getItem('confroom.look')=='dark'
+click bCR103
+wait 1
+# a write goes to the room that is open, and to no other
+click FpCR103.InHOcc
+type 21.5
+click FpCR103.FpLabel
+wait 1
+click FpCR103.bHvMan
+wait 1
+until 3 TcHmi.Controls.get('WBYCR103')?.getVisibility()=='Visible' && TcHmi.Controls.get('WBYCR107')?.getVisibility()!='Visible'
+click FpCR103.bHvAuto
+until 3 TcHmi.Controls.get('WBYCR103')?.getVisibility()!='Visible'
+click FpCR103.bClose
+wait 1
+click bCR107
+wait 1
+until 3 TcHmi.Controls.get('FpCR107.InHOcc')?.getValue()==21
+click FpCR107.bMode2
+until 3 TcHmi.Controls.get('MCR107')?.getText()=='standby' && TcHmi.Controls.get('MCR103')?.getText()=='occupied'
+shot room-CR107.png
+click FpCR107.bMode0
+until 3 TcHmi.Controls.get('MCR107')?.getText()=='occupied'
+click bCR105
+wait 1
+shot room-CR105-fault.png
+click FpCR105.bAck
+click FpCR105.bClose
+wait 1
+until 3 TcHmi.Controls.get('FlSeen')?.getVisibility()=='Visible'
+click bWeek
+wait 1
+shot week.png
+click InHol4D1
+type 40
+click WeekBox
+wait 1
+# 40 is over the limit of the box
+until 2 TcHmi.Controls.get('InHol4D1')?.getValue()<=31
+click bWeekSet
+wait 1
+click bWeekClose
+wait 1
+until 3 TcHmi.Controls.get('MCR101')?.getText()=='standby'
+click bSched2
+until 5 TcHmi.Controls.get('MCR101')?.getText()=='unoccupied'
+until 5 TcHmi.Controls.get('FlAfter')?.getText().indexOf('AFTER HOURS')==0
+click bSched0
+click bAckAll
+until 5 TcHmi.Controls.get('FlList')?.getText().indexOf(', 0 not')>0
+until 3 TcHmi.Controls.get('FlSeen')?.getVisibility()=='Visible' && TcHmi.Controls.get('FlSeen')?.getText()=='1 alarm on'

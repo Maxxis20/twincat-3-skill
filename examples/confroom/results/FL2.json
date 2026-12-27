@@ -1,0 +1,154 @@
+{
+ "test": "FL2",
+ "what": "schedule: opens at 7, closes at 18, the unit follows; a room in use at night gets air",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:58",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "Sched",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Run",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Sched, 06:59",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Sched, 07:00",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "Run",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "mode of CR101",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "Sched, 17:59",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "mode of CR101, 18:00",
+   "expected": 3,
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "mode of CR102, 18:00",
+   "expected": 3,
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "mode of CR103, 18:00",
+   "expected": 3,
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "mode of CR104, 18:00",
+   "expected": 3,
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "mode of CR105, 18:00",
+   "expected": 3,
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "mode of CR106, 18:00",
+   "expected": 3,
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "mode of CR107, 18:00",
+   "expected": 3,
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "mode of CR108, 18:00",
+   "expected": 3,
+   "got": 3,
+   "ok": true
+  },
+  {
+   "check": "RunReq",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Run",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AfterHours",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "Run, movement at 19:00",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "airflow of CR104",
+   "expected": "30.0 to 45.0",
+   "got": 38.0,
+   "ok": true
+  },
+  {
+   "check": "RunReq, 29:50 after the last movement: 15 min hold and 15 min run-on",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "nOcc",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "RunReq, 30:10 after it",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Run, CR102 forced to occupied",
+   "expected": true,
+   "got": true,
+   "ok": true
+  }
+ ]
+}

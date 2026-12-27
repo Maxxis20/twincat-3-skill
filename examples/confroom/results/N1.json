@@ -1,0 +1,34 @@
+{
+ "test": "N1",
+ "what": "a NaN, an infinity and 3E38 in every setting: the last good number comes back, the PLC runs",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:01",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "numbers written",
+   "expected": 436,
+   "got": 436,
+   "ok": true
+  },
+  {
+   "check": "PLC state",
+   "expected": 5,
+   "got": 5,
+   "ok": true
+  },
+  {
+   "check": "heating after it is a number",
+   "expected": "0.0 to 100.0",
+   "got": 39.243,
+   "ok": true
+  },
+  {
+   "check": "trace latch",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ]
+}

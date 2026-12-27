@@ -1,0 +1,40 @@
+{
+ "test": "V2",
+ "what": "back to automatic: shut at once without demand, never a step towards open",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:59",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "heating by hand",
+   "expected": 100.0,
+   "got": 100.0,
+   "ok": true
+  },
+  {
+   "check": "no demand: shut within a second",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "with demand: goes on from 40 %",
+   "expected": "40.0 to 45.0",
+   "got": 40.737,
+   "ok": true
+  },
+  {
+   "check": "largest step towards open, %",
+   "expected": "0.0 to 2.0",
+   "got": 0.0062523,
+   "ok": true
+  },
+  {
+   "check": "least heating",
+   "expected": "38.0 to 41.0",
+   "got": 40.0,
+   "ok": true
+  }
+ ]
+}

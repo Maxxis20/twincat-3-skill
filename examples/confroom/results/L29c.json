@@ -1,0 +1,94 @@
+{
+ "test": "L29c",
+ "what": "what the wait of 120 s must not break: heating to cooling and back, by hand, a sensor fault, no valve open without demand",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:00",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "0.5 K too cold: heating",
+   "expected": "5.0 to 100.0",
+   "got": 11.05,
+   "ok": true
+  },
+  {
+   "check": "a minute after the change to 1 K too warm: heating",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "cooling opens without waiting",
+   "expected": "0.5 to 100.0",
+   "got": 19.643,
+   "ok": true
+  },
+  {
+   "check": "and back, a minute later: cooling",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "heating opens without waiting",
+   "expected": "0.5 to 100.0",
+   "got": 21.67,
+   "ok": true
+  },
+  {
+   "check": "cooling by hand in a cold room",
+   "expected": 40.0,
+   "got": 40.0,
+   "ok": true
+  },
+  {
+   "check": "back to automatic: cooling shut within a second",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "and heating works again within 30 s",
+   "expected": "0.5 to 100.0",
+   "got": 0.75,
+   "ok": true
+  },
+  {
+   "check": "no demand: heating",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "sensor fault inside the 120 s: heating at its fault position",
+   "expected": 30.0,
+   "got": 30.0,
+   "ok": true
+  },
+  {
+   "check": "healed without demand: heating",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "half an hour between the set values: heating at most",
+   "expected": "0.0 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "cooling at most",
+   "expected": "0.0 to 0.5",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "both valves open, latched",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ]
+}

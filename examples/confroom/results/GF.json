@@ -1,0 +1,76 @@
+{
+ "test": "GF",
+ "what": "the floor: pressure set value and run-on start again where they were; a setting put back shows",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:59",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "PSp, nan in it",
+   "expected": "125.0 to 135.0",
+   "got": 131.0,
+   "ok": true
+  },
+  {
+   "check": "PSp, inf in it",
+   "expected": "125.0 to 135.0",
+   "got": 131.0,
+   "ok": true
+  },
+  {
+   "check": "PSp, 3e+38 in it",
+   "expected": "125.0 to 135.0",
+   "got": 131.0,
+   "ok": true
+  },
+  {
+   "check": "RunOnLeft, nan in the run-on",
+   "expected": "594.5 to 599.5",
+   "got": 598.5,
+   "ok": true
+  },
+  {
+   "check": "RunReq",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "RunOnLeft, inf in the run-on",
+   "expected": "593.5 to 598.5",
+   "got": 597.5,
+   "ok": true
+  },
+  {
+   "check": "RunReq",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "RunOnLeft, 3e+38 in the run-on",
+   "expected": "592.5 to 597.5",
+   "got": 596.5,
+   "ok": true
+  },
+  {
+   "check": "RunReq",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "ParCut",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "ParCut, a setting that was no number",
+   "expected": true,
+   "got": true,
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,226 @@
+{
+ "test": "S1",
+ "what": "every way a sensor can fail, for each of the three",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:00",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "T, bad status: 2 s before",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "T, bad status: faulted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "T, bad status: good again",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "T, out of range: 2 s before",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "T, out of range: faulted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "T, out of range: good again",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "T, no number: 2 s before",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "T, no number: faulted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "T, no number: good again",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "T, no new readings: 2 s before",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "T, no new readings: faulted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "T, no new readings: good again",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "CO2, bad status: 2 s before",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "CO2, bad status: faulted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "CO2, bad status: good again",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "CO2, out of range: 2 s before",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "CO2, out of range: faulted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "CO2, out of range: good again",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "CO2, no number: 2 s before",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "CO2, no number: faulted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "CO2, no number: good again",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "CO2, no new readings: 2 s before",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "CO2, no new readings: faulted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "CO2, no new readings: good again",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "RH, bad status: 2 s before",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "RH, bad status: faulted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "RH, bad status: good again",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "RH, out of range: 2 s before",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "RH, out of range: faulted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "RH, out of range: good again",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "RH, no number: 2 s before",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "RH, no number: faulted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "RH, no number: good again",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "RH, no new readings: 2 s before",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "RH, no new readings: faulted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "RH, no new readings: good again",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ]
+}

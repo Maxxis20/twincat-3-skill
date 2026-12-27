@@ -85,8 +85,14 @@ $T hmi-shot img/end1.png 1600x900 page.steps && $T hmi-shot img/end2.png 1600x90
 stops it while the output is at a limit and the error pushes further. It judges the output of the call before: one spike of a single call is integrated once, as in a controller without limits (a spike of 60 % at `Kp` 2, `Ti` 120 s, 0.1 s: 0.1 %; at `Kp` 10, `Ti` 1 s: 60 %). The D part starts at 0. What that gives up: while the measurement moves steadily, the D part builds up again within `Td` / 10 and the output makes that small move; with
 `Kp` 2, `Td` 10 s and 0.1 % per second it is 2 %. Tests: P14, and P15 side by side with a plain controller in 90 cases.
 
+**Known property, not repaired yet: that integral comes from one reading.** The P part is taken from the measurement of the one call in which the controller is let go (Manual to Auto, end of tracking, a measurement that heals). If just that
+reading is wrong, the output drifts away and only `Ti` brings it back. Measured in the PLC beside a second loop alike without it (`Kp` 2, `Ti` 120 s, output 70.7 %, by hand for a minute, then Auto): reading 10 % of the range too high for one
+call of 0.1 s, output 20 % off, more than 1 % off for 408 s, level 5.1 % of the range off; 3 % too high: 6 %, 112 s, 1.5 %. **A filter in front helps against a single reading**: the same 10 % for 0.1 s at the transmitter, before the filter of
+`LibAnalog` (`FiltT` 2 s): 0.9 %; for 2 s: 11.8 %, but within 1 % after 6 s; for 10 s: 18.9 %, 76 s. (All numbers of this paragraph are from lab runs, no record shipped.) The larger `Kp`, the worse. So give a controller a filtered measurement.
+
 **`BadAct` 0 holds the last output, whatever it was.** If the measurement jumps before it is reported bad, the P and D part of that jump are in the output that is held: with `Td` 10 s it can be 100 % where 50 % was right, and after the
-healing only `Ti` brings it back. The default, `BadAct` 1 with `SafeOut`, holds nothing. This follows from the program; there is no test for it.
+healing only `Ti` brings it back. The default, `BadAct` 1 with `SafeOut`, holds nothing. This follows from the program; there is no test for it. The last reading before a sensor leaves its range is often wild: in an offline model of
+this law (`Kp` 20 %/K, `Ti` 400 s) one reading 10 K wrong just before the fault put the held output from 45 to 0 %, and the temperature was 1.1 K off after 5 s of fault, 2.9 K after 600 s.
 
 **Repaired faults of this controller**, all in the first public version (library checksum 53c8b11e6321; the one of this version is in `results.txt`). After Manual to Auto with a large error, one bad sample of the measurement made a limit on the integral
 pull it in: output wrong by up to 50 % for the time of `Ti`. And a jump of the measurement shortly before Auto, with a D part, was cancelled by the integral and then died away: wrong by up to 82 %. And one number written into the integral during such a jump made the output wrong by up to 100 %; now three copies vote. If you built the library before, build it again.

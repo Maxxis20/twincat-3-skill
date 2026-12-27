@@ -1,0 +1,70 @@
+{
+ "test": "R6",
+ "what": "alarm CO2 high with its delay and hysteresis; alarm sensor fault",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:58",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "AlmCO2 6 s before the end of 606 s",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmCO2 6 s after it",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "Unack",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "Unack, acknowledged",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmCO2, 1170 ppm",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "AlmCO2, 1140 ppm",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmSens 2 s before the end of 5 s",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmSens 2 s after it",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "AlmTemp",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmSens",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ]
+}

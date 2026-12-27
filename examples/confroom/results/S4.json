@@ -1,0 +1,28 @@
+{
+ "test": "S4",
+ "what": "the moisture of the room model stays when the room warms up",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:00",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "warmer by, K",
+   "expected": "3.0 to 30.0",
+   "got": 5.6566,
+   "ok": true
+  },
+  {
+   "check": "dew point moved by, K",
+   "expected": "-0.6 to 0.6",
+   "got": -0.068079,
+   "ok": true
+  },
+  {
+   "check": "relative humidity fell by, %",
+   "expected": "4.0 to 40.0",
+   "got": 11.532,
+   "ok": true
+  }
+ ]
+}

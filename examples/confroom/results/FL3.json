@@ -1,0 +1,105 @@
+{
+ "test": "FL3",
+ "what": "pressure reset: down on an empty floor, up with full rooms, never more than a step of 4 Pa, frozen when it must be",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:59",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "Frozen, under 5 min after the start of the unit",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "PSp",
+   "expected": 80.0,
+   "got": 80.0,
+   "ok": true
+  },
+  {
+   "check": "Frozen",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "PSp, an hour with an empty floor",
+   "expected": 50.0,
+   "got": 50.0,
+   "ok": true
+  },
+  {
+   "check": "LastStep, at its lower limit it does not move",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "P",
+   "expected": "47.0 to 53.0",
+   "got": 50.0,
+   "ok": true
+  },
+  {
+   "check": "full rooms: pressure set value",
+   "expected": "54.0 to 100.0",
+   "got": 66.0,
+   "ok": true
+  },
+  {
+   "check": "10 min more: up by at most 5 steps",
+   "expected": "0.0 to 20.0",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "largest step up",
+   "expected": 4.0,
+   "got": 4.0,
+   "ok": true
+  },
+  {
+   "check": "MaxDmp, where it ends",
+   "expected": "65.0 to 92.0",
+   "got": 88.077,
+   "ok": true
+  },
+  {
+   "check": "PSp",
+   "expected": "52.0 to 150.0",
+   "got": 66.0,
+   "ok": true
+  },
+  {
+   "check": "Run",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "PSp, unit stopped for 30 min",
+   "expected": 50.0,
+   "got": 50.0,
+   "ok": true
+  },
+  {
+   "check": "PSp, under 5 min after its start",
+   "expected": 50.0,
+   "got": 50.0,
+   "ok": true
+  },
+  {
+   "check": "PSp, reset off",
+   "expected": 80.0,
+   "got": 80.0,
+   "ok": true
+  }
+ ],
+ "notes": {
+  "PSp": 66.0,
+  "MaxDmp": 88.077,
+  "QSum": 680.0
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "test": "FL4",
+ "what": "a rogue zone does not drive the reset and is named; the air is what the unit delivers",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:59",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "MaxTag, still counted",
+   "expected": "CR103",
+   "got": "CR103",
+   "ok": true
+  },
+  {
+   "check": "Rogues",
+   "expected": "CR103 ",
+   "got": "CR103 ",
+   "ok": true
+  },
+  {
+   "check": "damper of CR103",
+   "expected": "95.0 to 100.0",
+   "got": 100.0,
+   "ok": true
+  },
+  {
+   "check": "MaxDmp",
+   "expected": "0.0 to 90.0",
+   "got": 8.0976,
+   "ok": true
+  },
+  {
+   "check": "PSp, 20 min later, not driven up",
+   "expected": "50.0 to 122.0",
+   "got": 102.0,
+   "ok": true
+  },
+  {
+   "check": "QSum, all dampers open, same fan speed",
+   "expected": "224.0 to 2000.0",
+   "got": 571.15,
+   "ok": true
+  },
+  {
+   "check": "P, then the pressure falls",
+   "expected": "5.0 to 70.0",
+   "got": 23.943,
+   "ok": true
+  }
+ ]
+}

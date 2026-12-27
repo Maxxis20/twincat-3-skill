@@ -1,0 +1,85 @@
+{
+ "test": "F13",
+ "what": "what a client or one lost sample must not do to the unit: its pressure controller set to cascade; the running feedback or the pressure status missing once",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:58",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "cascade written: the mode a minute later",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "duct pressure against its set value, Pa, + = too high",
+   "expected": "-5.0 to 5.0",
+   "got": -0.096466,
+   "ok": true
+  },
+  {
+   "check": "speed of the fan, %",
+   "expected": "47.309 to 67.309",
+   "got": 58.297,
+   "ok": true
+  },
+  {
+   "check": "running feedback missing once: the unit has run, s more",
+   "expected": "1.0 to 2.0",
+   "got": 1.5,
+   "ok": true
+  },
+  {
+   "check": "Frozen, running feedback missing once",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "pressure status missing once: the unit has run, s more",
+   "expected": "1.0 to 2.0",
+   "got": 2.0,
+   "ok": true
+  },
+  {
+   "check": "Frozen, pressure status missing once",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Frozen, no pressure for 8 s",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "airflow alarm of CR103, nFbLost once",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "airflow alarm of CR103, PLost once",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "airflow alarm of CR103, LinkOff once",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "airflow alarm of CR103 after 320 s without its air",
+   "expected": true,
+   "got": true,
+   "ok": true
+  }
+ ],
+ "notes": {
+  "before, Pa": 107.89
+ }
+}

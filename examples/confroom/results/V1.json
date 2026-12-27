@@ -1,0 +1,88 @@
+{
+ "test": "V1",
+ "what": "a valve by hand: the other one is shut whoever asks for it, and the page says so",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:59",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "heating, automatic",
+   "expected": "20.0 to 100.0",
+   "got": 49.547,
+   "ok": true
+  },
+  {
+   "check": "cooling by hand",
+   "expected": 40.0,
+   "got": 40.0,
+   "ok": true
+  },
+  {
+   "check": "heating held shut",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "heating held shut, 5 min later",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Ilk, 5 min later",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "CvMan",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "both by hand: heating",
+   "expected": 60.0,
+   "got": 60.0,
+   "ok": true
+  },
+  {
+   "check": "both by hand: cooling",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Ilk",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "temperature faulted: heating goes to its fault position",
+   "expected": 30.0,
+   "got": 30.0,
+   "ok": true
+  },
+  {
+   "check": "and back to the hand value",
+   "expected": 60.0,
+   "got": 60.0,
+   "ok": true
+  },
+  {
+   "check": "cooling by hand again",
+   "expected": 40.0,
+   "got": 40.0,
+   "ok": true
+  },
+  {
+   "check": "both valves open, latched",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ]
+}

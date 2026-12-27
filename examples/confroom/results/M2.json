@@ -1,0 +1,52 @@
+{
+ "test": "M2",
+ "what": "offset of the set values, dead band of at least 1 K",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:00",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "SpH",
+   "expected": 23.0,
+   "got": 23.0,
+   "ok": true
+  },
+  {
+   "check": "SpC",
+   "expected": 26.0,
+   "got": 26.0,
+   "ok": true
+  },
+  {
+   "check": "offset cut",
+   "expected": 3.0,
+   "got": 3.0,
+   "ok": true
+  },
+  {
+   "check": "SpH, unoccupied, without the offset",
+   "expected": 16.0,
+   "got": 16.0,
+   "ok": true
+  },
+  {
+   "check": "SpH",
+   "expected": 24.0,
+   "got": 24.0,
+   "ok": true
+  },
+  {
+   "check": "SpC",
+   "expected": 25.0,
+   "got": 25.0,
+   "ok": true
+  },
+  {
+   "check": "ParLim",
+   "expected": true,
+   "got": true,
+   "ok": true
+  }
+ ]
+}

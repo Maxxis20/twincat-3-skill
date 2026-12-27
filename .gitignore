@@ -12,6 +12,14 @@ __pycache__/
 !examples/dh-ex2/shot-normal.png
 !examples/dh-ex2/shot-fbd.png
 !examples/dh-ex2/shot-ld.png
+!examples/confroom/img/floor-light.png
+!examples/confroom/img/floor.png
+!examples/confroom/img/room-CR103-light.png
+!examples/confroom/img/room-CR103.png
+!examples/confroom/img/room-CR105-fault.png
+!examples/confroom/img/room-CR107.png
+!examples/confroom/img/room-styles.png
+!examples/confroom/img/week.png
 !examples/devlib/img/style1-running.png
 !examples/devlib/img/style2-running.png
 !examples/devlib/img/style1-trip-interlocks.png

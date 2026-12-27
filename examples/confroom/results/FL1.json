@@ -1,0 +1,250 @@
+{
+ "test": "FL1",
+ "what": "two rooms in use: only they answer; averages, lows and highs; the same with one sensor faulted, and with all of them",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:58",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "mode of CR101",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "mode of CR102",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "mode of CR103",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "mode of CR104",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "mode of CR105",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "mode of CR106",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "mode of CR107",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "mode of CR108",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "nOcc",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "T Avg, all good",
+   "expected": "19.289 to 19.489",
+   "got": 19.389,
+   "ok": true
+  },
+  {
+   "check": "T Lo, all good",
+   "expected": "18.777 to 18.977",
+   "got": 18.877,
+   "ok": true
+  },
+  {
+   "check": "T Hi, all good",
+   "expected": "20.828 to 21.028",
+   "got": 20.928,
+   "ok": true
+  },
+  {
+   "check": "T: rooms that count, all good",
+   "expected": 8,
+   "got": 8,
+   "ok": true
+  },
+  {
+   "check": "CO2 Avg, all good",
+   "expected": "535.44 to 535.64",
+   "got": 535.54,
+   "ok": true
+  },
+  {
+   "check": "CO2 Lo, all good",
+   "expected": "419.87 to 420.07",
+   "got": 419.97,
+   "ok": true
+  },
+  {
+   "check": "CO2 Hi, all good",
+   "expected": "900.36 to 900.56",
+   "got": 900.46,
+   "ok": true
+  },
+  {
+   "check": "CO2: rooms that count, all good",
+   "expected": 8,
+   "got": 8,
+   "ok": true
+  },
+  {
+   "check": "RH Avg, all good",
+   "expected": "40.636 to 40.836",
+   "got": 40.736,
+   "ok": true
+  },
+  {
+   "check": "RH Lo, all good",
+   "expected": "39.993 to 40.193",
+   "got": 40.093,
+   "ok": true
+  },
+  {
+   "check": "RH Hi, all good",
+   "expected": "42.839 to 43.039",
+   "got": 42.939,
+   "ok": true
+  },
+  {
+   "check": "RH: rooms that count, all good",
+   "expected": 8,
+   "got": 8,
+   "ok": true
+  },
+  {
+   "check": "QSum",
+   "expected": "225.58 to 226.58",
+   "got": 226.08,
+   "ok": true
+  },
+  {
+   "check": "nAlm",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "T Avg, CR105 reads -40",
+   "expected": "19.366 to 19.566",
+   "got": 19.466,
+   "ok": true
+  },
+  {
+   "check": "T Lo, CR105 reads -40",
+   "expected": "18.783 to 18.983",
+   "got": 18.883,
+   "ok": true
+  },
+  {
+   "check": "T Hi, CR105 reads -40",
+   "expected": "20.825 to 21.025",
+   "got": 20.925,
+   "ok": true
+  },
+  {
+   "check": "T: rooms that count, CR105 reads -40",
+   "expected": 7,
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "CO2 Avg, CR105 reads -40",
+   "expected": "535.64 to 535.84",
+   "got": 535.74,
+   "ok": true
+  },
+  {
+   "check": "CO2 Lo, CR105 reads -40",
+   "expected": "420.07 to 420.27",
+   "got": 420.17,
+   "ok": true
+  },
+  {
+   "check": "CO2 Hi, CR105 reads -40",
+   "expected": "900.54 to 900.74",
+   "got": 900.64,
+   "ok": true
+  },
+  {
+   "check": "CO2: rooms that count, CR105 reads -40",
+   "expected": 8,
+   "got": 8,
+   "ok": true
+  },
+  {
+   "check": "RH Avg, CR105 reads -40",
+   "expected": "40.506 to 40.706",
+   "got": 40.606,
+   "ok": true
+  },
+  {
+   "check": "RH Lo, CR105 reads -40",
+   "expected": "39.851 to 40.051",
+   "got": 39.951,
+   "ok": true
+  },
+  {
+   "check": "RH Hi, CR105 reads -40",
+   "expected": "42.718 to 42.918",
+   "got": 42.818,
+   "ok": true
+  },
+  {
+   "check": "RH: rooms that count, CR105 reads -40",
+   "expected": 8,
+   "got": 8,
+   "ok": true
+  },
+  {
+   "check": "nAlm",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "Rogues",
+   "expected": "CR105 ",
+   "got": "CR105 ",
+   "ok": true
+  },
+  {
+   "check": "no sensor left: no value",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AnyDmp",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "PSp, all rooms rogue: the reset stands still",
+   "expected": 50.0,
+   "got": 50.0,
+   "ok": true
+  }
+ ]
+}

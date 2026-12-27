@@ -1,0 +1,235 @@
+{
+ "test": "L29e",
+ "what": "cooling let go by hand while the room reads or stands below the cooling set value, beside a second room on plain PI controllers",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:00",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "reads -0.1 K for 5 s: the valve before, %",
+   "expected": "10.0 to 95.0",
+   "got": 40.779,
+   "ok": true
+  },
+  {
+   "check": "reads -0.1 K for 5 s: room short of its set value, more than with the plain PI, K",
+   "expected": "-0.5 to 0.6",
+   "got": 0.017776,
+   "ok": true
+  },
+  {
+   "check": "reads -0.1 K for 5 s: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": 0.0019106,
+   "ok": true
+  },
+  {
+   "check": "reads -0.1 K for 5 s: beyond it again after it first asked, K",
+   "expected": "0.0 to 0.5081",
+   "got": 0.010012,
+   "ok": true
+  },
+  {
+   "check": "reads -0.1 K for 5 s: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "-0.05 K: the valve before, %",
+   "expected": "10.0 to 95.0",
+   "got": 40.779,
+   "ok": true
+  },
+  {
+   "check": "-0.05 K: room short of its set value, more than with the plain PI, K",
+   "expected": "-0.5 to 0.6",
+   "got": 0.11006,
+   "ok": true
+  },
+  {
+   "check": "-0.05 K: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": -0.001249,
+   "ok": true
+  },
+  {
+   "check": "-0.05 K: beyond it again after it first asked, K",
+   "expected": "0.0 to 0.56498",
+   "got": 0.024984,
+   "ok": true
+  },
+  {
+   "check": "-0.05 K: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "-0.1 K: the valve before, %",
+   "expected": "10.0 to 95.0",
+   "got": 40.779,
+   "ok": true
+  },
+  {
+   "check": "-0.1 K: room short of its set value, more than with the plain PI, K",
+   "expected": "-0.5 to 0.6",
+   "got": 0.15701,
+   "ok": true
+  },
+  {
+   "check": "-0.1 K: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": -0.0012722,
+   "ok": true
+  },
+  {
+   "check": "-0.1 K: beyond it again after it first asked, K",
+   "expected": "0.0 to 0.61433",
+   "got": 0.037117,
+   "ok": true
+  },
+  {
+   "check": "-0.1 K: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "-0.5 K: the valve before, %",
+   "expected": "10.0 to 95.0",
+   "got": 40.779,
+   "ok": true
+  },
+  {
+   "check": "-0.5 K: room short of its set value, more than with the plain PI, K",
+   "expected": "-0.5 to 0.6",
+   "got": 0.22831,
+   "ok": true
+  },
+  {
+   "check": "-0.5 K: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": -0.0012661,
+   "ok": true
+  },
+  {
+   "check": "-0.5 K: beyond it again after it first asked, K",
+   "expected": "0.0 to 1.0023",
+   "got": 0.030957,
+   "ok": true
+  },
+  {
+   "check": "-0.5 K: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "-2 K: the valve before, %",
+   "expected": "10.0 to 95.0",
+   "got": 40.779,
+   "ok": true
+  },
+  {
+   "check": "-2 K: room short of its set value, more than with the plain PI, K",
+   "expected": "-0.5 to 0.6",
+   "got": 0.30467,
+   "ok": true
+  },
+  {
+   "check": "-2 K: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": -0.001256,
+   "ok": true
+  },
+  {
+   "check": "-2 K: beyond it again after it first asked, K",
+   "expected": "0.0 to 2.0",
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "-2 K: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "100 % by hand for 10 min: the valve before, %",
+   "expected": "10.0 to 95.0",
+   "got": 40.779,
+   "ok": true
+  },
+  {
+   "check": "100 % by hand for 10 min: room short of its set value, more than with the plain PI, K",
+   "expected": "-0.5 to 0.6",
+   "got": 0.11677,
+   "ok": true
+  },
+  {
+   "check": "100 % by hand for 10 min: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": -0.63246,
+   "ok": true
+  },
+  {
+   "check": "100 % by hand for 10 min: beyond it again after it first asked, K",
+   "expected": "0.0 to 2.0",
+   "got": 0.82722,
+   "ok": true
+  },
+  {
+   "check": "100 % by hand for 10 min: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "both valves open, latched",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ],
+ "notes": {
+  "reads -0.1 K for 5 s: valve before, %": 40.779,
+  "reads -0.1 K for 5 s: room short of its set value, plain PI, K": "0.02, 0.00",
+  "reads -0.1 K for 5 s: room beyond its set value in the whole time, plain PI, K": "0.01, 0.01",
+  "reads -0.1 K for 5 s: beyond it again after it first asked, plain PI, K": "0.01, 0.01",
+  "reads -0.1 K for 5 s: valve against the plain PI, from and to, %, + = too open": "-0, +1",
+  "reads -0.1 K for 5 s: minutes more than 5 % too closed, too open": "0, 0",
+  "-0.05 K: valve before, %": 40.779,
+  "-0.05 K: room short of its set value, plain PI, K": "0.11, 0.00",
+  "-0.05 K: room beyond its set value in the whole time, plain PI, K": "0.06, 0.06",
+  "-0.05 K: beyond it again after it first asked, plain PI, K": "0.02, 0.00",
+  "-0.05 K: valve against the plain PI, from and to, %, + = too open": "-41, +4",
+  "-0.05 K: minutes more than 5 % too closed, too open": "1, 0",
+  "-0.1 K: valve before, %": 40.779,
+  "-0.1 K: room short of its set value, plain PI, K": "0.16, 0.00",
+  "-0.1 K: room beyond its set value in the whole time, plain PI, K": "0.11, 0.11",
+  "-0.1 K: beyond it again after it first asked, plain PI, K": "0.04, 0.00",
+  "-0.1 K: valve against the plain PI, from and to, %, + = too open": "-42, +5",
+  "-0.1 K: minutes more than 5 % too closed, too open": "2, 0",
+  "-0.5 K: valve before, %": 40.779,
+  "-0.5 K: room short of its set value, plain PI, K": "0.23, 0.00",
+  "-0.5 K: room beyond its set value in the whole time, plain PI, K": "0.50, 0.50",
+  "-0.5 K: beyond it again after it first asked, plain PI, K": "0.03, 0.00",
+  "-0.5 K: valve against the plain PI, from and to, %, + = too open": "-41, +7",
+  "-0.5 K: minutes more than 5 % too closed, too open": "4, 7",
+  "-2 K: valve before, %": 40.779,
+  "-2 K: room short of its set value, plain PI, K": "0.30, 0.00",
+  "-2 K: room beyond its set value in the whole time, plain PI, K": "1.99, 2.00",
+  "-2 K: beyond it again after it first asked, plain PI, K": "0.00, 0.00",
+  "-2 K: valve against the plain PI, from and to, %, + = too open": "-41, +7",
+  "-2 K: minutes more than 5 % too closed, too open": "10, 8",
+  "100 % by hand for 10 min: room beyond its set value when let go, K": 2.01,
+  "100 % by hand for 10 min: valve before, %": 40.779,
+  "100 % by hand for 10 min: room short of its set value, plain PI, K": "0.12, 0.00",
+  "100 % by hand for 10 min: room beyond its set value in the whole time, plain PI, K": "2.11, 2.74",
+  "100 % by hand for 10 min: beyond it again after it first asked, plain PI, K": "0.83, 0.00",
+  "100 % by hand for 10 min: valve against the plain PI, from and to, %, + = too open": "-98, +43",
+  "100 % by hand for 10 min: minutes more than 5 % too closed, too open": "12, 16"
+ }
+}

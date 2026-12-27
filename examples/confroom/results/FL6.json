@@ -1,0 +1,184 @@
+{
+ "test": "FL6",
+ "what": "local time and calendar: daylight saving, first of a month, turn of the year, holidays, an empty list",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:58",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "last Sunday of March, before the change: minute of the day",
+   "expected": 179,
+   "got": 179,
+   "ok": true
+  },
+  {
+   "check": "last Sunday of March, before the change: date",
+   "expected": 329,
+   "got": 329,
+   "ok": true
+  },
+  {
+   "check": "last Sunday of March, before the change: day of the week",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "last Sunday of March, after it: minute of the day",
+   "expected": 240,
+   "got": 240,
+   "ok": true
+  },
+  {
+   "check": "last Sunday of March, after it: date",
+   "expected": 329,
+   "got": 329,
+   "ok": true
+  },
+  {
+   "check": "last Sunday of March, after it: day of the week",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "last Sunday of October, before the change: minute of the day",
+   "expected": 239,
+   "got": 239,
+   "ok": true
+  },
+  {
+   "check": "last Sunday of October, before the change: date",
+   "expected": 1025,
+   "got": 1025,
+   "ok": true
+  },
+  {
+   "check": "last Sunday of October, before the change: day of the week",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "last Sunday of October, after it: minute of the day",
+   "expected": 180,
+   "got": 180,
+   "ok": true
+  },
+  {
+   "check": "last Sunday of October, after it: date",
+   "expected": 1025,
+   "got": 1025,
+   "ok": true
+  },
+  {
+   "check": "last Sunday of October, after it: day of the week",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "into Monday 1 June: minute of the day",
+   "expected": 150,
+   "got": 150,
+   "ok": true
+  },
+  {
+   "check": "into Monday 1 June: date",
+   "expected": 601,
+   "got": 601,
+   "ok": true
+  },
+  {
+   "check": "into Monday 1 June: day of the week",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "New Year's Eve",
+   "expected": 1231,
+   "got": 1231,
+   "ok": true
+  },
+  {
+   "check": "two minutes later",
+   "expected": 101,
+   "got": 101,
+   "ok": true
+  },
+  {
+   "check": "Holiday",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "Sched, 2026-06-01 12:00",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "Sched, 2026-06-06 12:00",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Sched, 2026-07-07 12:00",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "Sched, 2026-05-01 12:00",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Sched, 2026-12-24 12:00",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Sched, 2026-12-28 12:00",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "Sched, 3 March",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "Sched, 28 February to 3 March closed",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Sched, 4 March",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "Sched, 20 December to 6 January closed",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Sched, 25 December with an empty list",
+   "expected": true,
+   "got": true,
+   "ok": true
+  }
+ ]
+}

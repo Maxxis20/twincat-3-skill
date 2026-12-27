@@ -1,0 +1,97 @@
+{
+ "test": "Q1",
+ "what": "three times the seats for two hours: full airflow, CO2 alarm, never a sensor fault",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:00",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "airflow set value",
+   "expected": 96.0,
+   "got": 96.0,
+   "ok": true
+  },
+  {
+   "check": "AlmSens",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "airflow set value",
+   "expected": 96.0,
+   "got": 96.0,
+   "ok": true
+  },
+  {
+   "check": "AlmSens",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "airflow set value",
+   "expected": 96.0,
+   "got": 96.0,
+   "ok": true
+  },
+  {
+   "check": "AlmSens",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "airflow set value",
+   "expected": 96.0,
+   "got": 96.0,
+   "ok": true
+  },
+  {
+   "check": "AlmSens",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "airflow set value",
+   "expected": 96.0,
+   "got": 96.0,
+   "ok": true
+  },
+  {
+   "check": "AlmSens",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "airflow set value",
+   "expected": 96.0,
+   "got": 96.0,
+   "ok": true
+  },
+  {
+   "check": "AlmSens",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmCO2",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "Rogue",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ],
+ "notes": {
+  "CO2": 1693.0
+ }
+}

@@ -1,0 +1,59 @@
+# page.steps, 2026-12-27 12:42
+MAIN.Source = confroom d85bb252df30, DevLib 04394edad94d, 8 rooms
+ok after 0,0 s: TcHmi.Controls.get('TCR103')?.getText().indexOf('C')>0
+ok after 0,0 s: TcHmi.Controls.get('NAggT')?.getText().indexOf('7 of 8')==0
+ok after 0,0 s: TcHmi.Controls.get('FCR105')?.getVisibility()=='Visible' && TcHmi.Controls.get('TCR105')?.getVisibility()!='Visible'
+ok after 0,0 s: TcHmi.Controls.get('WFOCR104')?.getVisibility()=='Visible' && TcHmi.Controls.get('WROCR105')?.getVisibility()=='Visible'
+shot floor.png
+clicked bCR103
+ok after 0,0 s: TcHmi.Controls.get('FpCR103.FpTag')?.getText()=='CR103'
+shot room-CR103.png
+clicked bLook
+ok after 1,9 s: TcHmi.Controls.get('bLook')?.getText()=='Dark mode' && TcHmi.Controls.get('TCR103')?.getText().indexOf('C')>0
+ok after 0,0 s: TcHmi.Controls.get('FpCR103.FpTag')?.getText()=='CR103' && TcHmi.Controls.get('FpCR103.FpT')?.getText().length>2
+shot room-CR103-light.png
+clicked FpCR103.bClose
+shot floor-light.png
+ok after 0,0 s: localStorage.getItem('confroom.look')=='light'
+
+ok after 5,5 s: TcHmi.Controls.get('bLook')?.getText()=='Dark mode'
+clicked bLook
+ok after 1,1 s: TcHmi.Controls.get('bLook')?.getText()=='Light mode' && localStorage.getItem('confroom.look')=='dark'
+clicked bCR103
+clicked FpCR103.InHOcc
+typed 21.5
+clicked FpCR103.FpLabel
+clicked FpCR103.bHvMan
+ok after 0,0 s: TcHmi.Controls.get('WBYCR103')?.getVisibility()=='Visible' && TcHmi.Controls.get('WBYCR107')?.getVisibility()!='Visible'
+clicked FpCR103.bHvAuto
+ok after 0,3 s: TcHmi.Controls.get('WBYCR103')?.getVisibility()!='Visible'
+clicked FpCR103.bClose
+clicked bCR107
+ok after 0,0 s: TcHmi.Controls.get('FpCR107.InHOcc')?.getValue()==21
+clicked FpCR107.bMode2
+ok after 0,3 s: TcHmi.Controls.get('MCR107')?.getText()=='standby' && TcHmi.Controls.get('MCR103')?.getText()=='occupied'
+shot room-CR107.png
+clicked FpCR107.bMode0
+ok after 0,0 s: TcHmi.Controls.get('MCR107')?.getText()=='occupied'
+clicked bCR105
+shot room-CR105-fault.png
+clicked FpCR105.bAck
+clicked FpCR105.bClose
+ok after 0,0 s: TcHmi.Controls.get('FlSeen')?.getVisibility()=='Visible'
+clicked bWeek
+shot week.png
+clicked InHol4D1
+typed 40
+clicked WeekBox
+ok after 0,0 s: TcHmi.Controls.get('InHol4D1')?.getValue()<=31
+clicked bWeekSet
+clicked bWeekClose
+ok after 0,0 s: TcHmi.Controls.get('MCR101')?.getText()=='standby'
+clicked bSched2
+ok after 0,2 s: TcHmi.Controls.get('MCR101')?.getText()=='unoccupied'
+ok after 0,0 s: TcHmi.Controls.get('FlAfter')?.getText().indexOf('AFTER HOURS')==0
+clicked bSched0
+clicked bAckAll
+ok after 0,0 s: TcHmi.Controls.get('FlList')?.getText().indexOf(', 0 not')>0
+ok after 0,0 s: TcHmi.Controls.get('FlSeen')?.getVisibility()=='Visible' && TcHmi.Controls.get('FlSeen')?.getText()=='1 alarm on'
+PAGE OK

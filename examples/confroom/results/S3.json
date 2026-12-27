@@ -1,0 +1,100 @@
+{
+ "test": "S3",
+ "what": "a dead link reads as bad, never as a plausible number",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:00",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "QOk, airflow",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmLink 2 s before the end of 29 s",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmLink 2 s after it",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "AlmLink, airflow back",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "DamperOk, damper",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmLink 2 s before the end of 29 s",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmLink 2 s after it",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "AlmLink, damper back",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "PirOk, movement",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmLink 2 s before the end of 29 s",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmLink 2 s after it",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "AlmLink, movement back",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "AlmLink, air handling unit",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "AlmVav, unit unknown: no airflow alarm",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "TSupOk",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ]
+}

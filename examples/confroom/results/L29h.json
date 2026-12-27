@@ -1,0 +1,92 @@
+{
+ "test": "L29h",
+ "what": "cooling by hand at 100 % until the room stands below its heating set value; then automatic; beside a second room on plain PI controllers",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:00",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "20 min: the valve before, %",
+   "expected": "10.0 to 95.0",
+   "got": 40.779,
+   "ok": true
+  },
+  {
+   "check": "20 min: room short of its set value, more than with the plain PI, K",
+   "expected": "-0.5 to 0.6",
+   "got": 0.14983,
+   "ok": true
+  },
+  {
+   "check": "20 min: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": -0.32392,
+   "ok": true
+  },
+  {
+   "check": "20 min: beyond it again after it first asked, K",
+   "expected": "0.0 to 2.0",
+   "got": 0.6287,
+   "ok": true
+  },
+  {
+   "check": "20 min: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "60 min: the valve before, %",
+   "expected": "10.0 to 95.0",
+   "got": 40.779,
+   "ok": true
+  },
+  {
+   "check": "60 min: room short of its set value, more than with the plain PI, K",
+   "expected": "-0.5 to 0.6",
+   "got": 0.12451,
+   "ok": true
+  },
+  {
+   "check": "60 min: room beyond its set value in the whole time, more than the plain PI, K",
+   "expected": "-5.0 to 0.5",
+   "got": -0.028556,
+   "ok": true
+  },
+  {
+   "check": "60 min: beyond it again after it first asked, K",
+   "expected": "0.0 to 2.0",
+   "got": 0.66271,
+   "ok": true
+  },
+  {
+   "check": "60 min: the room asked again, so that was counted",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "both valves open, latched",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ],
+ "notes": {
+  "20 min: room beyond its set value when let go, K": 3.76,
+  "20 min: valve before, %": 40.779,
+  "20 min: room short of its set value, plain PI, K": "0.15, 0.00",
+  "20 min: room beyond its set value in the whole time, plain PI, K": "3.80, 4.12",
+  "20 min: beyond it again after it first asked, plain PI, K": "0.63, 0.00",
+  "20 min: valve against the plain PI, from and to, %, + = too open": "-99, +39",
+  "20 min: minutes more than 5 % too closed, too open": "17, 16",
+  "60 min: room beyond its set value when let go, K": 6.55,
+  "60 min: valve before, %": 40.779,
+  "60 min: room short of its set value, plain PI, K": "0.12, 0.00",
+  "60 min: room beyond its set value in the whole time, plain PI, K": "6.55, 6.58",
+  "60 min: beyond it again after it first asked, plain PI, K": "0.66, 0.00",
+  "60 min: valve against the plain PI, from and to, %, + = too open": "-99, +41",
+  "60 min: minutes more than 5 % too closed, too open": "24, 16"
+ }
+}

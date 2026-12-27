@@ -1,0 +1,16 @@
+{
+ "test": "L30",
+ "what": "an input of a library block that the room does not use, written once by a client: back in the next pass",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:01",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "41 inputs of the room, those that kept it",
+   "expected": [],
+   "got": [],
+   "ok": true
+  }
+ ]
+}

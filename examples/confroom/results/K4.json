@@ -1,0 +1,28 @@
+{
+ "test": "K4",
+ "what": "guard still on after a humidity fault, dry air: no condensation alarm",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:01",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "guard is still on",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "condensation alarm",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "guard off after its delay",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "test": "A4dF",
+ "what": "A4d: the same for the floor, its clock and the air handling unit",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:59",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "numbers that stayed wrong",
+   "expected": [],
+   "got": [],
+   "ok": true
+  }
+ ],
+ "notes": {
+  "numbers written": 32
+ }
+}

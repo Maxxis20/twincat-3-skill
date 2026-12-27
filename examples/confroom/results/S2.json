@@ -1,0 +1,64 @@
+{
+ "test": "S2",
+ "what": "a value that stands still: nothing in standby, a warning after 8 h of occupied time, never a fault",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:00",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "AlmSens, 2 h in standby",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "WrnFlat",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "WrnFlat, 1 min before 8 h occupied",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "WrnFlat, 1 min after",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "AlmSens",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Rogue",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "heating as before",
+   "expected": "99.0 to 101.0",
+   "got": 100.0,
+   "ok": true
+  },
+  {
+   "check": "airflow as before",
+   "expected": 38.0,
+   "got": 38.0,
+   "ok": true
+  },
+  {
+   "check": "WrnFlat, moving again",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ]
+}

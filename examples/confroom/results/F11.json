@@ -1,0 +1,40 @@
+{
+ "test": "F11",
+ "what": "week and holidays are edited in a copy: nothing changes before Apply, and an entry that cannot be is refused",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:58",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "Sched, half typed: 2 January to 26 December",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "month 13 refused",
+   "expected": 12,
+   "got": 12,
+   "ok": true
+  },
+  {
+   "check": "and said",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "Sched, 2 to 6 March applied",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "Sched, month 13 written past the page: the entry does not count",
+   "expected": true,
+   "got": true,
+   "ok": true
+  }
+ ]
+}

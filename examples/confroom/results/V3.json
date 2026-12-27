@@ -1,0 +1,82 @@
+{
+ "test": "V3",
+ "what": "temperature faulted: fault position after 5 s; a spike out of the range moves nothing; the way back",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:58",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "spike of -40 for 3 s: heating moved by, %",
+   "expected": "0.0 to 2.0",
+   "got": 0.2875,
+   "ok": true
+  },
+  {
+   "check": "AlmSens",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "TBad, after 4 s",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "TBad, after 7 s",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "heating at its fault position",
+   "expected": 30.0,
+   "got": 30.0,
+   "ok": true
+  },
+  {
+   "check": "cooling",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "Ilk, a sensor fault is not an interlock",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "TBad",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "0.5 K too cold on return: heating",
+   "expected": "30.0 to 36.0",
+   "got": 30.675,
+   "ok": true
+  },
+  {
+   "check": "largest step towards open, %",
+   "expected": "0.0 to 2.0",
+   "got": 0.0062504,
+   "ok": true
+  },
+  {
+   "check": "TBad",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "above the heating set value on return: heating",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  }
+ ]
+}

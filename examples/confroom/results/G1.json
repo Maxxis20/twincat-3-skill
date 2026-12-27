@@ -1,0 +1,82 @@
+{
+ "test": "G1",
+ "what": "a number thrown away in the memory of the room starts again where it was: hold, forced time, valves",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:01",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "nan: nobody moves, the hold goes on",
+   "expected": "595.0 to 600.0",
+   "got": 599.0,
+   "ok": true
+  },
+  {
+   "check": "Mode",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "inf: nobody moves, the hold goes on",
+   "expected": "594.0 to 599.0",
+   "got": 598.0,
+   "ok": true
+  },
+  {
+   "check": "Mode",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "3e+38: nobody moves, the hold goes on",
+   "expected": "593.0 to 598.0",
+   "got": 597.0,
+   "ok": true
+  },
+  {
+   "check": "Mode",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "OvrLeft, nan: forced mode, an hour gone",
+   "expected": "2.98 to 3.0",
+   "got": 2.9997,
+   "ok": true
+  },
+  {
+   "check": "OvrLeft, inf: forced mode, an hour gone",
+   "expected": "2.98 to 3.0",
+   "got": 2.9994,
+   "ok": true
+  },
+  {
+   "check": "OvrLeft, 3e+38: forced mode, an hour gone",
+   "expected": "2.98 to 3.0",
+   "got": 2.9992,
+   "ok": true
+  },
+  {
+   "check": "nan: heating valve, from by hand to automatic",
+   "expected": "38.0 to 42.0",
+   "got": 40.0,
+   "ok": true
+  },
+  {
+   "check": "inf: heating valve, from by hand to automatic",
+   "expected": "38.0 to 42.0",
+   "got": 40.0,
+   "ok": true
+  },
+  {
+   "check": "3e+38: heating valve, from by hand to automatic",
+   "expected": "38.0 to 42.0",
+   "got": 40.0,
+   "ok": true
+  }
+ ]
+}

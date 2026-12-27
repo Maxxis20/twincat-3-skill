@@ -1,0 +1,52 @@
+{
+ "test": "Z11",
+ "what": "alarm list: no old time while the clock is lost; a spoiled counter hides nothing",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:59",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "time of the valve fault",
+   "expected": "no valid clock",
+   "got": "no valid clock",
+   "ok": true
+  },
+  {
+   "check": "list empty",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "two alarms with the same number: two lines",
+   "expected": [
+    "CR105",
+    "CR106"
+   ],
+   "got": [
+    "CR105",
+    "CR106"
+   ],
+   "ok": true
+  },
+  {
+   "check": "line 1, acknowledged",
+   "expected": [
+    "CR105",
+    "Cooling valve fault"
+   ],
+   "got": [
+    "CR105",
+    "Cooling valve fault"
+   ],
+   "ok": true
+  },
+  {
+   "check": "the counter starts again: a new alarm is on top of seven older ones",
+   "expected": "CR101",
+   "got": "CR101",
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "test": "R5",
+ "what": "the last one leaves: occupied for 15 min more, then standby",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:58",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "Mode, 2 s before the end of 900 s",
+   "expected": 1,
+   "got": 1,
+   "ok": true
+  },
+  {
+   "check": "Mode, 2 s after it",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "SpH",
+   "expected": 19.0,
+   "got": 19.0,
+   "ok": true
+  },
+  {
+   "check": "airflow set value",
+   "expected": 12.0,
+   "got": 12.0,
+   "ok": true
+  },
+  {
+   "check": "Mode, building closed",
+   "expected": 3,
+   "got": 3,
+   "ok": true
+  }
+ ]
+}

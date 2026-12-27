@@ -1,0 +1,28 @@
+{
+ "test": "F10",
+ "what": "duct pressure lost while the unit runs: the reset stands still",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:58",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "MaxDmp",
+   "expected": "90.0 to 100.0",
+   "got": 98.411,
+   "ok": true
+  },
+  {
+   "check": "PSp, 15 min without a duct pressure",
+   "expected": 108.0,
+   "got": 108.0,
+   "ok": true
+  },
+  {
+   "check": "Frozen",
+   "expected": true,
+   "got": true,
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "test": "Z1",
+ "what": "wrong but possible limits written into a valve controller: shut in the dead band, free when wanted",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:01",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "A.Hv, 19.0 \u00b0C for two hours",
+   "expected": "95.0 to 100.0",
+   "got": 100.0,
+   "ok": true
+  },
+  {
+   "check": "A.Hv, dead band",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "HvPid: least output",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "A.Cv, 26.0 \u00b0C for two hours",
+   "expected": "95.0 to 100.0",
+   "got": 100.0,
+   "ok": true
+  },
+  {
+   "check": "A.Cv, dead band",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  },
+  {
+   "check": "CvPid: least output",
+   "expected": 0.0,
+   "got": 0.0,
+   "ok": true
+  }
+ ]
+}

@@ -1,0 +1,114 @@
+{
+ "test": "FL7",
+ "what": "alarm list: newest first, one acknowledgement for list and room, gone when over and acknowledged",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:59",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "line 1",
+   "expected": [
+    "CR106",
+    "Heating valve fault",
+    true
+   ],
+   "got": [
+    "CR106",
+    "Heating valve fault",
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "line 2",
+   "expected": [
+    "CR102",
+    "Sensor fault",
+    true
+   ],
+   "got": [
+    "CR102",
+    "Sensor fault",
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "CR106 acknowledged in the room: line 1",
+   "expected": [
+    "CR102",
+    "Sensor fault",
+    true
+   ],
+   "got": [
+    "CR102",
+    "Sensor fault",
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "line 2",
+   "expected": [
+    "CR106",
+    "Heating valve fault",
+    false
+   ],
+   "got": [
+    "CR106",
+    "Heating valve fault",
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "over, not acknowledged: stays",
+   "expected": [
+    "CR102",
+    "Sensor fault",
+    true
+   ],
+   "got": [
+    "CR102",
+    "Sensor fault",
+    true
+   ],
+   "ok": true
+  },
+  {
+   "check": "all acknowledged: one line left",
+   "expected": [
+    "CR106",
+    "Heating valve fault",
+    false
+   ],
+   "got": [
+    "CR106",
+    "Heating valve fault",
+    false
+   ],
+   "ok": true
+  },
+  {
+   "check": "line 2",
+   "expected": "",
+   "got": "",
+   "ok": true
+  },
+  {
+   "check": "fan fault",
+   "expected": [
+    "Floor",
+    "Supply fan fault",
+    true
+   ],
+   "got": [
+    "Floor",
+    "Supply fan fault",
+    true
+   ],
+   "ok": true
+  }
+ ]
+}

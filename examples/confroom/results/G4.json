@@ -1,0 +1,52 @@
+{
+ "test": "G4",
+ "what": "a setting that was put back or cut shows for a minute",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 13:01",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "ParCut",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "ParCut, no number",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "ParCut, a minute later",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "ParCut, outside its limits",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "ParCut, a minute later",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "ParCut, no number in a controller",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "ParCut, a minute later",
+   "expected": false,
+   "got": false,
+   "ok": true
+  }
+ ]
+}

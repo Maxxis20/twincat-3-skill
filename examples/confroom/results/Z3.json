@@ -1,0 +1,64 @@
+{
+ "test": "Z3",
+ "what": "no airflow signal is no 0 l/s; a lost pressure signal is no stopped unit; the first pass already knows that the building is in use",
+ "bench": "TwinCAT 4026.29, user-mode runtime, model time in passes of 0.5 s",
+ "when": "2026-12-27 12:58",
+ "program": "confroom d85bb252df30, DevLib 04394edad94d, 8 rooms",
+ "pass": true,
+ "checks": [
+  {
+   "check": "CR101 in the first pass: standby",
+   "expected": 2,
+   "got": 2,
+   "ok": true
+  },
+  {
+   "check": "the week's copy for the page is filled",
+   "expected": 18,
+   "got": 18,
+   "ok": true
+  },
+  {
+   "check": "nQ",
+   "expected": 8,
+   "got": 8,
+   "ok": true
+  },
+  {
+   "check": "nQ",
+   "expected": 7,
+   "got": 7,
+   "ok": true
+  },
+  {
+   "check": "nQ",
+   "expected": 0,
+   "got": 0,
+   "ok": true
+  },
+  {
+   "check": "Link, pressure lost",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "POk",
+   "expected": false,
+   "got": false,
+   "ok": true
+  },
+  {
+   "check": "TSupOk",
+   "expected": true,
+   "got": true,
+   "ok": true
+  },
+  {
+   "check": "Run",
+   "expected": true,
+   "got": true,
+   "ok": true
+  }
+ ]
+}
