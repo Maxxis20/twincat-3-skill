@@ -68,7 +68,7 @@ from there without a jump. A bad PV or an interlock keeps its own action, and a 
 test: stopped in the relay at 35 %, it starts with 25 % (restart test; without that step the PV went 4.2 % off: lab run, no record shipped). The PI of the district heating starts its integral anew after every restart, as in `dh-ex2`.
 
 **Known fault, not repaired yet: one bad temperature sample at a district heating loop.** The two district heating loops are the blocks of [dh-ex2](../dh-ex2/) as they are. When the supply temperature (`TE1` or `TE2A`) is out of
-its range for a single call, the line that builds `EN` switches the controller off for that call, and `FB_PI` clears its integral: the valve shuts and has to work its way back. This is measured in `dh-ex2`, not here: one call, heating 23.5 % off and 215 s until it is within 1 %, hot water with 10 l/min tapped 61 % and 97 s. The three
+its range, or is no number (NaN, infinity), for a single call, the line that builds `EN` switches the controller off for that call, and `FB_PI` clears its integral: the valve shuts and has to work its way back. This is measured in `dh-ex2`, not here: one call, heating 23.5 % off and 215 s until it is within 1 %, hot water with 10 l/min tapped 61 % and 97 s. The three
 model loops are not affected: the library's PID holds its output on a bad PV and goes on. For a plant: keep the last good value, and switch off only when the fault has lasted some seconds. The repair comes with `dh-ex2`.
 
 **Known property of the library's controller, not repaired yet: its start takes one reading.** When a test ends and the controller of a model loop gets its valve back, it sets its integral from the measurement of that one call; if just that

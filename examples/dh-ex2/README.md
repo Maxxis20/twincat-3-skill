@@ -6,7 +6,7 @@ the same time in one task, each with its own simulated plant, and must give the 
 **Proven** on build 4026.29, on the user-mode runtime: `dh_tests.py` passed 16 of 16 (`results.txt`), and the page was operated with the mouse
 by script (`page.steps`, `page-tapping.steps`, `results-page.txt`). No I/O modules, no real plant.
 
-**Known fault, not repaired yet: one bad temperature sample.** When `TE1` or `TE2A` is out of range (-20 to 120 degC) for a single call, `xEn1` or `xEn2` goes FALSE at once, and `FB_PI` shuts the valve and clears its integral. The
+**Known fault, not repaired yet: one bad temperature sample.** When `TE1` or `TE2A` is out of range (-20 to 120 degC) or is no number (NaN, infinity) for a single call, `xEn1` or `xEn2` goes FALSE at once, and `FB_PI` shuts the valve and clears its integral. The
 controller then starts from nothing. It is the same in all three languages. Measured in the PLC on this program, in real time, one controller against another one without the bad sample:
 
 | One call out of range | Valve off by up to | More than 1 % off for | Temperature off by up to |
