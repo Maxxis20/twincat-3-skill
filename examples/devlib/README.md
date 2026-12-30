@@ -164,6 +164,9 @@ page takes the faceplate and its texts from the same file; the symbol on the ove
 - `TS` = 0: the block measures its cycle. A value above 0 is the time since the last call in seconds, at most 1. A wrong one is wrong on both sides: too large, and faults
   and alarms come early and the controller runs too fast; too small, and all supervision is slow (0.001 in a task of 100 ms makes 50 s of a delay of 0.5 s). A client can write the pin too: give `TS` in the call
   (`TS := 0.0`, or your cycle time), then what it wrote is gone before the block reads it (D5). The test devices `TM1` to `TP2` of the demo are called without it, because the tests write it: do not copy that.
+- **Known fault: do not call the four blocks from a task slower than 1 s.** The time between two calls counts as 1 s at most, measured or given, and nothing shows it. In a task of 2 s every delay, filter, ramp and the integral
+  runs at half the speed and the D part is twice as large; in one of 5 s it is a fifth and five times: feedback faults and alarms come that much later than set. Calculated, not run in a PLC: `LibPid` with `Kp` 2, `Ti` 120 s, `Td` 20 s on
+  a process with lags of 60 and 10 s, load step of 20 %, beside the same law with the true time: output up to 3.5 % off at 2 s and 10.3 % at 5 s. At 1 s and faster there is no difference. Not repaired yet.
 - **Leave `LONG_TEST` out** (`demo/30_long.st` and its call in `MAIN`): it belongs to the tests, and its `xRun` makes every cycle long.
 - `FB_ALARMS` keeps an alarm while it is active or not acknowledged, so everything that flashes on the page has its line; one that has gone says so (D6). The blocks acknowledge by device: a new alarm of a device shows its other
   lines as not acknowledged again. Each alarm has a fixed number, at most 64; no index is in reach of a client (N24).
