@@ -10,6 +10,10 @@ full cycles (`results-slow.txt`; the first one only names the program), a TwinCA
 (`results-restart.txt`), and the pages operated with the mouse by script (`results-page.txt`). No I/O modules, no real plant, no telemetry over a
 real network.
 
+**Known fault, not repaired yet: a false "transmitter frozen" after a short run of a second pump.** The check remembers any change of the pumped flow since the level last moved (`rMin`, `rMax` in `FB_LTCHECK`), also one that is over. When one pump runs on at full speed, a second one
+starts and trips within seconds, and the inflow then equals the flow of the first pump so closely that the level stays within 5 mm for 10 min, a good transmitter is called frozen about 10 min after the trip, and the station runs on its floats until a reset. Found by reading and worked out
+offline, not run in the PLC. With one pump alone it does not happen: every stop starts the 10 min again.
+
 **Known fault, not repaired yet: one missing running feedback of a converter pump.** The station takes "a converter pump runs" from the running feedback alone (`aRun` in `src/30_station.st`). When it is missing for a single call while
 the level controller is at work, `Phase` goes to 0, the controller tracks the lowest speed and loses its integral, and the return of the feedback counts as a start: full speed for 60 s. Measured in the PLC beside a second station
 alike, 28 l/s into Station 1, one pump running at 89.6 %: missing for 0.1 s or for 2 s, speed 10.4 % off, more than 1 % off for 470 to 480 s, level 0.09 m off. (Lab run, no record shipped.) Before you copy this: let the
