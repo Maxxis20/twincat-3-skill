@@ -17,6 +17,9 @@ controller then starts from nothing. It is the same in all three languages. Meas
 
 (Lab run, no record shipped.) Before you use this controller on a plant: give `FB_PI` the last good value while a sensor is out of range, and let `TE1_FAULT` and `TE2A_FAULT` come only when that has lasted some seconds.
 
+**Known fault, not repaired yet: a task slower than 1 s.** `FB_CYCLE` counts at most 1 s between two calls and shows nothing. In a task of 2 s the integral of `FB_PI`, the outdoor filter and every delay run at half the speed, in one of 5 s at a fifth: the
+valves come later to their place and the alarms later than set. The plant model here gets the same time, so the page does not show it. By reading the program, not measured. Call the controllers every second or faster.
+
 Prompt to reproduce: [PROMPT.md](PROMPT.md)
 
 **The same task by a fresh agent**, one run, 2026-12-26: an AI agent (Claude Opus 5.6) that had only the task, the description of operation and this skill (commit e675b84, without examples)

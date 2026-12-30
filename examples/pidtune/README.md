@@ -71,6 +71,9 @@ test: stopped in the relay at 35 %, it starts with 25 % (restart test; without t
 its range, or is no number (NaN, infinity), for a single call, the line that builds `EN` switches the controller off for that call, and `FB_PI` clears its integral: the valve shuts and has to work its way back. This is measured in `dh-ex2`, not here: one call, heating 23.5 % off and 215 s until it is within 1 %, hot water with 10 l/min tapped 61 % and 97 s. The three
 model loops are not affected: the library's PID holds its output on a bad PV and goes on. For a plant: keep the last good value, and switch off only when the fault has lasted some seconds. The repair comes with `dh-ex2`.
 
+**Known fault, not repaired yet: the district heating loops in a task slower than 1 s.** Their time block, `FB_CYCLE`, is the one of [dh-ex2](../dh-ex2/): it counts at most 1 s between two calls and shows nothing. In a task of 2 s their integral, filter,
+delays and the times of their tuner run at half the speed, in one of 5 s at a fifth. By reading the program, not measured. The library's controller has the same limit, see [devlib](../devlib/README.md). Call them every second or faster.
+
 **Known property of the library's controller, not repaired yet: its start takes one reading.** When a test ends and the controller of a model loop gets its valve back, it sets its integral from the measurement of that one call; if just that
 reading is wrong, the output drifts away and only `Ti` brings it back. The model loops have no filter in front. By reading the program, not measured here; numbers are in [devlib](../devlib/README.md), "The way from Manual to Auto". On a plant,
 give the controller a filtered measurement.
