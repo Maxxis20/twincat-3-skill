@@ -42,6 +42,9 @@ Three styles were drawn for the choice; 3 is in use, 1 is the light mode, and `S
 More: [KPI](img/kpi.png), [trends](img/trends.png) ([light](img/trends-light.png)), [alarms](img/alarms.png), [network in normal running](img/network.png),
 [Pump02 of Station 1](img/faceplate-s1-pump02.png), [Pump03 of Station 2](img/faceplate-s2-pump03.png).
 
+**Known fault, not repaired: a level set value typed during tariff hours is lost.** While the tariff works (`TariffOn`, off by default, and a dear or a cheap hour runs) the level controller takes its set value from the tariff. The station page still lets you type "Set value" (`LIC.OpSp`) and shows what you typed, but it is not used,
+and when the hour ends the station writes back the value from before (`rSpOwn` in `src/30_station.st`). The page does not say so. In the example since its first version; found by reading on 2026-12-31, not tried in the PLC. Until it is repaired: type the set value while no tariff hour runs, or look at it again afterwards.
+
 ## Files
 
 | File | What |
