@@ -94,6 +94,20 @@ call of 0.1 s, output 20 % off, more than 1 % off for 408 s, level 5.1 % of the 
 healing only `Ti` brings it back. The default, `BadAct` 1 with `SafeOut`, holds nothing. This follows from the program; there is no test for it. The last reading before a sensor leaves its range is often wild: in an offline model of
 this law (`Kp` 20 %/K, `Ti` 400 s) one reading 10 K wrong just before the fault put the held output from 45 to 0 %, and the temperature was 1.1 K off after 5 s of fault, 2.9 K after 600 s.
 
+**One wrong reading in the call in which `Bad` goes makes the integral wrong. Known fault, not repaired in this version.** After a sensor fault, and after a restart into one, `Bad` goes in the call in which `BadDly` (0.5 s) is over: the second good call at 0.5 and 1 s, the sixth at 0.1 s.
+The controller begins there with the one measurement it has, and sets its integral from it so that the output does not jump. If that reading is wrong, the output jumps when the right one comes, and only `Ti` brings it back.
+Port of the two blocks, not run in the PLC: output held at 50 %, set value 50 %, a process of 1 % for each % and 60 s, one reading 30 % too high. The output goes to its limit or towards it, and the measurement goes away from the set value by at most:
+
+| Which good call is wrong | `Kp` 2, `Ti` 60 | `Kp` 4, `Ti` 120, `Td` 10 |
+|---|---|---|
+| the one in which `Bad` goes, `FiltT` 0, calls of 0.1 to 1 s | 15 %, output more than 1 % off for 2 minutes | 19 %, for 6 minutes |
+| the same, `FiltT` 2, calls of 1 s | 5.9 % | 7.6 % |
+| the same, `FiltT` 2, calls of 0.1 s | 0.7 % | 1.0 % |
+| the first one after a restart, `FiltT` 2, calls of 1 s / 0.1 s | 9.1 / 11.6 % | 11.7 / 14.9 % |
+| the first one after a fault in the run, `FiltT` 2, calls of 1 s / 0.1 s | 3.6 / 0.6 % | 4.7 / 0.8 % |
+
+After a restart the filter begins on the first good reading, whatever it is; that is the fourth row. With `FiltT` 0 a wrong reading before the call in which `Bad` goes does nothing.
+
 **Repaired faults of this controller**, all in the first public version (library checksum 53c8b11e6321; the one of this version is in `results.txt`). After Manual to Auto with a large error, one bad sample of the measurement made a limit on the integral
 pull it in: output wrong by up to 50 % for the time of `Ti`. And a jump of the measurement shortly before Auto, with a D part, was cancelled by the integral and then died away: wrong by up to 82 %. And one number written into the integral during such a jump made the output wrong by up to 100 %; now three copies vote. If you built the library before, build it again.
 
