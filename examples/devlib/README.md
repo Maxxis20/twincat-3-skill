@@ -108,6 +108,11 @@ Port of the two blocks, not run in the PLC: output held at 50 %, set value 50 %,
 
 After a restart the filter begins on the first good reading, whatever it is; that is the fourth row. With `FiltT` 0 a wrong reading before the call in which `Bad` goes does nothing.
 
+**With `BadDly` 0 `Bad` goes in the first good call**, after a restart into a sensor fault and after a fault in the run, in every task: no good reading has to come before it, and the block passes on whatever it reads there. Known fault, not repaired in this version.
+Same port, not run in the PLC, 50 is right and the first good reading is 80: with `FiltT` 0 `Pv` is 80 for that call, with `Bad` FALSE. With `FiltT` 2 after a restart `Pv` is 80 too and comes back only with the filter: 68 after 1 s, 61 after 2 s;
+after a fault in the run it is 61.8 in calls of 1 s and 51.5 in calls of 0.1 s. A controller behind it goes as far off as in the first row of the table, after a restart also with `FiltT` 2; after a fault in the run with `FiltT` 2 as in the second and third row.
+The default of 0.5 s keeps a wrong first reading away only with `FiltT` 0; with a filter see the fourth and fifth row.
+
 **Repaired faults of this controller**, all in the first public version (library checksum 53c8b11e6321; the one of this version is in `results.txt`). After Manual to Auto with a large error, one bad sample of the measurement made a limit on the integral
 pull it in: output wrong by up to 50 % for the time of `Ti`. And a jump of the measurement shortly before Auto, with a D part, was cancelled by the integral and then died away: wrong by up to 82 %. And one number written into the integral during such a jump made the output wrong by up to 100 %; now three copies vote. If you built the library before, build it again.
 

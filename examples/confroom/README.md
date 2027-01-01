@@ -231,7 +231,7 @@ delay of 15 min is 15 min of the room at any speed, and nothing is shortened for
 | L29d, L29e | heating and cooling let go by hand, the room reading or really standing 0.05 to 2 K beyond the set value, and after 100 % by hand; beside a second room on a plain PI controller, with a limit on both sides: too short, and too far beyond | 77 | pass |
 | L29g, L29h | the same after 1 to 60 min at 100 % by hand, until the room stood beyond the set value of the other side | 32 | pass |
 | L29f | the same after a sensor fault | 21 | pass |
-| L29r, L29s | a restart of the program with heating and with cooling at work, also with a wrong first reading; beside a second room that did not restart | 57 | pass |
+| L29r, L29s | a restart of the program, imitated in the test rig (see below), with heating and with cooling at work, also with a wrong first reading; beside a second room that did not restart | 57 | pass |
 | L29i | a start with the load of a colder day; a first start from empty memory | 4 | pass |
 | L30 | inputs of the library's blocks that the room does not use, written once by a client: back in the next pass | 1 | pass |
 | L29m, L29n | after a start a sensor that is wrong for 10 s or wrong once after 14 s, heating and cooling; away for 90 s, heating: at most 0.2 K shorter than a plain PI | 22 | pass |
@@ -244,6 +244,9 @@ delay of 15 min is 15 min of the room at any speed, and nothing is shortened for
 | F14 | "Air requested, unit does not run": comes after 120 s also when single answers are missing on the way; a unit that does not answer at all is no stopped one | 11 | pass |
 | S5 | one missing sample now and then: airflow alarm, rogue zone and link alarm still come; one good sample does not end a dead link | 9 | pass |
 | G1, G4, GF | what a thrown-away number costs, and its sign on the page | 30 | pass |
+
+**The starts in L29i, L29k to L29o, L29r and L29s are imitated, TwinCAT was not restarted for them**: the rig puts a room block that was never called in the place of the used one and gives it back the set values, the settings and the mode and last output of its two
+valve controllers (`Warm` in `src/70_rigs.st`), or nothing for a first start from empty memory. The records do not say so. A real restart of TwinCAT is in `results-restart.txt` only, with a first reading of 0 °C in one room.
 
 The room tests run on six copies of a room, the floor tests on three copies of the floor, at the same time and from a cold start. "Never both valves open" and the
 largest step of a valve are latched in the PLC in every pass. K1 to K5 and FL9 to F12 came from a second agent that only read the blocks: they failed before the
