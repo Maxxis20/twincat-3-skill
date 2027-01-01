@@ -113,6 +113,19 @@ Same port, not run in the PLC, 50 is right and the first good reading is 80: wit
 after a fault in the run it is 61.8 in calls of 1 s and 51.5 in calls of 0.1 s. A controller behind it goes as far off as in the first row of the table, after a restart also with `FiltT` 2; after a fault in the run with `FiltT` 2 as in the second and third row.
 The default of 0.5 s keeps a wrong first reading away only with `FiltT` 0; with a filter see the fourth and fifth row.
 
+**After a fault in the run `Pv` begins at the old value, also when every reading is right. Known fault, not repaired in this version.** With `FiltT` above 0 (default 2 s) the filter goes on from the value held through the fault. If the process moved meanwhile, a part of the old value is still in `Pv` when `Bad` goes, and no pin reports it: a page, a limit or other logic takes it as good. Only `PvMeas`, the value before the filter, is right then.
+Same port, not run in the PLC, 50 before the fault and 30 behind it, default `BadDly` 0.5 s:
+
+| `FiltT` | `Pv` when `Bad` goes, calls of 1 / 0.5 / 0.1 s | part of the movement still missing | within 1 of the true value after |
+|---|---|---|---|
+| 0 | 30 / 30 / 30 | 0 % | at once |
+| 2 s | 37.4 / 42.1 / 44.8 | 37 / 61 / 74 % | 4 to 5.4 s |
+| 10 s | 46.4 / 48.1 / 48.8 | 82 / 91 / 94 % | 28 to 29.4 s |
+
+With `BadDly` 0 and `FiltT` 2 s 61 / 78 / 95 % are missing. A restart into a fault does not do this: there the filter begins on the first good reading.
+`LibPid` behind it begins without a jump on that false value; while `Pv` goes to the true one, its P part moves the output. With the defaults (`Kp` 2, `Ti` 120 s, `SafeOut` 0), a fault of 30 s and a process of 1 % for each % and 60 s the output goes up by 22 / 30 / 33 % in the first 10 s, by up to 6.5 % in one call;
+a controller that gets the true value with the same `Bad` moves it by 11 %, by 1.3 % in one call at most. In this loop that brought the level back sooner, not later; the fault is the false value shown as good. `FiltT` 0 does not have it, but then one wrong reading goes straight through, see above.
+
 **Repaired faults of this controller**, all in the first public version (library checksum 53c8b11e6321; the one of this version is in `results.txt`). After Manual to Auto with a large error, one bad sample of the measurement made a limit on the integral
 pull it in: output wrong by up to 50 % for the time of `Ti`. And a jump of the measurement shortly before Auto, with a D part, was cancelled by the integral and then died away: wrong by up to 82 %. And one number written into the integral during such a jump made the output wrong by up to 100 %; now three copies vote. If you built the library before, build it again.
 
